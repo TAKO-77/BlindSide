@@ -251,6 +251,52 @@ nav{padding-top:max(14px,env(safe-area-inset-top,0px));padding-left:max(16px,env
 .clk{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px;font-weight:600}
 .lobby{flex:1}.lobby p{margin:0}.lobby .go{margin-top:12px}
 .prim{background:var(--lime);color:#111214}
+/* Phone held sideways: table on the left, controls on the right. */
+@media(orientation:landscape) and (max-height:520px){
+nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-area-inset-left,0px))}
+.brand{font-size:15px;white-space:nowrap}.bx{display:none}.brand svg{width:24px;height:24px}nav{flex-wrap:nowrap}.navr{flex-wrap:nowrap;gap:6px}.view{margin:0}
+.view summary,.ghost{min-height:36px;padding:0 12px;font-size:14px}
+.wrap{padding:0 max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px))}
+.gcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,32%);grid-template-areas:"bar act" "tw act" "outs outs";column-gap:12px;align-items:start}
+.bar1{grid-area:bar;margin:4px 0 0;gap:2px 14px;flex-wrap:nowrap;align-items:center}
+.hand b{font-size:16px}.hand span{font-size:12px}.hand{flex-wrap:nowrap;white-space:nowrap}
+.stats{gap:2px 12px;flex-wrap:nowrap;overflow-x:auto}.stats span{font-size:10px}.stats b{font-size:13px}
+.stats div:nth-child(4),.stats div:nth-child(5){display:none}
+.tw,.tw.many{grid-area:tw;height:calc(100dvh - 78px);min-height:250px;margin:0;--cw:22px}
+.seat.me{transform:translate(-50%,-70%)}
+.felt{inset:30px 54px 40px;border-width:8px}.felt::after{inset:5%}
+.plate,.many .plate{width:74px;padding:10px 3px 2px}
+.hc{margin-bottom:-7px}
+.nm{font-size:12px;gap:3px}.ch{font-size:11px}
+.pos{font-size:9px;padding:0 3px}.pos.d{width:15px;height:15px;font-size:9px}
+.tag{font-size:10px;padding:0 5px;min-height:14px;margin-top:2px}
+.seat.me{--cw:40px}.seat.me .plate{width:112px;padding-top:12px}.seat.me .hc{margin-bottom:-9px}
+.board .card{--cw:30px}.board{gap:3px}
+.pot{padding:1px 8px}.pot b{font-size:15px}.pot span{font-size:11px}.street{font-size:11px}.center{gap:4px}
+.ck{width:16px;height:4px}.cap{width:16px;height:8px;margin-bottom:-5px;border-width:1.5px}
+.bt{gap:3px}.bt b{font-size:10px;padding:0 5px}
+#act{grid-area:act;position:sticky;top:6px;margin-top:6px;padding:10px 12px;max-height:calc(100dvh - 60px);overflow-y:auto}
+#outs{grid-area:outs}
+.pan{padding:12px;margin-top:10px}
+.status{min-height:40px;font-size:14px;gap:8px}
+.status button,.lobby button{min-height:42px;padding:0 12px;font-size:14px}
+.turn{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.yt{gap:6px;font-size:14px}#mycards{display:inline-flex;gap:2px;--cw:18px}
+#mini{display:block;font-weight:500;color:var(--mute);font-size:12px;white-space:normal}
+.rhint{font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.rhint:empty{display:none}
+.sz{display:flex;flex-direction:column;gap:6px}.sz .row{flex-wrap:wrap;gap:4px}.q{min-height:34px;padding:0 8px;font-size:12px}
+.sz .row2{gap:6px}.sz input[type=range]{height:32px}.sz input[type=number]{width:72px;padding:6px;min-height:38px;font-size:14px}
+.acts{flex-wrap:nowrap;gap:6px}.acts button{flex:1 1 0;min-height:48px;padding:0 4px;font-size:14px}
+.keys{display:none}
+.lcol .wtl .w b{font-size:44px}
+}
+/* Portrait phone at the table: ask to turn the phone. */
+.rot{position:fixed;inset:0;z-index:80;background:rgba(10,11,12,.96);display:none;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
+.rot svg{width:84px;height:84px;color:var(--lime);animation:rt 2.4s ease-in-out infinite}
+@keyframes rt{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media(prefers-reduced-motion:reduce){.rot svg{animation:none;transform:rotate(-90deg)}}
+.rot h2{font-size:24px}.rot p{margin:0;color:var(--mute);max-width:300px}
+@media(orientation:portrait) and (max-width:560px) and (pointer:coarse){body.atTable:not(.portraitOk) .rot{display:grid}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2a2c31;border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:60;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 </style>
 </head>
@@ -292,6 +338,7 @@ nav{padding-top:max(14px,env(safe-area-inset-top,0px));padding-left:max(16px,env
 <p class="err" id="oerr" role="alert"></p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="rot" role="dialog" aria-modal="true" aria-labelledby="roth"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 38h6"/></svg><h2 id="roth">Turn your phone sideways</h2><p>The table is easier to play on a wide screen.</p><button type="button" class="ghost" id="rotok">Play upright instead</button></div>
 
 <div class="layout" id="game" hidden>
 <aside class="lcol"><div class="pan" id="coach" aria-live="polite"></div></aside>
@@ -514,6 +561,11 @@ function stack(v,max){
   const h=cols.map(c=>`<span class="col">${c.slice(0,-1).map(k=>`<i class="ck" style="--k:${k}"></i>`).join('')}<i class="cap" style="--k:${c[c.length-1]}"></i></span>`).join('');
   return`<span class="stk" role="img" aria-label="${nf(v)} chips" title="${nf(v)}">${h}</span>`;
 }
+const atTable=()=>{const on=!$('game').hidden;document.body.classList.toggle('atTable',on);if(on&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})};
+new MutationObserver(atTable).observe($('game'),{attributes:true,attributeFilter:['hidden']});
+$('rotok').onclick=()=>{document.body.classList.add('portraitOk');try{sessionStorage.setItem('bs-portrait','1')}catch(e){}};
+try{if(sessionStorage.getItem('bs-portrait'))document.body.classList.add('portraitOk')}catch(e){}
+const LS=matchMedia('(orientation:landscape) and (max-height:520px)');
 const MQ=matchMedia('(max-width:560px)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
 const ctr=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 const BT='translate(-50%,-50%) ';
@@ -555,7 +607,7 @@ function render(anim){
       <div class="tag ${p.tk||''}">${p.tag}</div></div>`};
   $('me').innerHTML=seat(P[0],0);
   $('bots').innerHTML=P.slice(1).map((p,k)=>seat(p,k+1)).join('');
-  $('bets').innerHTML=G.potGone?'':P.map((p,i)=>p.bet?`<span class="bt" data-i="${i}" style="${pos(i,i?(ph?25:28):0,i?(ph?26:24):(ph?21:16))}">${stack(p.bet,10)}<b>${nf(p.bet)}</b></span>`:'').join('');
+  $('bets').innerHTML=G.potGone?'':P.map((p,i)=>p.bet?`<span class="bt" data-i="${i}" style="${pos(i,i?(ph?25:28):0,i?(ph?26:24):(ph?21:LS.matches?4:16))}">${stack(p.bet,10)}<b>${nf(p.bet)}</b></span>`:'').join('');
   const inMid=G.potGone?0:potSize()-P.reduce((a,p)=>a+p.bet,0);$('potst').innerHTML=inMid>0?stack(inMid,12):'';
   if(inMid>(G.lastMid||0)&&!RM.matches){const k=$('potst').firstElementChild;k&&k.animate([{transform:'scale(.6)',opacity:.4},{transform:'scale(1.12)'},{transform:'scale(1)',opacity:1}],{duration:340,easing:'ease-out'})}
   G.lastMid=inMid;
@@ -751,7 +803,7 @@ const applyView=()=>{
 [['vodds','odds'],['vcheat','cheat'],['vrec','rec']].forEach(([id,k])=>$(id).onchange=()=>{V[k]=$(id).checked;applyView()});
 document.addEventListener('click',e=>{if(!$('view').contains(e.target))$('view').open=false});
 applyView();
-MQ.addEventListener?.('change',()=>{if(ON&&ON.st)show(ON.st);else if(G&&P&&!$('game').hidden)render()});
+[MQ,LS].forEach(m=>m.addEventListener?.('change',()=>{if(ON&&ON.st)show(ON.st);else if(G&&P&&!$('game').hidden)render()}));
 window.claude?.hot?.snapshot?.(()=>!ON&&CFG&&P?{cfg:CFG,me:P[0].chips+(G.over?0:P[0].total),bots:P.slice(1).map(p=>({name:p.name,chips:p.chips+(G.over?0:p.total)})),stats:S,dealer:G.dealer}:{});
 function saveTable(){try{if(!ON&&CFG&&P)localStorage.setItem('hpt-table',JSON.stringify({cfg:CFG,me:P[0].chips+(G.over?0:P[0].total),bots:P.slice(1).map(p=>({name:p.name,chips:p.chips+(G.over?0:p.total)})),stats:S,dealer:G.dealer}))}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveTable()});addEventListener('pagehide',saveTable);
