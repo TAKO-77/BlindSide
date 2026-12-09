@@ -56,4 +56,4 @@ On a portrait phone at the table, a dialog asks to turn the phone, with **Play u
 - **Buttons:** 48px high (52px in the phone bar). Fold is outlined, Call is white, Raise is lime, `.prim` is lime, `.ghost` is a lime outline.
 - **Recommended action:** a coloured ring around the matching button and a coloured card in the odds assistant.
 - **Toast:** bottom centre, 3.5 s, for errors and confirmations.
-- **Update dialog:** centred, asks before reloading into a new version.
+- **Update notice:** a lime-bordered pill at the top. A new version installs straight away; in an online room it says it will install once the room is back in the lobby, then reloads into the same seat.
