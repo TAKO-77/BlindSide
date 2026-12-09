@@ -844,7 +844,6 @@ const applyView=()=>{
 document.addEventListener('click',e=>{if(!$('view').contains(e.target))$('view').open=false});
 applyView();
 [MQ,LS].forEach(m=>m.addEventListener?.('change',()=>{if(ON&&ON.st)show(ON.st);else if(G&&P&&!$('game').hidden)render()}));
-window.claude?.hot?.snapshot?.(()=>!ON&&CFG&&P?{cfg:CFG,me:P[0].chips+(G.over?0:P[0].total),bots:P.slice(1).map(p=>({name:p.name,chips:p.chips+(G.over?0:p.total)})),stats:S,dealer:G.dealer}:{});
 function saveTable(){try{if(!ON&&CFG&&P)localStorage.setItem('hpt-table',JSON.stringify({cfg:CFG,me:P[0].chips+(G.over?0:P[0].total),bots:P.slice(1).map(p=>({name:p.name,chips:p.chips+(G.over?0:p.total)})),stats:S,dealer:G.dealer}))}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveTable()});addEventListener('pagehide',saveTable);
 // ---------- online tables (Supabase: BlindSide) ----------
@@ -973,7 +972,7 @@ const boot=d=>{
   setTimeout(bsReady,0);
   if(qr){$('ocode').value=qr;setTimeout(()=>{$('online').scrollIntoView({block:'start'});$('oname').focus()},50);return}
   if(!(d&&d.cfg)){try{d=JSON.parse(localStorage.getItem('hpt-table')||'null')}catch(e){d=null}}upd();if(d&&d.cfg&&d.bots){try{newTable(d.cfg,d);startHand()}catch(e){$('setup').hidden=false;$('game').hidden=true}}};
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+boot({});
 }
 </script>
 <script>
