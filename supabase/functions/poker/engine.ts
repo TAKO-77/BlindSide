@@ -93,7 +93,7 @@ function startHand(st, sec) {
   if (ready.length < 2 || !st.players.some((p) => !p.bot && !p.out)) {
     st.phase = "lobby"; st.res = "Waiting for at least two players with chips."; st.deadline = null; return;
   }
-  for (const p of st.players) Object.assign(p, { bet: 0, total: 0, folded: !(!p.out && p.chips > 0), allin: false, acted: false, inHand: !p.out && p.chips > 0, tag: "", tk: "", shown: null });
+  for (const p of st.players) Object.assign(p, { start: p.chips, bet: 0, total: 0, folded: !(!p.out && p.chips > 0), allin: false, acted: false, inHand: !p.out && p.chips > 0, tag: "", tk: "", shown: null });
   sec.deck = newDeck(); sec.holes = {};
   let d = st.players.findIndex((p) => p.id === st.dealerId);
   d = nextDealt(st, d < 0 ? rnd(N(st)) : d);

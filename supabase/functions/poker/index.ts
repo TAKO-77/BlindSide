@@ -1,10 +1,12 @@
 // @ts-nocheck
 // BlindSide dealer: the only place that sees the deck and everyone's hole cards.
 // Clients call it with { action, room, token, ... } and read public table state from `rooms` via Realtime.
+// It also creates accounts and moves money between a player's wallet and the tables.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import {
   BB, DIFF, MAX_SEATS, HttpError, fail, rnd, inPlay, log, mkBot, seat, startHand, act, advance,
 } from "./engine.ts";
+import * as BJ from "./blackjack.js";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
@@ -14,28 +16,59 @@ const CORS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+const STACKS = [1000, 2000, 5000];
+export const AVATARS = ["🦊", "🐼", "🐯", "🦁", "🐸", "🐙", "🦉", "🐺", "🐻", "🐨", "🐵", "🦄", "🐲", "🤠", "😎", "🃏"];
+export const COLORS = ["#d8323a", "#1f9a5c", "#2f6fdb", "#f2bf4a", "#8b5cf6", "#ec4899", "#14b8a6", "#f97316"];
+// Accounts have a username and a password only. Supabase Auth needs an email, so each username
+// maps to an address on a reserved domain that can never receive mail.
+const emailOf = (u) => `${String(u).toLowerCase()}@users.blindside.invalid`;
+const nf = (n) => Math.round(n).toLocaleString("en-US");
+
 // ---------- storage ----------
 async function sha(t) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 function roomCode() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 5; i++) s += A[rnd(A.length)]; return s; }
-const cleanName = (n) => (String(n || "").replace(/[^\p{L}\p{N} _.-]/gu, "").trim().slice(0, 16)) || "Player";
 async function load(room) {
   const { data, error } = await db.rpc("load_room", { p_id: String(room || "").toUpperCase() });
   if (error) fail(error.message, 500);
   if (!data) fail("Room not found.", 404);
+  data.secret.uids = data.secret.uids || {};
   return data;
 }
+// Changes a room with optimistic locking. fn may run more than once, so it only edits st/sec and
+// lists money and stats to move in fx; those run once, after the save succeeds.
 async function mutate(room, fn) {
   for (let tries = 0; tries < 5; tries++) {
     const { state: st, secret: sec, version } = await load(room);
-    const out = await fn(st, sec);
+    const fx = { pay: [], stats: [] };
+    const out = await fn(st, sec, fx);
+    harvest(st, sec, fx);
     const { data: ok, error } = await db.rpc("save_room", { p_id: st.code, p_version: version, p_state: st, p_secret: sec });
     if (error) fail(error.message, 500);
-    if (ok) return { st, sec, out };
+    if (ok) { await effects(fx); return { st, sec, out }; }
   }
   fail("The table is busy, try again.", 409);
+}
+async function effects(fx) {
+  for (const { uid, amount } of fx.pay) if (uid && amount > 0) await db.rpc("wallet_give", { p_uid: uid, p_amount: amount });
+  for (const { uid, game, stats } of fx.stats) await db.rpc("stats_add", { p_uid: uid, p_game: game, p_stats: stats });
+}
+// Once per finished hand or round, record each account's result for its profile stats.
+function harvest(st, sec, fx) {
+  if (st.phase !== "over") return;
+  const bj = st.game === "blackjack", key = bj ? st.round : st.handNo;
+  if ((sec.statsDone || 0) >= key) return;
+  sec.statsDone = key;
+  for (const p of st.players) {
+    const uid = sec.uids[p.id];
+    if (!uid || p.bot || p.left) continue;
+    if (bj) { if (p.hands.length) fx.stats.push({ uid, game: "blackjack", stats: BJ.roundStats(p) }); continue; }
+    if (!p.inHand || p.start == null) continue;
+    const net = p.chips - p.start;
+    fx.stats.push({ uid, game: "poker", stats: { hands: 1, won: st.winners.includes(p.id) ? 1 : 0, net, best: Math.max(0, net) } });
+  }
 }
 async function who(st, sec, token) {
   if (!token) fail("Missing token.", 401);
@@ -46,46 +79,126 @@ async function who(st, sec, token) {
 }
 const isHost = (st, i) => st.players[i].id === st.hostId;
 
+// ---------- accounts and wallet ----------
+async function user(req) {
+  const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!jwt) fail("Sign in first.", 401);
+  const { data, error } = await db.auth.getUser(jwt);
+  if (error || !data?.user) fail("Your session has expired. Sign in again.", 401);
+  const { data: prof } = await db.from("profiles").select("id, username, avatar, color, balance").eq("id", data.user.id).maybeSingle();
+  if (!prof) fail("Profile not found. Sign in again.", 404);
+  return prof;
+}
+async function take(uid, amount) {
+  const { data, error } = await db.rpc("wallet_take", { p_uid: uid, p_amount: amount });
+  if (error) fail(error.message, 500);
+  if (!data) fail(`You need ${nf(amount)} in your wallet for this table. Refill it from your profile.`, 402);
+}
+const give = (uid, amount) => db.rpc("wallet_give", { p_uid: uid, p_amount: amount });
+// Takes a buy-in, runs fn, and gives the money back if fn fails.
+async function withBuyIn(uid, amount, fn) {
+  await take(uid, amount);
+  try { return await fn(); } catch (e) { await give(uid, amount); throw e; }
+}
+async function signup(b) {
+  const username = String(b.username || "").trim(), password = String(b.password || "");
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) fail("Usernames have 3 to 16 letters, numbers or _.");
+  if (password.length < 6 || password.length > 72) fail("Passwords need at least 6 characters.");
+  const avatar = AVATARS.includes(b.avatar) ? b.avatar : AVATARS[0], color = COLORS.includes(b.color) ? b.color : COLORS[0];
+  const { data, error } = await db.auth.admin.createUser({ email: emailOf(username), password, email_confirm: true, user_metadata: { username } });
+  if (error) fail(/already|exists|registered/i.test(error.message) ? "That username is taken." : error.message, 409);
+  const { error: e2 } = await db.from("profiles").insert({ id: data.user.id, username, avatar, color });
+  if (e2) { await db.auth.admin.deleteUser(data.user.id); fail(e2.code === "23505" ? "That username is taken." : e2.message, 409); }
+  return { ok: true };
+}
+// Chips a player has at the table, including what is in play, for when a room closes.
+function chipsHeld(st, p) {
+  if (st.game === "blackjack") return p.chips + p.bet + (st.phase === "playing" ? p.hands.reduce((a, h) => a + h.bet, 0) : 0);
+  return p.chips + (st.phase === "playing" ? p.total || 0 : 0);
+}
+// Rooms idle for 2 days close; everyone's chips go back to their wallets.
+async function cleanup() {
+  const { data: old } = await db.from("rooms").select("id").lt("updated_at", new Date(Date.now() - 2 * 864e5).toISOString()).limit(20);
+  for (const { id } of old || []) {
+    const { data: d } = await db.rpc("load_room", { p_id: id });
+    if (!d) continue;
+    const { data: gone } = await db.from("rooms").delete().eq("id", id).eq("version", d.version).select("id");
+    if (!gone?.length) continue;
+    const uids = d.secret.uids || {};
+    for (const p of d.state.players || []) if (uids[p.id] && !p.left) { const v = chipsHeld(d.state, p); if (v > 0) await give(uids[p.id], v); }
+  }
+}
+
 // ---------- actions ----------
-async function handle(b) {
+async function handle(b, req) {
   const a = b.action;
+  if (a === "signup") return signup(b);
+  if (a === "peek") {
+    const { state: st } = await load(b.room), bj = st.game === "blackjack";
+    return { room: st.code, game: bj ? "blackjack" : "poker", stack: st.settings.stack,
+      players: st.players.filter((p) => !p.bot && !p.left).length, full: st.players.length >= (bj ? BJ.MAX_SEATS : MAX_SEATS) };
+  }
   if (a === "create") {
-    await db.from("rooms").delete().lt("updated_at", new Date(Date.now() - 2 * 864e5).toISOString());
-    const dif = DIFF[b.dif] ? b.dif : "easy", stack = [1000, 2000, 5000].includes(+b.stack) ? +b.stack : 1000;
-    const bots = Math.max(0, Math.min(MAX_SEATS - 1, +b.bots || 0));
-    const id = crypto.randomUUID(), token = crypto.randomUUID();
-    const st = { code: "", settings: { dif, stack }, hostId: id, players: [seat({ id, name: cleanName(b.name), bot: false, chips: stack })],
-      phase: "lobby", dealerId: null, dealer: 0, sb: -1, bb: -1, cur: -1, curBet: 0, minR: BB, board: [], street: 0, show: false,
-      winners: [], res: "", handNo: 0, deadline: null, log: [] };
-    for (let k = 0; k < bots; k++) st.players.push(mkBot(st));
-    for (let tries = 0; tries < 6; tries++) {
-      st.code = roomCode();
-      const { error } = await db.from("rooms").insert({ id: st.code, state: st });
-      if (error) { if (error.code === "23505") continue; fail(error.message, 500); }
-      const { error: e2 } = await db.from("room_secrets").insert({ room_id: st.code, tokens: { [id]: await sha(token) } });
-      if (e2) fail(e2.message, 500);
-      return { room: st.code, playerId: id, token, state: st };
-    }
-    fail("Could not create a room, try again.", 500);
+    const me = await user(req);
+    await cleanup();
+    const game = b.game === "blackjack" ? "blackjack" : "poker", stack = STACKS.includes(+b.stack) ? +b.stack : 1000;
+    return withBuyIn(me.id, stack, async () => {
+      const id = crypto.randomUUID(), token = crypto.randomUUID(), base = { id, name: me.username, av: me.avatar, col: me.color, bot: false, chips: stack };
+      let st;
+      if (game === "blackjack") { st = BJ.newState("", { stack }, id); st.players.push(BJ.seat(base)); }
+      else {
+        const dif = DIFF[b.dif] ? b.dif : "easy", bots = Math.max(0, Math.min(MAX_SEATS - 1, +b.bots || 0));
+        st = { game, code: "", settings: { dif, stack }, hostId: id, players: [seat(base)],
+          phase: "lobby", dealerId: null, dealer: 0, sb: -1, bb: -1, cur: -1, curBet: 0, minR: BB, board: [], street: 0, show: false,
+          winners: [], res: "", handNo: 0, deadline: null, log: [] };
+        for (let k = 0; k < bots; k++) st.players.push(mkBot(st));
+      }
+      for (let tries = 0; tries < 6; tries++) {
+        st.code = roomCode();
+        const { error } = await db.from("rooms").insert({ id: st.code, state: st });
+        if (error) { if (error.code === "23505") continue; fail(error.message, 500); }
+        const { error: e2 } = await db.from("room_secrets").insert({ room_id: st.code, tokens: { [id]: await sha(token) }, data: { uids: { [id]: me.id } } });
+        if (e2) { await db.from("rooms").delete().eq("id", st.code); fail(e2.message, 500); }
+        return { room: st.code, playerId: id, token, state: st };
+      }
+      fail("Could not create a room, try again.", 500);
+    });
   }
   if (a === "join") {
-    const id = crypto.randomUUID(), token = crypto.randomUUID(), h = await sha(token);
-    const { st } = await mutate(b.room, (st, sec) => {
-      if (st.players.length >= MAX_SEATS) fail("This table is full.");
-      const p = seat({ id, name: cleanName(b.name), bot: false, chips: st.settings.stack });
-      if (st.players.some((q) => q.name === p.name)) p.name = (p.name + " " + (st.players.length + 1)).slice(0, 16);
-      st.players.push(p); sec.tokens[id] = h;
-      log(st, `${p.name} sits down` + (st.phase === "playing" ? " and plays from the next hand" : ""));
+    const me = await user(req), { state: st0, secret: sec0 } = await load(b.room);
+    const token = crypto.randomUUID(), h = await sha(token);
+    // Already seated (another device, or a lost token): hand out a new token for the same seat.
+    const mine = (st, sec) => st.players.find((p) => sec.uids[p.id] === me.id && !p.left);
+    if (mine(st0, sec0)) {
+      const { st, out } = await mutate(b.room, (st, sec) => {
+        const p = mine(st, sec); if (!p) fail("Try joining again.", 409);
+        sec.tokens[p.id] = h; return p.id;
+      });
+      return { room: st.code, playerId: out, token, state: st };
+    }
+    return withBuyIn(me.id, st0.settings.stack, async () => {
+      const id = crypto.randomUUID();
+      const { st } = await mutate(b.room, (st, sec) => {
+        const bj = st.game === "blackjack";
+        if (st.players.length >= (bj ? BJ.MAX_SEATS : MAX_SEATS)) fail("This table is full.");
+        if (mine(st, sec)) fail("You are already at this table.", 409);
+        const base = { id, name: me.username, av: me.avatar, col: me.color, bot: false, chips: st.settings.stack };
+        st.players.push(bj ? BJ.seat(base) : seat(base));
+        sec.tokens[id] = h; sec.uids[id] = me.id;
+        if (!st.hostId) st.hostId = id;
+        log(st, `${me.username} sits down` + (st.phase === "playing" ? (bj ? " and plays from the next round" : " and plays from the next hand") : ""));
+      });
+      return { room: st.code, playerId: id, token, state: st };
     });
-    return { room: st.code, playerId: id, token, state: st };
   }
   if (a === "cards") {
     const { state: st, secret: sec } = await load(b.room);
     const i = await who(st, sec, b.token);
-    return { cards: sec.holes[st.players[i].id] || [], state: st };
+    return { cards: (sec.holes || {})[st.players[i].id] || [], state: st };
   }
   if (a === "tick") {
     const { st } = await mutate(b.room, (st, sec) => {
+      if (st.game === "blackjack") { BJ.tick(st, sec); return; }
       if (!st.deadline || Date.now() < st.deadline) return;
       if (st.phase === "playing") {
         const p = st.players[st.cur]; if (!p || p.bot) return;
@@ -95,9 +208,50 @@ async function handle(b) {
     });
     return { state: st };
   }
+  if (a === "rebuy") {
+    const { state: st0, secret: sec0 } = await load(b.room);
+    const uid = sec0.uids[st0.players[await who(st0, sec0, b.token)].id];
+    if (!uid) fail("This seat has no account.", 403);
+    return withBuyIn(uid, st0.settings.stack, async () => {
+      const { st } = await mutate(b.room, async (st, sec) => {
+        const me = st.players[await who(st, sec, b.token)], stack = st.settings.stack;
+        if (st.game === "blackjack" ? me.chips + me.bet >= BJ.MIN_BET : me.chips > 0) fail("You still have chips.");
+        me.chips += stack; me.out = false; me.rebuys = (me.rebuys || 0) + 1;
+        log(st, `${me.name} rebuys for ${nf(stack)}`);
+      });
+      return { state: st };
+    });
+  }
   // Everything below needs a seat.
-  const res = await mutate(b.room, async (st, sec) => {
-    const i = await who(st, sec, b.token), me = st.players[i];
+  const res = await mutate(b.room, async (st, sec, fx) => {
+    const i = await who(st, sec, b.token), me = st.players[i], uid = sec.uids[me.id];
+    if (a === "leave") {
+      delete sec.tokens[me.id];
+      if (st.game === "blackjack") { fx.pay.push({ uid, amount: BJ.leave(st, sec, i) }); return null; }
+      if (st.phase === "playing") {
+        // Keep the seat until the hand ends so indices (dealer, blinds, turn) stay valid.
+        if (inPlay(me)) { if (st.cur === i) act(st, i, "fold"); else { me.folded = true; me.tag = "Fold"; me.tk = "f"; } }
+        fx.pay.push({ uid, amount: me.chips }); me.chips = 0;
+        me.left = true; log(st, `${me.name} leaves the table`); advance(st, sec);
+      } else { fx.pay.push({ uid, amount: me.chips }); log(st, `${me.name} leaves the table`); st.players.splice(i, 1); }
+      if (me.id === st.hostId) st.hostId = (st.players.find((p) => !p.bot && !p.left) || {}).id || null;
+      return null;
+    }
+    if (st.game === "blackjack") {
+      switch (a) {
+        case "start":
+          if (!isHost(st, i)) fail("Only the host can start.");
+          if (st.phase !== "lobby") fail("A round is already running.");
+          BJ.openBetting(st, sec); break;
+        case "bet": BJ.placeBet(st, sec, i, b.amount); break;
+        case "act": BJ.act(st, sec, i, b.type); break;
+        case "next":
+          if (st.phase !== "over") fail("The round is not over yet.");
+          BJ.openBetting(st, sec); break;
+        default: fail("Unknown action.");
+      }
+      return me.id;
+    }
     switch (a) {
       case "start":
         if (!isHost(st, i)) fail("Only the host can start.");
@@ -124,26 +278,13 @@ async function handle(b) {
       case "settings":
         if (!isHost(st, i)) fail("Only the host can change settings.");
         if (DIFF[b.dif]) st.settings.dif = b.dif; break;
-      case "rebuy":
-        if (me.chips > 0) fail("You still have chips.");
-        me.chips = st.settings.stack; me.out = false; me.rebuys = (me.rebuys || 0) + 1;
-        log(st, `${me.name} rebuys for ${st.settings.stack}`); break;
       case "sitout": me.out = !!b.out; break;
-      case "leave":
-        delete sec.tokens[me.id];
-        if (st.phase === "playing") {
-          // Keep the seat until the hand ends so indices (dealer, blinds, turn) stay valid.
-          if (inPlay(me)) { if (st.cur === i) act(st, i, "fold"); else { me.folded = true; me.tag = "Fold"; me.tk = "f"; } }
-          me.left = true; log(st, `${me.name} leaves the table`); advance(st, sec);
-        } else { log(st, `${me.name} leaves the table`); st.players.splice(i, 1); }
-        if (me.id === st.hostId) st.hostId = (st.players.find((p) => !p.bot && !p.left) || {}).id || null;
-        break;
       default: fail("Unknown action.");
     }
-    return st.players.find((p) => p.id === me.id)?.id;
+    return me.id;
   });
-  const myId = res.out;
-  return { state: res.st, cards: myId ? res.sec.holes[myId] || [] : [] };
+  if (res.st.game === "blackjack" || !res.out) return { state: res.st };
+  return { state: res.st, cards: (res.sec.holes || {})[res.out] || [] };
 }
 
 Deno.serve(async (req) => {
@@ -151,10 +292,10 @@ Deno.serve(async (req) => {
   try {
     if (req.method !== "POST") fail("Use POST.", 405);
     const body = await req.json().catch(() => fail("Bad JSON."));
-    const out = await handle(body);
+    const out = await handle(body, req);
     return new Response(JSON.stringify(out), { headers: { ...CORS, "Content-Type": "application/json" } });
   } catch (e) {
-    const status = e instanceof HttpError ? e.status : 500;
+    const status = e instanceof HttpError || e.status ? e.status : 500;
     if (status === 500) console.error(e);
     return new Response(JSON.stringify({ error: e.message || "Server error" }), { status, headers: { ...CORS, "Content-Type": "application/json" } });
   }
