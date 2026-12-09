@@ -13,9 +13,12 @@ Learn and play no-limit Texas Hold'em and blackjack in the browser. Practice aga
 - **Odds assistant:** win, tie and lose odds from Monte Carlo run-outs, hand strength, price to call and a live recommended action.
 - **Outs panel:** the exact cards that improve your hand and how often they arrive.
 - **Cheat sheet:** hand rankings, the actions on your turn and the order of a hand.
+- **View menu:** show or hide the odds assistant, the cheat sheet, the recommended actions and the bots' cards. **Just the table** hides every helper at once and brings them back when turned off.
 - **Play with friends:** create a room, share the link or the 5-letter code, and add bots to fill seats. Each player gets 30 seconds per turn.
 - **Animated start-up:** chips drop into a stack and the BlindSide chip spins out on top when the app opens.
-- **Installable app (PWA):** works offline in practice mode and resumes your table when you come back.
+- **Phone layout:** the table opens in landscape on phones, with a portrait layout on request.
+- **Installable app (PWA):** works offline in practice mode and resumes your table when you come back. New versions install on their own: a practice table is saved and reloads at once; in an online room the update waits until the room is back in the lobby, then reconnects you to the same seat.
+- **Link previews:** shared links show the BlindSide title and image (`og-image.png`).
 
 ## Install on your phone
 
@@ -28,7 +31,7 @@ Learn and play no-limit Texas Hold'em and blackjack in the browser. Practice aga
 |---|---|---|
 | App | `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` | One HTML file with the table, the bots and the odds assistant. The service worker caches the app for offline use. |
 | Dealer | `supabase/functions/poker/index.ts` | Supabase Edge Function. It shuffles, deals, checks every action, plays the bots and settles the pots. It is the only code that sees the deck and the hole cards. |
-| Rules | `supabase/functions/poker/engine.ts`, `blackjack.js` | The pure engines used by the dealer: poker betting, hand ranking, side pots and bots; blackjack dealing, payouts and basic strategy (also used in the page for solo play). |
+| Rules | `supabase/functions/poker/engine.ts`, `supabase/functions/poker/blackjack.js` | The pure engines used by the dealer: poker betting, hand ranking, side pots and bots; blackjack dealing, payouts and basic strategy (also used in the page for solo play). |
 | Tests | `scripts/test-engine.ts`, `scripts/test-blackjack.ts` | `node:assert` tests of both engines. Run `node scripts/test-engine.ts` and `node scripts/test-blackjack.ts` (Node 22.18 or later). |
 | Database | `supabase/migrations/` | `profiles` holds each account's avatar, wallet and stats. `rooms` holds the public table state and streams it to players with Realtime. `room_secrets` holds the deck, the hole cards and the hashed player tokens; it has no access policies, so only the Edge Function can read it. |
 
@@ -51,4 +54,4 @@ More detail is in [`docs/`](docs/): the product ([PRD](docs/PRD.md)), the [desig
 
 ## Updating the app
 
-Change `VERSION` in `sw.js` (for example `blindside-v10`) whenever you change `index.html` or the icons, so installed apps fetch the new files.
+Change `VERSION` in `sw.js` (for example from `blindside-v11` to `blindside-v12`) whenever you change `index.html` or the icons, so installed apps fetch the new files.
