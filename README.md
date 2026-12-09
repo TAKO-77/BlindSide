@@ -2,7 +2,7 @@
 
 Learn and play no-limit Texas Hold'em and blackjack in the browser. Practice against bots or the dealer with a coach, or open a room and play with friends from your phones. Practice chips only, no real money.
 
-**Play:** https://tako-77.github.io/blindside/
+**Play:** https://tako-77.github.io/BlindSide/
 
 ## Features
 

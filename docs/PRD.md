@@ -4,7 +4,7 @@
 - **Product name:** BlindSide
 - **Tagline:** Poker and blackjack with friends.
 - **Description:** BlindSide teaches no-limit Texas Hold'em and blackjack by playing. You practise against bots or the dealer with a coach that explains every decision, or open a room and play with friends from your phones. One account keeps a practice-chip wallet and your stats.
-- **Platforms:** one installable web app (PWA) for phones and computers, published at https://tako-77.github.io/blindside/.
+- **Platforms:** one installable web app (PWA) for phones and computers, published at https://tako-77.github.io/BlindSide/.
 
 ## 02 Problem
 Most card game apps are built around real money and ads. Beginners have nowhere simple to learn why a call or a fold is right, and friends have no quick way to play a private game with practice chips.
