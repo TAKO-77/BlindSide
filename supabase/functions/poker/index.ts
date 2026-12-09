@@ -113,7 +113,7 @@ async function signup(b) {
 }
 // Chips a player has at the table, including what is in play, for when a room closes.
 function chipsHeld(st, p) {
-  if (st.game === "blackjack") return p.chips + p.bet + (st.phase === "playing" ? p.hands.reduce((a, h) => a + h.bet, 0) : 0);
+  if (st.game === "blackjack") return p.chips + p.bet + (st.phase === "playing" || st.phase === "insurance" ? p.hands.reduce((a, h) => a + h.bet, 0) + (p.ins || 0) : 0);
   return p.chips + (st.phase === "playing" ? p.total || 0 : 0);
 }
 // Rooms idle for 2 days close; everyone's chips go back to their wallets.
@@ -245,6 +245,7 @@ async function handle(b, req) {
           BJ.openBetting(st, sec); break;
         case "bet": BJ.placeBet(st, sec, i, b.amount); break;
         case "act": BJ.act(st, sec, i, b.type); break;
+        case "insure": BJ.insure(st, sec, i, b.take === true); break;
         case "next":
           if (st.phase !== "over") fail("The round is not over yet.");
           BJ.openBetting(st, sec); break;

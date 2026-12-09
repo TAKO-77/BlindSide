@@ -36,7 +36,7 @@ test("blackjack pays 3:2", () => {
 });
 
 test("the dealer peeks: a dealer blackjack ends the round at once", () => {
-  const { st, sec } = table(2, "10S 9H AS 8D QC KD");
+  const { st, sec } = table(2, "10S 9H KS 8D QC AD");
   B.placeBet(st, sec, 0, 100, 0); B.placeBet(st, sec, 1, 50, 0);
   assert.equal(st.phase, "over");
   assert.deepEqual(st.players.map((p) => p.hands[0].result), ["lose", "lose"]);
@@ -44,7 +44,7 @@ test("the dealer peeks: a dealer blackjack ends the round at once", () => {
 });
 
 test("the dealer stands on soft 17 and draws to 16", () => {
-  const { st, sec } = table(1, "10S AD 8H 6C");
+  const { st, sec } = table(1, "10S 6D 8H AC");
   B.placeBet(st, sec, 0, 100, 0);
   B.act(st, sec, 0, "stand", 0);
   assert.equal(B.handValue(st.dealer.cards).total, 17);
@@ -134,9 +134,12 @@ test("money only moves between players and the house over 2,000 rounds", () => {
     if (st.phase !== "betting") B.openBetting(st, sec, 0);
     if (st.phase !== "betting") { st.players.forEach((p) => (p.chips += 1000)); house -= 3000; B.openBetting(st, sec, 0); }
     st.players.forEach((p, i) => { if (!p.out && st.phase === "betting") B.placeBet(st, sec, i, Math.min(p.chips, 10 + (r % 5) * 40), 0); });
+    // Some take insurance, some decline, some let the clock run out.
+    if (st.phase === "insurance") st.players.forEach((p, i) => { if ((r + i) % 3 < 2 && p.ins === null) B.insure(st, sec, i, (r + i) % 3 === 0, 0); });
+    if (st.phase === "insurance") { st.deadline = 1; B.tick(st, sec, 2); }
     for (let g = 0; g < 50 && st.phase === "playing"; g++) {
       const p = st.players[st.cur.p], h = p.hands[st.cur.h];
-      B.act(st, sec, st.cur.p, B.advise(h.cards, st.dealer.cards[0], B.canDouble(p, h), B.canSplit(p, h)), 0);
+      B.act(st, sec, st.cur.p, B.advise(h.cards, st.dealer.cards[0], B.canDouble(p, h), B.canSplit(p, h), B.canSurrender(p, h)), 0);
     }
     assert.equal(st.phase, "over");
     house -= st.players.reduce((a, p) => a + p.net, 0);
@@ -144,7 +147,79 @@ test("money only moves between players and the house over 2,000 rounds", () => {
   }
 });
 
+test("insurance pays 2:1 when the dealer has blackjack", () => {
+  const { st, sec } = table(1, "10S AH 9D KC");
+  B.placeBet(st, sec, 0, 100, 0);
+  assert.equal(st.phase, "insurance");
+  assert.equal(st.dealer.cards.length, 1, "the dealer has not peeked yet");
+  assert.ok(B.canInsure(st, st.players[0]));
+  B.insure(st, sec, 0, true, 0);
+  assert.equal(st.phase, "over");
+  assert.equal(st.players[0].hands[0].result, "lose");
+  assert.equal(st.players[0].chips, 1000, "lost 100 on the hand, won 100 on the 50 insurance");
+  assert.equal(st.players[0].net, 0);
+});
+
+test("insurance is lost when the dealer has no blackjack, and play goes on", () => {
+  const { st, sec } = table(2, "10S 9C AH 9D 10D 7C");
+  B.placeBet(st, sec, 0, 100, 0); B.placeBet(st, sec, 1, 40, 0);
+  assert.equal(st.phase, "insurance");
+  B.insure(st, sec, 0, true, 0);
+  assert.equal(st.phase, "insurance", "waits for everyone");
+  assert.throws(() => B.insure(st, sec, 0, true, 0), /not open/);
+  B.insure(st, sec, 1, false, 0);
+  assert.equal(st.phase, "playing");
+  assert.equal(st.players[0].chips, 850);
+  B.act(st, sec, 0, "stand", 0); B.act(st, sec, 1, "stand", 0);
+  assert.equal(st.phase, "over");
+  assert.equal(st.players[0].hands[0].result, "win", "19 beats the dealer's soft 18");
+  assert.equal(st.players[0].chips, 1050);
+  assert.equal(st.players[0].net, 50);
+  assert.equal(st.players[1].net, 40);
+});
+
+test("insurance closes on the clock and counts as declined", () => {
+  const { st, sec } = table(1, "10S AH 9D 7C");
+  B.placeBet(st, sec, 0, 100, 1000);
+  assert.equal(st.deadline, 1000 + B.INS_MS);
+  assert.ok(B.tick(st, sec, 1000 + B.INS_MS));
+  assert.equal(st.phase, "playing");
+  assert.equal(st.players[0].ins, 0);
+});
+
+test("no insurance is offered under a 10, and the peek still happens", () => {
+  const { st, sec } = table(1, "10S KH 9D 7C");
+  B.placeBet(st, sec, 0, 100, 0);
+  assert.equal(st.phase, "playing");
+});
+
+test("surrender gives half the bet back on the first two cards only", () => {
+  const { st, sec } = table(1, "10S 9H 6D 7C");
+  B.placeBet(st, sec, 0, 100, 0);
+  const p = st.players[0];
+  assert.ok(B.canSurrender(p, p.hands[0]));
+  B.act(st, sec, 0, "surrender", 0);
+  assert.equal(st.phase, "over");
+  assert.equal(p.hands[0].result, "surrender");
+  assert.equal(p.chips, 950);
+  assert.equal(st.dealer.cards.length, 2, "the dealer draws nothing for a surrendered hand");
+  const t = table(1, "10S 9H 2D 7C 3S 8S 8H");
+  B.placeBet(t.st, t.sec, 0, 100, 0);
+  B.act(t.st, t.sec, 0, "hit", 0);
+  assert.throws(() => B.act(t.st, t.sec, 0, "surrender", 0), /first two cards/);
+  const u = table(1, "8S 9H 8D 7C 2S 3S");
+  B.placeBet(u.st, u.sec, 0, 100, 0);
+  B.act(u.st, u.sec, 0, "split", 0);
+  assert.ok(!B.canSurrender(u.st.players[0], u.st.players[0].hands[0]), "no surrender after a split");
+});
+
 test("basic strategy picks the textbook moves", () => {
+  assert.equal(B.advise(C("10S 6D"), C("10C")[0], true, false, true), "surrender");
+  assert.equal(B.advise(C("10S 6D"), C("AC")[0], true, false, true), "surrender");
+  assert.equal(B.advise(C("10S 5D"), C("10C")[0], true, false, true), "surrender");
+  assert.equal(B.advise(C("10S 5D"), C("9C")[0], true, false, true), "hit");
+  assert.equal(B.advise(C("8S 8D"), C("10C")[0], true, true, true), "split", "8s split, never surrender");
+  assert.equal(B.advise(C("AS 5D"), C("10C")[0], true, false, true), "hit", "soft 16 never surrenders");
   const up = (t) => C(t)[0];
   assert.equal(B.advise(C("8S 8D"), up("10C"), true, true), "split");
   assert.equal(B.advise(C("10S 10D"), up("6C"), true, true), "stand");

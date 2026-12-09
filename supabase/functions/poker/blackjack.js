@@ -7,9 +7,10 @@
 //
 // Rules: 6 decks, dealer stands on soft 17, blackjack pays 3:2, the dealer peeks for blackjack,
 // double on any first two cards (also after a split), split up to 4 hands, split aces get one card each.
-// No insurance or surrender.
+// Insurance when the dealer shows an ace: it costs half the bet and pays 2:1 if the dealer has blackjack.
+// Late surrender: after the peek, on the first two cards of an unsplit hand, half the bet comes back.
 
-export const MIN_BET = 10, MAX_BET = 1000, BET_MS = 20000, TURN_MS = 30000, NEXT_MS = 6000;
+export const MIN_BET = 10, MAX_BET = 1000, BET_MS = 20000, TURN_MS = 30000, NEXT_MS = 6000, INS_MS = 15000;
 export const MAX_SEATS = 7, DECKS = 6, LOG_MAX = 40;
 const SU = ["♠", "♥", "♦", "♣"], RN = { 11: "J", 12: "Q", 13: "K", 14: "A" };
 
@@ -34,7 +35,8 @@ export function handValue(cards) {
 }
 export const isBJ = (cards) => cards.length === 2 && handValue(cards).total === 21;
 
-export const seat = (p) => ({ chips: 0, bet: 0, hands: [], net: 0, left: false, out: false, ...p });
+// ins: insurance stake (null = still deciding, 0 = declined). insPay: what it paid back.
+export const seat = (p) => ({ chips: 0, bet: 0, hands: [], net: 0, left: false, out: false, ins: 0, insPay: 0, ...p });
 export const newState = (code, settings, hostId) => ({
   game: "blackjack", code, settings, hostId, players: [], phase: "lobby", round: 0,
   dealer: { cards: [], hidden: false }, cur: null, res: "", deadline: null, log: [],
@@ -47,13 +49,16 @@ function draw(sec) {
 }
 const active = (st) => st.players.filter((p) => !p.left && !p.out);
 export const canDouble = (p, h) => !!h && !h.done && h.cards.length === 2 && p.chips >= h.bet;
+export const canSurrender = (p, h) => !!h && !h.done && h.cards.length === 2 && p.hands.length === 1 && !h.split;
+export const insCost = (p) => Math.floor(((p.hands[0] || {}).bet || 0) / 2);
+export const canInsure = (st, p) => st.phase === "insurance" && !p.left && p.ins === null && p.chips >= insCost(p);
 export const canSplit = (p, h) => !!h && !h.done && h.cards.length === 2 && cardVal(h.cards[0]) === cardVal(h.cards[1]) && p.hands.length < 4 && p.chips >= h.bet;
 
 // A new round: clear the table, open betting.
 export function openBetting(st, sec, now = Date.now()) {
   st.players = st.players.filter((p) => !p.left);
   if (st.hostId && !st.players.some((p) => p.id === st.hostId)) st.hostId = (st.players[0] || {}).id || null;
-  for (const p of st.players) { p.chips += p.bet; p.bet = 0; p.hands = []; p.net = 0; p.out = p.chips < MIN_BET; }
+  for (const p of st.players) { p.chips += p.bet; p.bet = 0; p.hands = []; p.net = 0; p.ins = 0; p.insPay = 0; p.out = p.chips < MIN_BET; }
   st.dealer = { cards: [], hidden: false }; st.cur = null; sec.holes = {};
   if (!active(st).length) {
     st.phase = "lobby"; st.deadline = null;
@@ -86,8 +91,8 @@ export function deal(st, sec, now = Date.now()) {
     return;
   }
   for (const p of st.players) {
-    p.hands = p.bet > 0 && !p.left ? [{ cards: [], bet: p.bet, done: false, doubled: false, split: false, result: "", pay: 0 }] : [];
-    p.bet = 0;
+    p.hands = p.bet > 0 && !p.left ? [{ cards: [], bet: p.bet, done: false, doubled: false, split: false, surrendered: false, result: "", pay: 0 }] : [];
+    p.bet = 0; p.ins = 0; p.insPay = 0;
   }
   for (let k = 0; k < 2; k++) {
     for (const p of bettors) p.hands[0].cards.push(draw(sec));
@@ -97,12 +102,42 @@ export function deal(st, sec, now = Date.now()) {
   st.phase = "playing";
   for (const p of bettors) if (isBJ(p.hands[0].cards)) { p.hands[0].done = true; log(st, `${p.name} has blackjack`); }
   log(st, `Dealer shows ${cs(st.dealer.cards[0])}`);
-  // The dealer peeks under a 10 or an ace, so nobody plays on against a blackjack.
-  if (cardVal(st.dealer.cards[0]) >= 10 && isBJ([st.dealer.cards[0], sec.holes.dealer])) {
-    reveal(st, sec); log(st, "Dealer has blackjack");
-    return settle(st, now);
+  // An ace up: everyone who can afford it may insure first. Then the dealer peeks.
+  if (st.dealer.cards[0].r === 14) {
+    for (const p of bettors) p.ins = p.chips >= insCost(p) && insCost(p) > 0 ? null : 0;
+    if (bettors.some((p) => p.ins === null)) {
+      st.phase = "insurance"; st.cur = null; st.deadline = now + INS_MS;
+      log(st, "Insurance is open");
+      return;
+    }
   }
+  peek(st, sec, now);
+}
+
+// The dealer peeks under a 10 or an ace, so nobody plays on against a blackjack.
+function peek(st, sec, now) {
+  st.phase = "playing";
+  const dBJ = cardVal(st.dealer.cards[0]) >= 10 && isBJ([st.dealer.cards[0], sec.holes.dealer]);
+  for (const p of st.players) if (p.ins > 0) {
+    p.insPay = dBJ ? p.ins * 3 : 0;
+    if (!p.left) p.chips += p.insPay;
+    log(st, `${p.name}'s insurance ${dBJ ? `pays ${nf(p.ins * 2)}` : "loses"}`);
+  }
+  if (dBJ) { reveal(st, sec); log(st, "Dealer has blackjack"); return settle(st, now); }
+  if (st.dealer.cards[0].r === 14) log(st, "Dealer does not have blackjack");
   advance(st, sec, now);
+}
+
+// Take (true) or decline (false) insurance. The dealer peeks once everyone has decided.
+export function insure(st, sec, i, take, now = Date.now()) {
+  const p = st.players[i];
+  if (st.phase !== "insurance" || !p || p.left || p.ins !== null) fail("Insurance is not open for you.");
+  if (take) {
+    const c = insCost(p);
+    if (p.chips < c) fail("Not enough chips for insurance.");
+    p.chips -= c; p.ins = c; log(st, `${p.name} takes insurance (${nf(c)})`);
+  } else p.ins = 0;
+  if (!st.players.some((q) => !q.left && q.ins === null)) peek(st, sec, now);
 }
 
 function nextOpen(st) {
@@ -124,7 +159,7 @@ export function advance(st, sec, now = Date.now()) {
   if (n) { st.cur = n; st.deadline = now + TURN_MS; return; }
   st.cur = null;
   reveal(st, sec);
-  const waiting = st.players.some((p) => !p.left && p.hands.some((h) => handValue(h.cards).total <= 21 && !(isBJ(h.cards) && !h.split)));
+  const waiting = st.players.some((p) => !p.left && p.hands.some((h) => !h.surrendered && handValue(h.cards).total <= 21 && !(isBJ(h.cards) && !h.split)));
   if (waiting) while (handValue(st.dealer.cards).total < 17) st.dealer.cards.push(draw(sec));
   const dv = handValue(st.dealer.cards).total;
   log(st, `Dealer has ${dv > 21 ? `${dv}, bust` : dv}: ${st.dealer.cards.map(cs).join(" ")}`);
@@ -139,7 +174,8 @@ function settle(st, now) {
     for (const h of p.hands) {
       const v = handValue(h.cards).total, nat = isBJ(h.cards) && !h.split;
       let r, pay;
-      if (v > 21) { r = "bust"; pay = 0; }
+      if (h.surrendered) { r = "surrender"; pay = Math.floor(h.bet / 2); }
+      else if (v > 21) { r = "bust"; pay = 0; }
       else if (nat && !dBJ) { r = "bj"; pay = h.bet + Math.floor((h.bet * 3) / 2); }
       else if (dBJ) { r = nat ? "push" : "lose"; pay = nat ? h.bet : 0; }
       else if (dv > 21 || v > dv) { r = "win"; pay = h.bet * 2; }
@@ -149,6 +185,7 @@ function settle(st, now) {
       if (!p.left) p.chips += pay;
       net += pay - h.bet;
     }
+    net += (p.insPay || 0) - (p.ins || 0);
     p.net = net;
     if (!p.left) lines.push(net > 0 ? `${p.name} wins ${nf(net)}` : net < 0 ? `${p.name} loses ${nf(-net)}` : `${p.name} pushes`);
   }
@@ -180,6 +217,10 @@ export function act(st, sec, i, type, now = Date.now()) {
     p.hands.splice(st.cur.h + 1, 0, nh);
     for (const x of [h, nh]) if (aces || handValue(x.cards).total === 21) x.done = true;
     log(st, `${p.name} splits${aces ? " aces" : ""}`);
+  } else if (type === "surrender") {
+    if (!canSurrender(p, h)) fail("You can only surrender your first two cards, before splitting.");
+    h.surrendered = true; h.done = true;
+    log(st, `${p.name} surrenders and gets ${nf(Math.floor(h.bet / 2))} back`);
   } else fail("Unknown action.");
   advance(st, sec, now);
 }
@@ -188,6 +229,7 @@ export function act(st, sec, i, type, now = Date.now()) {
 export function tick(st, sec, now = Date.now()) {
   if (!st.deadline || now < st.deadline) return false;
   if (st.phase === "betting") deal(st, sec, now);
+  else if (st.phase === "insurance") { for (const p of st.players) if (p.ins === null) p.ins = 0; peek(st, sec, now); }
   else if (st.phase === "playing" && st.cur) { const p = st.players[st.cur.p]; log(st, `${p.name} ran out of time`); act(st, sec, st.cur.p, "stand", now); }
   else if (st.phase === "over") openBetting(st, sec, now);
   else return false;
@@ -199,9 +241,10 @@ export function leave(st, sec, i, now = Date.now()) {
   const p = st.players[i], pay = p.chips + p.bet;
   p.chips = 0; p.bet = 0;
   log(st, `${p.name} leaves the table`);
-  if (st.phase === "playing") {
+  if (st.phase === "playing" || st.phase === "insurance") {
     p.left = true; p.hands.forEach((h) => (h.done = true));
-    if (st.cur && st.cur.p === i) advance(st, sec, now);
+    if (st.phase === "insurance") { if (p.ins === null) p.ins = 0; if (!st.players.some((q) => !q.left && q.ins === null)) peek(st, sec, now); }
+    else if (st.cur && st.cur.p === i) advance(st, sec, now);
   } else {
     st.players.splice(i, 1);
     if (st.hostId === p.id) st.hostId = (st.players[0] || {}).id || null;
@@ -225,8 +268,9 @@ export function roundStats(p) {
   return s;
 }
 
-// Basic strategy for these rules (6 decks, S17, double after split). Returns hit/stand/double/split.
-export function advise(cards, up, canDbl, canSpl) {
+// Basic strategy for these rules (6 decks, S17, double after split, late surrender).
+// Returns hit/stand/double/split/surrender. Insurance is never worth it without counting cards.
+export function advise(cards, up, canDbl, canSpl, canSur) {
   const u = cardVal(up), { total, soft } = handValue(cards);
   if (canSpl && cards.length === 2 && cardVal(cards[0]) === cardVal(cards[1])) {
     const v = cardVal(cards[0]);
@@ -234,6 +278,7 @@ export function advise(cards, up, canDbl, canSpl) {
       (v === 6 && u <= 6) || (v === 4 && (u === 5 || u === 6)) || ((v === 2 || v === 3) && u <= 7);
     if (split) return "split";
   }
+  if (canSur && !soft && cards.length === 2 && ((total === 16 && u >= 9) || (total === 15 && u === 10))) return "surrender";
   const dbl = (ok) => (ok && canDbl ? "double" : null);
   if (soft && cards.length >= 2) {
     if (total >= 20) return "stand";

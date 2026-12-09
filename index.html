@@ -409,7 +409,9 @@ body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .
 .cards .card+.card{margin-left:calc(var(--cw)*-.42)}
 .val{font:800 13px Archivo,sans-serif;background:rgba(0,0,0,.45);border-radius:99px;padding:1px 9px;white-space:nowrap}
 .res{font:700 11px Inter,sans-serif;border-radius:4px;padding:1px 7px;background:#3a3c42;color:#e3e4e6;white-space:nowrap}
-.res.win{background:var(--lime);color:#111}.res.bj{background:#f2bf4a;color:#111}.res.push{background:#f3f3f4;color:#111}.res.lose,.res.bust{background:#3a3c42;color:#cfd0d4}
+.res.win{background:var(--lime);color:#111}.res.bj{background:#f2bf4a;color:#111}.res.push{background:#f3f3f4;color:#111}.res.lose,.res.bust,.res.surrender{background:#3a3c42;color:#cfd0d4}
+.bjsub{display:flex;gap:8px;margin-top:8px}.bjsub button{flex:1 1 0;min-height:40px;font-size:14px}
+#bjsur{background:transparent;border-color:#e57373;color:#f2a5a5}#bjins{background:#f2bf4a;color:#111}#bjnoins{background:#2a2c31;border-color:#4a4d55}
 .betstk{display:flex;align-items:flex-end;gap:4px}
 .betstk b{font:700 12px Archivo,sans-serif;background:rgba(0,0,0,.4);border-radius:99px;padding:0 7px}
 .splate{display:flex;align-items:center;gap:8px;background:#1d1e21;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px;text-align:left}
@@ -570,11 +572,11 @@ body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .
 <h2>Blackjack · <span>how to play</span></h2>
 <div class="cbox"><h4>THE GOAL</h4><p class="cnote" style="margin:0;color:#e3e4e6">Get closer to 21 than the dealer without going over. Number cards count their number, J Q K count 10, an ace counts 11 or 1.</p></div>
 <div class="cbox"><h4>ON YOUR TURN</h4>
-<dl class="cturn"><dt style="color:#5aa9ff">Hit</dt><dd>take another card</dd><dt style="color:#b7f23f">Stand</dt><dd>keep your total, end your turn</dd><dt style="color:#f2bf4a">Double</dt><dd>double the bet, take exactly one card</dd><dt style="color:#e3e4e6">Split</dt><dd>two cards of the same value become two hands</dd></dl></div>
+<dl class="cturn"><dt style="color:#5aa9ff">Hit</dt><dd>take another card</dd><dt style="color:#b7f23f">Stand</dt><dd>keep your total, end your turn</dd><dt style="color:#f2bf4a">Double</dt><dd>double the bet, take exactly one card</dd><dt style="color:#e3e4e6">Split</dt><dd>two cards of the same value become two hands</dd><dt style="color:#f2a5a5">Surrender</dt><dd>give up your first two cards and get half the bet back</dd></dl></div>
 <div class="cbox"><h4>PAYOUTS</h4>
-<dl class="cturn"><dt>3 : 2</dt><dd>blackjack: an ace and a 10-value card as your first two cards</dd><dt>1 : 1</dt><dd>beat the dealer, or the dealer busts</dd><dt>Push</dt><dd>same total: your bet comes back</dd></dl></div>
+<dl class="cturn"><dt>3 : 2</dt><dd>blackjack: an ace and a 10-value card as your first two cards</dd><dt>1 : 1</dt><dd>beat the dealer, or the dealer busts</dd><dt>Push</dt><dd>same total: your bet comes back</dd><dt>2 : 1</dt><dd>insurance: when the dealer shows an ace, half your bet on the dealer having blackjack</dd></dl></div>
 <div class="cbox"><h4>BASIC STRATEGY · SHORT VERSION</h4>
-<table class="bjs"><tr><th>Hard 17+</th><td>Stand</td></tr><tr><th>Hard 13–16</th><td>Stand against 2–6, hit against 7–A</td></tr><tr><th>Hard 12</th><td>Stand against 4–6, otherwise hit</td></tr><tr><th>11</th><td>Double against 2–10</td></tr><tr><th>10</th><td>Double against 2–9</td></tr><tr><th>Soft 18</th><td>Double against 2–6, stand on 7–8, hit on 9–A</td></tr><tr><th>Pairs</th><td>Always split aces and 8s. Never split 10s or 5s.</td></tr></table>
+<table class="bjs"><tr><th>Hard 17+</th><td>Stand</td></tr><tr><th>Hard 13–16</th><td>Stand against 2–6, hit against 7–A</td></tr><tr><th>Hard 12</th><td>Stand against 4–6, otherwise hit</td></tr><tr><th>11</th><td>Double against 2–10</td></tr><tr><th>10</th><td>Double against 2–9</td></tr><tr><th>Soft 18</th><td>Double against 2–6, stand on 7–8, hit on 9–A</td></tr><tr><th>Pairs</th><td>Always split aces and 8s. Never split 10s or 5s.</td></tr><tr><th>Surrender</th><td>Hard 16 against 9–A, hard 15 against 10</td></tr><tr><th>Insurance</th><td>Never: it loses money in the long run</td></tr></table>
 <p class="cnote">The coach on your turn uses the full table for these rules.</p></div>
 </aside>
 </div>
@@ -1438,13 +1440,14 @@ $('bjcreate').onclick=async e=>{
 $('bjjoin').onclick=()=>joinFlow($('bjcode').value);
 $('bjcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('bjjoin').click()});
 
-const RES={win:'Win',bj:'Blackjack',push:'Push',lose:'Lose',bust:'Bust'};
-const ACOL={hit:'#5aa9ff',stand:'#b7f23f',double:'#f2bf4a',split:'#e3e4e6'};
-function vtext(cards){
+const RES={win:'Win',bj:'Blackjack',push:'Push',lose:'Lose',bust:'Bust',surrender:'Surrender'};
+const ACOL={hit:'#5aa9ff',stand:'#b7f23f',double:'#f2bf4a',split:'#e3e4e6',surrender:'#f2a5a5'};
+// A finished hand shows one total; a live soft hand shows both (7 / 17).
+function vtext(cards,done){
   const{total,soft}=BJ.handValue(cards);
   if(BJ.isBJ(cards))return 'Blackjack';
   if(total>21)return total+' · Bust';
-  return soft&&total<21?`${total-10} / ${total}`:String(total);
+  return soft&&total<21&&!done?`${total-10} / ${total}`:String(total);
 }
 // Cards that appeared since the last draw deal in, one after another.
 function dealt(key,cards,lead){
@@ -1457,6 +1460,7 @@ function bjWhy(act,cards,up){
   const hand=act==='split'||pair&&total!==21?`a pair of ${BJ.cs(cards[0]).slice(0,-1)}s`:`${soft&&total<21?'soft':'hard'} ${total}`;
   const why={
     split:'Two separate hands win more often than this one does.',
+    surrender:'This hand loses far more often than it wins. Getting half back costs less than playing it out.',
     double:'One more card is likely to give you a strong hand, so put more on it.',
     stand:total>=17?'Another card would bust you too often.':'The dealer is likely to bust with that card, so let them take the risk.',
     hit:total<=11?'One more card can’t bust you.':'The dealer probably ends on 17 or more, so you need to improve.'}[act];
@@ -1477,15 +1481,15 @@ function bjDraw(){
   const d=st.dealer,nd=d.cards.length;
   const dHTML=nd?dealt('d',d.cards,st.phase==='over'?250:0)+(d.hidden?card(null):''):'<div class="card slot" role="img" aria-label="No card yet"></div><div class="card slot" role="img" aria-label="No card yet"></div>';
   const dLate=st.phase==='over'?250+Math.max(0,nd-2)*220+250:0;
-  setH($('bjd'),`<span class="bjlbl">Dealer</span><div class="cards">${dHTML}</div>${nd?`<span class="val reveal" style="animation-delay:${dLate}ms">${d.hidden?BJ.cardVal(d.cards[0])===11?'A':BJ.cardVal(d.cards[0]):vtext(d.cards)}</span>`:''}`);
+  setH($('bjd'),`<span class="bjlbl">Dealer</span><div class="cards">${dHTML}</div>${nd?`<span class="val reveal" style="animation-delay:${dLate}ms">${d.hidden?BJ.cardVal(d.cards[0])===11?'A':BJ.cardVal(d.cards[0]):vtext(d.cards,true)}</span>`:''}`);
   // players
   const spot=(p,i)=>{
     const isMe=p.id===meId,turn=st.phase==='playing'&&st.cur&&st.cur.p===i;
     let hands;
-    if(p.hands.length)hands=p.hands.map((h,k)=>`<div class="bh${turn&&st.cur.h===k?' on':''}"><div class="cards">${dealt(p.id+':'+k,h.cards,0)}</div><span class="val">${vtext(h.cards)}</span>${h.result?`<span class="res ${h.result} reveal" style="animation-delay:${dLate}ms">${RES[h.result]}${h.pay>h.bet?' +'+nf(h.pay-h.bet):''}</span>`:''}<span class="betstk">${stack(h.bet,8)}<b>${nf(h.bet)}</b></span></div>`).join('');
+    if(p.hands.length)hands=p.hands.map((h,k)=>`<div class="bh${turn&&st.cur.h===k?' on':''}"><div class="cards">${dealt(p.id+':'+k,h.cards,0)}</div><span class="val">${vtext(h.cards,h.done)}</span>${h.result?`<span class="res ${h.result} reveal" style="animation-delay:${dLate}ms">${RES[h.result]}${h.pay>h.bet?' +'+nf(h.pay-h.bet):''}</span>`:''}<span class="betstk">${stack(h.bet,8)}<b>${nf(h.bet)}</b></span></div>`).join('');
     else if(p.bet)hands=`<div class="bh"><span class="betstk">${stack(p.bet,8)}<b>${nf(p.bet)}</b></span><span class="res push">Bet in</span></div>`;
-    else hands=`<div class="bh empty">${st.phase==='betting'?(p.out?'Needs chips':'Betting…'):st.phase==='playing'?'Sits out':''}</div>`;
-    return`<div class="spot${isMe?' me':''}${p.left?' gone':''}"><div class="hands">${hands}</div><div class="splate">${avh(p.av,p.col)}<div><div class="nm">${isMe&&on?'You':p.name}${on&&st.hostId===p.id?' <span class="pos">Host</span>':''}</div><div class="ch">${nf(p.chips)}</div></div></div></div>`};
+    else hands=`<div class="bh empty">${st.phase==='betting'?(p.out?'Needs chips':'Betting…'):st.phase==='playing'||st.phase==='insurance'?'Sits out':''}</div>`;
+    return`<div class="spot${isMe?' me':''}${p.left?' gone':''}"><div class="hands">${hands}</div><div class="splate">${avh(p.av,p.col)}<div><div class="nm">${isMe&&on?'You':p.name}${on&&st.hostId===p.id?' <span class="pos">Host</span>':''}</div><div class="ch">${nf(p.chips)}${p.ins>0?` · ${p.insPay?`insurance +${nf(p.insPay-p.ins)}`:st.phase==='insurance'?`insured ${nf(p.ins)}`:'insurance lost'}`:''}</div></div></div></div>`};
   const others=st.players.map((p,i)=>p.id===meId?'':spot(p,i)).join('');
   setH($('bjspots'),(others?`<div class="others">${others}</div>`:'')+spot(me,mi));
   bjControls(st,on,me,mi);
@@ -1512,17 +1516,29 @@ function bjControls(st,on,me,mi){
     A.innerHTML=me.out?`<div class="status"><span style="flex:1 1 200px">You need at least ${BJ.MIN_BET} chips to bet.</span>${rebuy}</div>`
       :`<div class="status"><span style="flex:1 1 200px">Your bet: <b>${nf(me.bet)}</b>. Waiting for the others…${clk}</span><button type="button" id="bjchg">Change bet</button></div>`;
     b('bjchg',()=>{BJSEL=me.bet;send('bet',{amount:0})});
+  }else if(st.phase==='insurance'){
+    if(me.ins===null){
+      const c=BJ.insCost(me),go=take=>{a.querySelectorAll('button').forEach(x=>x.disabled=true);a._h=null;if(on)send('insure',{take});else soloDo(()=>BJ.insure(SOLO.st,SOLO.sec,0,take,0))};
+      A.innerHTML=`<div class="yt">Insurance?${on?clk:''}</div>
+        <p class="small" style="margin:6px 0 0">The dealer shows an ace. Insurance costs <b>${nf(c)}</b> (half your bet) and pays 2 to 1 if the dealer has blackjack.</p>
+        <div class="acts bjacts" style="margin-top:10px"><button type="button" id="bjnoins">No insurance</button><button type="button" id="bjins">Insure ${nf(c)}</button></div>
+        ${V.rec?`<div class="rhint" style="margin-top:10px">Recommended: <b style="color:#b7f23f">No insurance</b>. The dealer has blackjack less than a third of the time, so insurance loses money in the long run.</div>`:''}
+        <div class="keys" style="margin-top:6px">Keys: I insure · N no insurance</div>`;
+      b('bjins',()=>go(true));b('bjnoins',()=>go(false));
+      if(V.rec){const e=$('bjnoins');e.classList.add('rec');e.style.setProperty('--rc','#b7f23f')}
+    }else A.innerHTML=`<div class="status"><span class="dots"><i></i><i></i><i></i></span>${me.ins>0?`Insured for ${nf(me.ins)}. `:''}Waiting for the others to decide on insurance…${on?clk:''}</div>`;
   }else if(st.phase==='playing'){
     const my=st.cur&&st.cur.p===mi,h=my?me.hands[st.cur.h]:null;
     if(!my){const p=st.cur&&st.players[st.cur.p];A.innerHTML=`<div class="status"><span class="dots"><i></i><i></i><i></i></span>${p?`${p.name} is playing`:'The dealer is playing'}…${on?clk:''}</div>`}
     else{
-      const cd=BJ.canDouble(me,h),cp=BJ.canSplit(me,h),rec=V.rec?BJ.advise(h.cards,st.dealer.cards[0],cd,cp):null;
+      const cd=BJ.canDouble(me,h),cp=BJ.canSplit(me,h),cs=BJ.canSurrender(me,h),rec=V.rec?BJ.advise(h.cards,st.dealer.cards[0],cd,cp,cs):null;
       A.innerHTML=`<div class="yt">Your turn${me.hands.length>1?` · hand ${st.cur.h+1} of ${me.hands.length}`:''}${on?clk:''}</div>
         <div class="acts bjacts" style="margin-top:10px"><button type="button" id="bjhit">Hit</button><button type="button" id="bjstand">Stand</button><button type="button" id="bjdbl"${cd?'':' disabled'}>Double</button><button type="button" id="bjsplit"${cp?'':' disabled'}>Split</button></div>
+        ${cs?`<div class="bjsub"><button type="button" id="bjsur">Surrender · get ${nf(Math.floor(h.bet/2))} back</button></div>`:''}
         ${rec?`<div class="rhint" style="margin-top:10px">Recommended: <b style="color:${ACOL[rec]}">${rec[0].toUpperCase()+rec.slice(1)}</b>. ${bjWhy(rec,h.cards,st.dealer.cards[0])}</div>`:''}
-        <div class="keys" style="margin-top:6px">Keys: H hit · S stand · D double · P split</div>`;
-      const ids={hit:'bjhit',stand:'bjstand',double:'bjdbl',split:'bjsplit'};
-      Object.entries(ids).forEach(([t,id])=>{const e=$(id);e.onclick=()=>{a.querySelectorAll('button').forEach(x=>x.disabled=true);a._h=null;if(on)send('act',{type:t});else soloDo(()=>BJ.act(SOLO.st,SOLO.sec,0,t,0))};if(rec===t){e.classList.add('rec');e.style.setProperty('--rc',ACOL[t])}});
+        <div class="keys" style="margin-top:6px">Keys: H hit · S stand · D double · P split${cs?' · R surrender':''}</div>`;
+      const ids={hit:'bjhit',stand:'bjstand',double:'bjdbl',split:'bjsplit',surrender:'bjsur'};
+      Object.entries(ids).forEach(([t,id])=>{const e=$(id);if(!e)return;e.onclick=()=>{a.querySelectorAll('button').forEach(x=>x.disabled=true);a._h=null;if(on)send('act',{type:t});else soloDo(()=>BJ.act(SOLO.st,SOLO.sec,0,t,0))};if(rec===t){e.classList.add('rec');e.style.setProperty('--rc',ACOL[t])}});
     }
   }else{
     A.innerHTML=`<div class="status"><span style="flex:1 1 220px">${st.res}</span>${rebuy}<button type="button" id="bjnext" class="prim">Next round${on?clk:''}</button></div>`;
@@ -1533,7 +1549,7 @@ function bjControls(st,on,me,mi){
 }
 document.addEventListener('keydown',e=>{
   if(document.body.dataset.screen!=='bj'||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;
-  const id={h:'bjhit',s:'bjstand',d:'bjdbl',p:'bjsplit',n:'bjnext',enter:'bjdeal'}[e.key.toLowerCase()],el=id&&$(id);
+  const ids={h:['bjhit'],s:['bjstand'],d:['bjdbl'],p:['bjsplit'],r:['bjsur'],i:['bjins'],n:['bjnext','bjnoins'],enter:['bjdeal']}[e.key.toLowerCase()]||[],el=ids.map($).find(Boolean);
   if(el&&!el.disabled){e.preventDefault();el.click()}
 });
 
@@ -1551,7 +1567,10 @@ const boot=()=>{
   // Check the saved session, then refresh the profile and send any results played offline.
   if(W.p)sbc().then(async c=>{
     const{data}=await c.auth.getSession();
-    if(!data.session){if(!ON){W.p=null;try{localStorage.removeItem('bs-profile')}catch(e){}wUI();go('auth');toast('Please sign in again.')}return}
+    // Online, also ask the server: the account may have been deleted. Offline, trust the saved session.
+    let gone=!data.session;
+    if(!gone&&navigator.onLine){const{error}=await c.auth.getUser();gone=!!error&&[401,403,404].includes(error.status);if(gone)await c.auth.signOut({scope:'local'}).catch(()=>{})}
+    if(gone){if(!ON){W.p=null;try{localStorage.removeItem('bs-profile')}catch(e){}wUI();go('auth');toast('Please sign in again.')}return}
     await wFlush();wRefresh();
   }).catch(()=>{});
   bjLoad().catch(()=>{});
