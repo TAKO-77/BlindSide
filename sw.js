@@ -1,6 +1,6 @@
 // Offline cache for the BlindSide PWA.
 // Bump VERSION whenever index.html or the icons change, so phones pick up the new files.
-const VERSION = 'blindside-v8';
+const VERSION = 'blindside-v9';
 const SHELL = [
   './',
   './index.html',
@@ -9,7 +9,8 @@ const SHELL = [
   './icons/icon-512.png',
   './icons/maskable-512.png',
   './icons/apple-touch-icon.png',
-  './icons/favicon.png'
+  './icons/favicon.png',
+  './supabase/functions/poker/blackjack.js'
 ];
 
 self.addEventListener('install', e => {
