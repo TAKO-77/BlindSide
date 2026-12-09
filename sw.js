@@ -1,6 +1,6 @@
 // Offline cache for the BlindSide PWA.
 // Bump VERSION whenever index.html or the icons change, so phones pick up the new files.
-const VERSION = 'blindside-v12';
+const VERSION = 'blindside-v13';
 const SHELL = [
   './',
   './index.html',

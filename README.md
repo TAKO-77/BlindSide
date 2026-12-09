@@ -13,7 +13,7 @@ Learn and play no-limit Texas Hold'em and blackjack in the browser. Practice aga
 - **Odds assistant:** win, tie and lose odds from Monte Carlo run-outs, hand strength, price to call and a live recommended action.
 - **Outs panel:** the exact cards that improve your hand and how often they arrive.
 - **Cheat sheet:** hand rankings, the actions on your turn and the order of a hand.
-- **View menu:** show or hide the odds assistant, the cheat sheet, the recommended actions and the bots' cards. **Just the table** hides every helper at once and brings them back when turned off.
+- **View menu:** show or hide the odds assistant, the cheat sheet, the recommended actions and the bots' cards. **Just the table** hides every helper at once and brings them back when turned off. At the blackjack table the menu has Just the table, the rules panel and the recommended actions.
 - **Play with friends:** create a room, share the link or the 5-letter code, and add bots to fill seats. Each player gets 30 seconds per turn.
 - **Animated start-up:** chips drop into a stack and the BlindSide chip spins out on top when the app opens.
 - **Phone layout:** the table opens in landscape on phones, with a portrait layout on request.

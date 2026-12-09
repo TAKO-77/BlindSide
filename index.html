@@ -339,7 +339,10 @@ a.brand{color:inherit;text-decoration:none}
 .av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c,#2a2c31);font-size:18px;line-height:1;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}
 .av.s{width:20px;height:20px;font-size:12px}
 .av.xl{width:84px;height:84px;font-size:46px}
-body:not([data-screen=game]) #view{display:none}
+body:not([data-screen=game]):not([data-screen=bj]) #view{display:none}
+body[data-screen=bj] #lodds,body[data-screen=bj] #lstudy{display:none}
+#bj.no-cheat .bjhelp{display:none}
+@media(min-width:1200px){#bj.no-cheat{grid-template-columns:minmax(0,900px)}}
 body:not([data-screen=game]):not([data-screen=bj]) #newt{display:none}
 body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .tabs,body[data-screen=auth] .wal{display:none}
 .learn{display:none}body[data-screen=game] .learn,body[data-screen=pokerhub] .learn{display:block}
@@ -464,7 +467,7 @@ body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .
 <nav>
 <a class="brand" href="#play" aria-label="BlindSide home"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#d8323a"/><circle cx="15" cy="15" r="11.5" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/><circle cx="15" cy="15" r="7" fill="#fbf9f4"/><path d="M15 10.5c2 2.2 4 3.3 4 5.1a2 2 0 0 1-3.4 1.4l.6 2.3h-2.4l.6-2.3A2 2 0 0 1 11 15.6c0-1.8 2-2.9 4-5.1z" fill="#16181c"/></svg><span>BlindSide</span></a>
 <div class="tabs" id="tabs"><a href="#play" data-tab="play">Play</a><a href="#profile" data-tab="profile">Profile</a></div>
-<div class="navr"><a class="wal" id="wal" href="#profile" aria-label="Your wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog"><input type="checkbox" id="study"> Show bot cards</label></div></details><button class="ghost" id="newt">Leave table</button></div>
+<div class="navr"><a class="wal" id="wal" href="#profile" aria-label="Your wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog" id="lodds"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog" id="lstudy"><input type="checkbox" id="study"> Show bot cards</label></div></details><button class="ghost" id="newt">Leave table</button></div>
 </nav>
 
 <div class="wrap">
@@ -1071,11 +1074,13 @@ document.addEventListener('keydown',e=>{
 $('study').onchange=()=>{if(ON&&ON.st)show(ON.st);else if(G&&P)render()};
 const V={odds:true,cheat:true,rec:true};
 try{Object.assign(V,JSON.parse(localStorage.getItem('hpt-view')||'{}'))}catch(e){}
+// Blackjack has no odds assistant, so there the switch only looks at the rules panel and the coach.
+const bareOn=()=>!V.cheat&&!V.rec&&(!V.odds||document.body.dataset.screen==='bj');
 const applyView=()=>{
-  $('vodds').checked=V.odds;$('vcheat').checked=V.cheat;$('vrec').checked=V.rec;$('vbare').checked=!V.odds&&!V.cheat&&!V.rec;
-  $('game').classList.toggle('no-odds',!V.odds);$('game').classList.toggle('no-cheat',!V.cheat);
+  $('vodds').checked=V.odds;$('vcheat').checked=V.cheat;$('vrec').checked=V.rec;$('vbare').checked=bareOn();
+  $('game').classList.toggle('no-odds',!V.odds);$('game').classList.toggle('no-cheat',!V.cheat);$('bj').classList.toggle('no-cheat',!V.cheat);
   try{localStorage.setItem('hpt-view',JSON.stringify(V))}catch(e){}
-  if(ON&&ON.st)show(ON.st);else if(G&&P&&!$('game').hidden)render()
+  if(ON&&ON.st)show(ON.st);else if(G&&P&&!$('game').hidden)render();else if(document.body.dataset.screen==='bj')bjDraw()
 };
 [['vodds','odds'],['vcheat','cheat'],['vrec','rec']].forEach(([id,k])=>$(id).onchange=()=>{V[k]=$(id).checked;applyView()});
 // Just the table: hide every helper at once; turning it off brings back what was on before.
@@ -1289,6 +1294,7 @@ function go(sc){
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===(sc==='profile'?'profile':'play')));
   const h=Object.keys(ROUTE).find(k=>ROUTE[k]===sc);
   if(h&&location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h);
+  $('vbare').checked=bareOn();
   if(sc==='home')homeUI();else if(sc==='profile')profileUI();else if(sc==='pokerhub')pokerHubUI();else if(sc==='bjhub')$('bjerr').textContent='';
   window.scrollTo(0,0);
 }
