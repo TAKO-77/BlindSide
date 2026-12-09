@@ -45,7 +45,9 @@ Chip denominations in stacks: 100 black `#25272B`, 25 green `#1F9A5C`, 5 red `#D
 | ≤ 560px, portrait | Phone: seats on an arc around the player, sticky bottom action bar |
 | Landscape, height ≤ 520px | Phone sideways: table on the left, action panel on the right |
 
-On a portrait phone at the table, a dialog asks to turn the phone, with **Play upright instead**. Fixed UI respects `env(safe-area-inset-*)`.
+Screens: sign-in, home (two game cards and a room-code box), the poker and blackjack lobbies, the tables, and the profile. The top bar has the Play/Profile tabs and the wallet pill (avatar and balance). The blackjack table is a half-moon felt with the dealer at the top and each player's hands in a row below.
+
+On a portrait phone at the poker table, a dialog asks to turn the phone, with **Play upright instead**. Fixed UI respects `env(safe-area-inset-*)`.
 
 ## 05 Motion
 - Chips fly from a seat to its bet, slide to the pot at the end of a round and arc to the winner at the end of the hand (Web Animations API, `flyIn`, `collect`, `flyOut`).
@@ -55,5 +57,8 @@ On a portrait phone at the table, a dialog asks to turn the phone, with **Play u
 ## 06 Components
 - **Buttons:** 48px high (52px in the phone bar). Fold is outlined, Call is white, Raise is lime, `.prim` is lime, `.ghost` is a lime outline.
 - **Recommended action:** a coloured ring around the matching button and a coloured card in the odds assistant.
+- **Avatar:** an emoji on a round coloured background (`.av`, small `.s`, large `.xl`). 16 emoji and 8 colours.
+- **Dialog:** `.modal` with a `.dlg` card, used to join a room and to confirm leaving a table or signing out.
+- **Blackjack chips:** round bet buttons for 10, 25, 100 and 500, with Clear, Last bet and ×2.
 - **Toast:** bottom centre, 3.5 s, for errors and confirmations.
 - **Update notice:** a lime-bordered pill at the top. A new version installs straight away; in an online room it says it will install once the room is back in the lobby, then reloads into the same seat.

@@ -2,15 +2,15 @@
 
 ## 01 Product Overview
 - **Product name:** BlindSide
-- **Tagline:** Texas Hold'em with friends.
-- **Description:** BlindSide teaches no-limit Texas Hold'em by playing. You practise against bots with a live odds assistant that explains every decision, or open a room and play with friends from your phones.
+- **Tagline:** Poker and blackjack with friends.
+- **Description:** BlindSide teaches no-limit Texas Hold'em and blackjack by playing. You practise against bots or the dealer with a coach that explains every decision, or open a room and play with friends from your phones. One account keeps a practice-chip wallet and your stats.
 - **Platforms:** one installable web app (PWA) for phones and computers, published at https://tako-77.github.io/blindside/.
 
 ## 02 Problem
-Most poker apps are built around real money, accounts and ads. Beginners have nowhere simple to learn why a call or a fold is right, and friends have no quick way to play a private game with practice chips.
+Most card game apps are built around real money and ads. Beginners have nowhere simple to learn why a call or a fold is right, and friends have no quick way to play a private game with practice chips.
 
 ## 03 Goal
-A free, account-free table where a beginner learns the maths of each decision while playing, and where a group of friends can start a private game in seconds from a shared link.
+A free table where a beginner learns the maths of each decision while playing, and where a group of friends can start a private game in seconds from a shared link. A simple account (username and password, no email) keeps the wallet and stats across devices.
 
 ## 04 Target Users
 - Beginners learning the rules, hand rankings and pot odds.
@@ -18,6 +18,11 @@ A free, account-free table where a beginner learns the maths of each decision wh
 - Groups of friends who want a quick private game with practice chips.
 
 ## 05 Core Features
+- **Account:** username (3 to 16 letters, numbers or _) and password, no email. There is no password reset.
+- **Home screen:** pick Texas Hold'em or blackjack, or join any room by its code.
+- **Wallet:** one balance of practice chips shared by both games. It starts at 10,000 and can be refilled to 10,000 for free when it drops under 100. Poker buy-ins and blackjack bets come out of it, and chips left at a table go back to it.
+- **Profile:** avatar (an emoji on a coloured background, picked from a set), wallet, refill, and stats per game (hands, wins, win rate, net chips, biggest win; blackjack also counts losses, pushes and blackjacks).
+- **Blackjack:** solo against the dealer or online with up to 7 friends. 6 decks, the dealer stands on soft 17 and peeks for blackjack, blackjack pays 3 to 2, double on any first two cards, split up to 4 hands (split aces take one card). Bets 10 to 1,000. A basic-strategy coach shows the recommended move and why.
 - **Practice table:** 1 to 8 bots, three difficulties (Easy, Medium, Hard), buy-in of 1,000, 2,000 or 5,000 chips, blinds 10/20.
 - **Odds assistant:** win, tie and lose from Monte Carlo run-outs, hand strength, price to call and a live recommended action.
 - **Outs panel:** the exact cards that improve the hand and how often they arrive.
@@ -28,7 +33,8 @@ A free, account-free table where a beginner learns the maths of each decision wh
 
 ## 06 Out of Scope
 - Real money, deposits, payouts or anything that could be gambling.
-- User accounts, friends lists, chat and leaderboards.
+- Email, password reset, friends lists, chat and leaderboards.
+- Blackjack insurance, surrender and side bets.
 - Tournaments, other poker variants and limit betting.
 
 ## 07 Success Metrics

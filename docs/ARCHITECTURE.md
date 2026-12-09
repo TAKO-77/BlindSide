@@ -1,7 +1,7 @@
 # Architecture
 
 ## 01 Overview
-One static page served by GitHub Pages, plus a Supabase project for online rooms.
+One static page served by GitHub Pages, plus a Supabase project for accounts, wallets and online rooms.
 
 ```
 Phone / browser ──► index.html (game, bots, odds, UI)        GitHub Pages
@@ -19,26 +19,34 @@ Phone / browser ──► index.html (game, bots, odds, UI)        GitHub Pages
 | `manifest.webmanifest` | PWA manifest: name, icons, landscape orientation. |
 | `icons/`, `og-image.png` | App icons and the link preview image. |
 | `supabase/functions/poker/index.ts` | Edge Function: HTTP actions, room storage, player tokens. |
-| `supabase/functions/poker/engine.ts` | Pure table engine (dealing, betting rules, bots, showdown, side pots). No I/O. |
+| `supabase/functions/poker/engine.ts` | Pure poker engine (dealing, betting rules, bots, showdown, side pots). No I/O. |
+| `supabase/functions/poker/blackjack.js` | Pure blackjack engine (shoe, dealing, hit/stand/double/split, dealer, payouts, basic strategy). Plain ES module: the Edge Function uses it for rooms and the page imports it for solo play. |
 | `supabase/migrations/` | Tables, row level security, `load_room` / `save_room`, Realtime publication. |
-| `scripts/test-engine.ts` | `node:assert` tests of the engine. |
+| `scripts/test-engine.ts`, `scripts/test-blackjack.ts` | `node:assert` tests of the two engines. |
 | `docs/` | Product, design and architecture notes. |
 
-## 03 Practice mode
-Everything runs in `index.html`. The table is saved in `localStorage` (`hpt-table`) at the start and end of each hand and when the app goes to the background, and resumed on the next visit. View choices are in `hpt-view`.
+## 03 Accounts and wallet
+- **Sign-up** goes through the Edge Function (`signup`), which creates a Supabase Auth user with a hidden address `<username>@users.blindside.invalid` and its `profiles` row. Sign-in uses `signInWithPassword` with the same address. The session is kept in `localStorage` (`bs-auth`).
+- **`profiles`** holds username, avatar, colour, `balance` and `stats` (per game). RLS lets a user read their own row and change only avatar and colour.
+- **Games on the device** (practice poker, solo blackjack) change the wallet locally first. The changes queue in `localStorage` (`bs-pend-<user id>`) and sync through the `wallet_apply` RPC, so play works offline. `wallet_refill` refills to 10,000 below 100.
+- **Online rooms** move chips on the server only: `create`, `join` and `rebuy` take the buy-in (`wallet_take`), `leave` and the idle-room clean-up pay back (`wallet_give`), and stats are added once per finished hand (`stats_add`). These three functions are for the service role only.
 
-## 04 Online rooms
-- **Dealer on the server.** Only the Edge Function sees the deck and the hole cards. Clients call it with `{ action, room, token }`; actions are `create`, `join`, `cards`, `start`, `act`, `next`, `tick`, `add_bot`, `remove_bot`, `rebuy`, `leave`.
+## 04 Practice mode
+Poker runs in `index.html`; solo blackjack uses `blackjack.js` in the page. The poker table is saved in `localStorage` (`bs-table-<user id>`) and offered again on the poker screen, with Resume or Cash out. Solo blackjack is saved in `bs-bj-<user id>`. View choices are in `hpt-view`.
+
+## 05 Online rooms
+- **Dealer on the server.** Only the Edge Function sees the deck and the hole cards. Clients call it with `{ action, room, token }`; actions are `peek`, `create`, `join`, `cards`, `start`, `act`, `bet`, `next`, `tick`, `add_bot`, `remove_bot`, `rebuy`, `leave`. `create` and `join` need the player's sign-in token; `state.game` is `poker` or `blackjack`.
 - **Public state** (`rooms.state`) holds seats, chips, bets, board and results. Everyone in the room reads it through Realtime, with an 8 s poll as backup. A player's own cards come only from the `cards` action or an action response.
 - **Secrets** (`room_secrets`) hold the deck, the hole cards and SHA-256 hashes of the player tokens. RLS is on with no policies, so only the service role can read it.
 - **Concurrency.** `save_room` writes only if the version is unchanged (optimistic locking, five retries) and stamps `state.rev`, which clients use to drop stale updates.
 - **Turn clock.** A human has 30 s. Any client calls `tick` once the deadline passes; the server checks or folds for that player. Six seconds after a hand ends, `tick` starts the next one.
 - **Bots** act inside the same request until a human must act, so several bot actions can arrive together.
-- **Clean-up.** Rooms idle for more than 2 days are deleted when a new room is created.
-- **Reconnecting.** The client keeps `{ room, token, playerId }` in `localStorage` (`bs-online`) and rejoins on the next visit.
+- **Blackjack rooms** have a 20 s betting window and 30 s per turn; the dealer's hole card stays in `room_secrets` until the dealer plays.
+- **Clean-up.** Rooms idle for more than 2 days are deleted when a new room is created, and the chips still on them go back to their owners.
+- **Reconnecting.** The client keeps `{ room, token, playerId, game }` in `localStorage` (`bs-online`) and rejoins on the next visit.
 
-## 05 Deploying
+## 06 Deploying
 - **App:** push to `main`; GitHub Pages publishes in about a minute.
 - **Database:** `npx supabase db push --remote` (without `--remote` the CLI targets a local stack).
 - **Function:** `npx supabase functions deploy poker --no-verify-jwt`.
-- **Tests:** `node scripts/test-engine.ts` (Node 22.18 or later).
+- **Tests:** `node scripts/test-engine.ts` and `node scripts/test-blackjack.ts` (Node 22.18 or later).
