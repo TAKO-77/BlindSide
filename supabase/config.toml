@@ -1,0 +1,5 @@
+project_id = "blindside"
+
+[functions.poker]
+# The function checks its own per-player tokens, so no Supabase JWT is required.
+verify_jwt = false
