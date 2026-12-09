@@ -1,6 +1,6 @@
-// Offline cache for the Hold'em Practice Table PWA.
+// Offline cache for the BlindSide PWA.
 // Bump VERSION whenever index.html or the icons change, so phones pick up the new files.
-const VERSION = 'holdem-v3';
+const VERSION = 'blindside-v4';
 const SHELL = [
   './',
   './index.html',
