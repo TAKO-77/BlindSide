@@ -58,6 +58,7 @@ h3{font-size:17px}
 .view[open] summary::after{transform:translateY(2px) rotate(-135deg)}
 .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:6px 14px;width:250px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .menu .tog{color:var(--ink);font-size:15px}
+.msep{border:0;border-top:1px solid var(--line);margin:4px 0}
 .cheat h2{font-size:24px;margin-bottom:14px}.cheat h2 span{color:#f2bf4a}
 .cbox{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
 .cbox h4{margin:0 0 8px;font:700 12px Inter,sans-serif;color:#5fd39a;letter-spacing:.06em}
@@ -463,7 +464,7 @@ body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .
 <nav>
 <a class="brand" href="#play" aria-label="BlindSide home"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#d8323a"/><circle cx="15" cy="15" r="11.5" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/><circle cx="15" cy="15" r="7" fill="#fbf9f4"/><path d="M15 10.5c2 2.2 4 3.3 4 5.1a2 2 0 0 1-3.4 1.4l.6 2.3h-2.4l.6-2.3A2 2 0 0 1 11 15.6c0-1.8 2-2.9 4-5.1z" fill="#16181c"/></svg><span>BlindSide</span></a>
 <div class="tabs" id="tabs"><a href="#play" data-tab="play">Play</a><a href="#profile" data-tab="profile">Profile</a></div>
-<div class="navr"><a class="wal" id="wal" href="#profile" aria-label="Your wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog"><input type="checkbox" id="study"> Show bot cards</label></div></details><button class="ghost" id="newt">Leave table</button></div>
+<div class="navr"><a class="wal" id="wal" href="#profile" aria-label="Your wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog"><input type="checkbox" id="study"> Show bot cards</label></div></details><button class="ghost" id="newt">Leave table</button></div>
 </nav>
 
 <div class="wrap">
@@ -1071,12 +1072,18 @@ $('study').onchange=()=>{if(ON&&ON.st)show(ON.st);else if(G&&P)render()};
 const V={odds:true,cheat:true,rec:true};
 try{Object.assign(V,JSON.parse(localStorage.getItem('hpt-view')||'{}'))}catch(e){}
 const applyView=()=>{
-  $('vodds').checked=V.odds;$('vcheat').checked=V.cheat;$('vrec').checked=V.rec;
+  $('vodds').checked=V.odds;$('vcheat').checked=V.cheat;$('vrec').checked=V.rec;$('vbare').checked=!V.odds&&!V.cheat&&!V.rec;
   $('game').classList.toggle('no-odds',!V.odds);$('game').classList.toggle('no-cheat',!V.cheat);
   try{localStorage.setItem('hpt-view',JSON.stringify(V))}catch(e){}
   if(ON&&ON.st)show(ON.st);else if(G&&P&&!$('game').hidden)render()
 };
 [['vodds','odds'],['vcheat','cheat'],['vrec','rec']].forEach(([id,k])=>$(id).onchange=()=>{V[k]=$(id).checked;applyView()});
+// Just the table: hide every helper at once; turning it off brings back what was on before.
+$('vbare').onchange=()=>{
+  if($('vbare').checked){V.prev={odds:V.odds,cheat:V.cheat,rec:V.rec};V.odds=V.cheat=V.rec=false}
+  else{const p=V.prev&&(V.prev.odds||V.prev.cheat||V.prev.rec)?V.prev:{odds:true,cheat:true,rec:true};Object.assign(V,p)}
+  applyView();
+};
 document.addEventListener('click',e=>{if(!$('view').contains(e.target))$('view').open=false});
 applyView();
 [MQ,LS].forEach(m=>m.addEventListener?.('change',()=>{if(ON&&ON.st)show(ON.st);else if(G&&P&&!$('game').hidden)render()}));

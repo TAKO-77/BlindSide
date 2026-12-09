@@ -27,7 +27,7 @@ A free table where a beginner learns the maths of each decision while playing, a
 - **Odds assistant:** win, tie and lose from Monte Carlo run-outs, hand strength, price to call and a live recommended action.
 - **Outs panel:** the exact cards that improve the hand and how often they arrive.
 - **Cheat sheet:** hand rankings, the actions on your turn and the order of a hand.
-- **View menu:** show or hide the odds assistant, the cheat sheet, the recommended actions and the bots' cards.
+- **View menu:** show or hide the odds assistant, the cheat sheet, the recommended actions and the bots' cards. **Just the table** hides all the helpers at once and brings them back when turned off.
 - **Play with friends:** create a room, share the link or the 5-letter code, add or remove bots, 30 seconds per turn, rebuy when out of chips. Up to 9 seats.
 - **Phone:** landscape layout at the table, portrait layout on request, installable from the browser, practice mode offline, the table resumes after closing the app.
 
