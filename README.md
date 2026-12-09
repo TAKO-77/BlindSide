@@ -11,7 +11,7 @@ Learn and play no-limit Texas Hold'em in the browser. Practice against bots with
 - **Outs panel:** the exact cards that improve your hand and how often they arrive.
 - **Cheat sheet:** hand rankings, the actions on your turn and the order of a hand.
 - **Play with friends:** create a room, share the link or the 5-letter code, and add bots to fill seats. Each player gets 30 seconds per turn.
-- **Animated start-up:** the chip logo assembles from the screen edges when the app opens.
+- **Animated start-up:** chips drop into a stack and the BlindSide chip spins out on top when the app opens.
 - **Installable app (PWA):** works offline in practice mode and resumes your table when you come back.
 
 ## Install on your phone
@@ -44,4 +44,4 @@ Each player only ever receives their own two cards. Other players' cards become 
 
 ## Updating the app
 
-Change `VERSION` in `sw.js` (for example `blindside-v5`) whenever you change `index.html` or the icons, so installed apps fetch the new files.
+Change `VERSION` in `sw.js` (for example `blindside-v6`) whenever you change `index.html` or the icons, so installed apps fetch the new files.
