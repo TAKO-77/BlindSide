@@ -22,7 +22,7 @@ A free table where a beginner learns the maths of each decision while playing, a
 - **Home screen:** pick Texas Hold'em or blackjack, or join any room by its code.
 - **Wallet:** one balance of practice chips shared by both games. It starts at 10,000 and can be refilled to 10,000 for free when it drops under 100. Poker buy-ins and blackjack bets come out of it, and chips left at a table go back to it.
 - **Profile:** avatar (an emoji on a coloured background, picked from a set), wallet, refill, and stats per game (hands, wins, win rate, net chips, biggest win; blackjack also counts losses, pushes and blackjacks).
-- **Blackjack:** solo against the dealer or online with up to 7 friends. 6 decks, the dealer stands on soft 17 and peeks for blackjack, blackjack pays 3 to 2, double on any first two cards, split up to 4 hands (split aces take one card). Bets 10 to 1,000. A basic-strategy coach shows the recommended move and why.
+- **Blackjack:** solo against the dealer or online with up to 7 friends. 6 decks, the dealer stands on soft 17 and peeks for blackjack, blackjack pays 3 to 2, double on any first two cards, split up to 4 hands (split aces take one card), insurance when the dealer shows an ace (half the bet, pays 2 to 1), late surrender on the first two cards (half the bet back). Bets 10 to 1,000. A basic-strategy coach shows the recommended move and why.
 - **Practice table:** 1 to 8 bots, three difficulties (Easy, Medium, Hard), buy-in of 1,000, 2,000 or 5,000 chips, blinds 10/20.
 - **Odds assistant:** win, tie and lose from Monte Carlo run-outs, hand strength, price to call and a live recommended action.
 - **Outs panel:** the exact cards that improve the hand and how often they arrive.
@@ -34,7 +34,7 @@ A free table where a beginner learns the maths of each decision while playing, a
 ## 06 Out of Scope
 - Real money, deposits, payouts or anything that could be gambling.
 - Email, password reset, friends lists, chat and leaderboards.
-- Blackjack insurance, surrender and side bets.
+- Blackjack side bets and early surrender.
 - Tournaments, other poker variants and limit betting.
 
 ## 07 Success Metrics
