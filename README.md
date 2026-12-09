@@ -8,7 +8,7 @@ Learn and play no-limit Texas Hold'em and blackjack in the browser. Practice aga
 
 - **Account and wallet:** sign up with a username and password (no email). One wallet of practice chips for both games, starting at 10,000, with a free refill when it drops under 100.
 - **Profile:** pick an avatar and a colour, and see your stats for each game.
-- **Blackjack:** solo against the dealer or online with up to 7 friends. 6 decks, 3 to 2 blackjack, the dealer stands on soft 17, double, split, insurance and surrender, and a basic-strategy coach.
+- **Blackjack:** solo against the dealer or online with up to 7 friends. 6 decks, 3 to 2 blackjack, the dealer stands on soft 17, double, split, insurance and surrender, and a basic-strategy coach. Above the table, session stats show the net result, hands, hands won and biggest win since you sat down; they reset when you leave.
 - **Practice against bots:** 1 to 8 bots, three difficulties (Easy, Medium, Hard), buy-in of 1,000, 2,000 or 5,000 chips.
 - **Odds assistant:** win, tie and lose odds from Monte Carlo run-outs, hand strength, price to call and a live recommended action.
 - **Outs panel:** the exact cards that improve your hand and how often they arrive.

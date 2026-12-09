@@ -92,6 +92,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .stats div{display:grid;justify-items:end}
 .stats span{font-size:12px;color:var(--mute)}
 .stats b{font:700 17px Archivo,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats b span{font-size:inherit}
 .tw{position:relative;height:560px;margin-top:4px;--cw:34px}
 .felt{position:absolute;inset:46px 26px 56px;border-radius:999px;background:radial-gradient(ellipse at 50% 42%,var(--felt),var(--felt2) 78%);border:14px solid var(--wood);box-shadow:inset 0 0 0 3px #7a4a2e,inset 0 10px 40px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.5)}
 .felt::after{content:"";position:absolute;inset:7%;border-radius:999px;border:1.5px solid rgba(255,255,255,.12);pointer-events:none}
@@ -345,6 +346,8 @@ body[data-screen=bj] #lodds,body[data-screen=bj] #lstudy{display:none}
 @media(min-width:1200px){#bj.no-cheat{grid-template-columns:minmax(0,900px)}}
 body:not([data-screen=game]):not([data-screen=bj]) #newt{display:none}
 body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .tabs,body[data-screen=auth] .wal{display:none}
+/* Narrow phones at a table: logo only, so the wallet, View and Leave table fit on one line. */
+@media(max-width:420px){body[data-screen=game] .brand span,body[data-screen=bj] .brand span{display:none}#newt{white-space:nowrap}}
 .learn{display:none}body[data-screen=game] .learn,body[data-screen=pokerhub] .learn{display:block}
 .back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12px;color:var(--mute);text-decoration:none;font-weight:600}
 .hub{max-width:640px;margin:0 auto}
@@ -1133,7 +1136,7 @@ function leaveOnline(msg){
   if(!ON)return;const game=ON.game;clearInterval(ON.poll);clearInterval(ON.clock);if(ON.ch&&SBC)SBC.removeChannel(ON.ch);ON=null;
   try{localStorage.removeItem('bs-online')}catch(e){}
   history.replaceState(null,'',location.pathname);
-  if(G)G.hid++;G=null;P=null;BJSEL=0;
+  if(G)G.hid++;G=null;P=null;BJSEL=0;if(game==='blackjack'){BJS={};bjsSave()}
   go(game==='blackjack'?'bjhub':'pokerhub');if(msg)toast(msg);wRefresh();
 }
 const fmtTag=p=>{let t=(p.tag||'').replace(/^Wins (\d+)/,(m,v)=>'Wins '+nf(+v));if(/^(Call|Raise|Bet|All-in|Blind)$/.test(t)&&p.bet)t+=amt(p.bet);return t};
@@ -1142,7 +1145,7 @@ function recv(st){
   if(ON.st&&(st.rev||0)<=(ON.st.rev||0))return;
   if(st.game==='blackjack'){
     if(!st.players.some(p=>p.id===ON.pid))return leaveOnline('You are no longer at this table.');
-    ON.st=st;ON.game='blackjack';if(document.body.dataset.screen!=='bj')go('bj');bjDraw();bsReady();return;
+    ON.st=st;ON.game='blackjack';bjSess('room:'+st.code+':'+ON.pid,st);if(document.body.dataset.screen!=='bj')go('bj');bjDraw();bsReady();return;
   }
   if(ON.busy){ON.queued=st;return}
   if(!st.players.some(p=>p.id===ON.pid))return leaveOnline('You are no longer at this table.');
@@ -1406,6 +1409,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('jd').hidden)$('
 let BJ=null;
 const bjLoad=()=>BJ?Promise.resolve(BJ):import('./supabase/functions/poker/blackjack.js').then(m=>BJ=m);
 let SOLO=null,BJSEL=0,BJLAST=0,BJSEEN={round:-1};
+// Session stats: since you sat down at this table (solo, or one room). Kept across reloads.
+let BJS={};try{BJS=JSON.parse(localStorage.getItem('bs-bjsess')||'{}')||{}}catch(e){}
+const bjsSave=()=>{try{localStorage.setItem('bs-bjsess',JSON.stringify(BJS))}catch(e){}};
+// A round that was already over when you sat down is not part of the session.
+function bjSess(key,st){if(BJS.key!==key){BJS={key,round:st.phase==='over'?st.round:-1,hands:0,won:0,net:0,best:0};bjsSave()}}
+function bjCount(st,me){
+  if(st.phase!=='over'||!me.hands.length||BJS.round===st.round)return;
+  const r=BJ.roundStats(me);BJS.round=st.round;BJS.hands+=r.hands;BJS.won+=r.won;BJS.net+=r.net;BJS.best=Math.max(BJS.best,r.net);bjsSave();
+}
 const soloKey=()=>'bs-bj-'+(W.p&&W.p.id);
 function soloSave(){try{if(SOLO&&W.p)localStorage.setItem(soloKey(),JSON.stringify(SOLO))}catch(e){}}
 // Solo: the seat's chips are the wallet. Every change to them is mirrored into the wallet.
@@ -1432,6 +1444,7 @@ $('bjsolo').onclick=async()=>{
     st.players=[BJ.seat({id:'me',name:W.p.username,chips:0})];SOLO={st,sec,synced:0,counted:0};
   }
   Object.assign(SOLO.st.players[0],{name:W.p.username,av:W.p.avatar,col:W.p.color});
+  bjSess('solo:'+W.p.id,SOLO.st);
   // Betting already open: just take the latest wallet balance. Otherwise open a new round.
   if(SOLO.st.phase==='betting'){const p=SOLO.st.players[0];p.chips=bal();p.bet=0;SOLO.synced=p.chips;if(p.chips<BJ.MIN_BET)soloOpen()}
   else if(SOLO.st.phase==='lobby')soloOpen();
@@ -1442,7 +1455,7 @@ async function soloLeave(){
     if(!await ask('Leave the table?','You are in the middle of a hand. Your bet on it is lost.','Leave'))return;
     SOLO=null;try{localStorage.removeItem(soloKey())}catch(e){}
   }else SOLO=null;
-  go('bjhub');
+  BJS={};bjsSave();go('bjhub');
 }
 $('bjcreate').onclick=async e=>{
   const btn=e.currentTarget,buyin=+document.querySelector('input[name=bjstk]:checked').value;
@@ -1489,7 +1502,8 @@ function bjDraw(){
   // header
   $('bjh').textContent=st.round?`Round #${st.round}`:'Blackjack';
   $('bjcfg').innerHTML=on?`Room <b class="code">${st.code}</b> · ${st.players.length} player${st.players.length>1?'s':''}`:'Solo · 6 decks';
-  $('bjstats').innerHTML=(on?[['Chips',nf(me.chips+me.bet)],['Wallet',nf(bal())],['Last round',signed(me.net)]]:[['Wallet',nf(bal())],['Last round',signed(me.net)]]).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  bjCount(st,me);
+  $('bjstats').innerHTML=[on?['Chips',nf(me.chips+me.bet)]:['Wallet',nf(bal())],['Session',signed(BJS.net)],['Hands',nf(BJS.hands||0)],['Won',nf(BJS.won||0)],['Biggest win',nf(BJS.best||0)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
   // dealer: new cards appear after the players' cards
   const d=st.dealer,nd=d.cards.length;
   const dHTML=nd?dealt('d',d.cards,st.phase==='over'?250:0)+(d.hidden?card(null):''):'<div class="card slot" role="img" aria-label="No card yet"></div><div class="card slot" role="img" aria-label="No card yet"></div>';
