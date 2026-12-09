@@ -50,6 +50,7 @@ Chip denominations in stacks: 100 black `#25272B`, 25 green `#1F9A5C`, 5 red `#D
 | < 1100px | One column: table, actions, odds, outs, cheat sheet |
 | ≤ 560px, portrait | Phone: seats on an arc around the player, sticky bottom action bar |
 | Landscape, height ≤ 520px | Phone sideways: table on the left, action panel on the right |
+| ≥ 1100px wide and ≥ 600px high, **Just the table** on | The table fills the window height, with bigger cards and seats; the action panel sits in a sticky column on the right. The outs panel and glossary are hidden |
 
 Screens: sign-in, home (two game cards and a room-code box), the poker and blackjack lobbies, the tables, and the profile. The top bar has the Play/Profile tabs and the wallet pill (avatar and balance). The blackjack table is a half-moon felt with the dealer at the top and each player's hands in a row below.
 
