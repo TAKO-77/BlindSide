@@ -12,7 +12,18 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <title>BlindSide</title>
-<meta name="claude:search" content="A Texas Hold'em practice game where you set up a table, pick bot difficulty, table size and buy-in, then play no-limit hands against one to eight bots. A live odds assistant shows win, tie and lose chances, hand strength, the price to call and your outs with their odds. Dark room, green oval felt, drawn cards and animated chip stacks that slide to the pot and the winner, keyboard shortcuts and the odds assistant with a live recommended action on the left and a cheat sheet on the right with hand rankings, actions and the order of a hand.">
+<meta name="description" content="Learn and play Texas Hold'em: practice against bots with a live odds assistant, or open a room and play with friends from your phones.">
+<!-- Link previews (WhatsApp, Telegram, Discord, X). These services need absolute URLs, so the image points at the published site. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BlindSide">
+<meta property="og:title" content="BlindSide · Texas Hold'em with friends">
+<meta property="og:description" content="Learn and play Texas Hold'em: practice against bots with a live odds assistant, or open a room and play with friends from your phones.">
+<meta property="og:url" content="https://tako-77.github.io/blindside/">
+<meta property="og:image" content="https://tako-77.github.io/blindside/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The BlindSide poker chip logo">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -313,6 +324,10 @@ nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-a
 .splash-name{font:800 26px Archivo,Inter,sans-serif;letter-spacing:-.02em;animation:name-in .6s cubic-bezier(.2,.75,.25,1) 1.3s backwards}
 @keyframes name-in{from{opacity:0;filter:blur(8px);transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.sc,.splash-coin,.splash-spin,.splash-name{animation:none}}
+.upd{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);animation:fade .2s ease}
+.upd-box{width:min(380px,100%);background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:pop .25s cubic-bezier(.2,.75,.25,1)}
+.upd-box p{color:var(--mute);margin:8px 0 0}.upd-box .go{justify-content:flex-end;margin-top:18px}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.95)}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2a2c31;border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:60;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 </style>
 </head>
@@ -361,6 +376,7 @@ nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-a
 <p class="err" id="oerr" role="alert"></p>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="upd" id="upd" role="dialog" aria-modal="true" aria-labelledby="updh" hidden><div class="upd-box"><h2 id="updh">A new version is ready</h2><p>Reload to update BlindSide. In an online room you keep your seat and chips.</p><div class="go"><button type="button" class="ghost" id="updlater">Later</button><button type="button" class="prim" id="updnow">Reload</button></div></div></div>
 <div class="rot" role="dialog" aria-modal="true" aria-labelledby="roth"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 38h6"/></svg><h2 id="roth">Turn your phone sideways</h2><p>The table is easier to play on a wide screen.</p><button type="button" class="ghost" id="rotok">Play upright instead</button></div>
 
 <div class="layout" id="game" hidden>
@@ -458,6 +474,7 @@ const DIFF={
 const POOL=['Maya','Leo','Kai','Theo','Nina','Omar','Iris','Jonas','Lena','Ravi','Sofia','Hugo'];
 let P,G,S,CFG,want,ck='',CO=null,chg='';
 let ON=null,SBC=null;
+let bsReadyDone=false;const bsReady=()=>{if(!bsReadyDone){bsReadyDone=true;window.dispatchEvent(new Event('bs-ready'))}};window.bsIsReady=()=>bsReadyDone;
 const seatBase=p=>({hole:[],bet:0,total:0,folded:false,allin:false,acted:false,tag:'',tk:'',...p});
 function newBot(){
   const d=DIFF[CFG.dif],used=new Set(P.map(p=>p.name)),name=POOL.find(n=>!used.has(n))||'Bot '+P.length,j=()=>.88+Math.random()*.24;
@@ -902,7 +919,7 @@ function show(prev,anim){
     over,res:(st.res||'').replace(/\b\d{4,}\b/g,v=>nf(+v)),bust:over&&meP.chips<=0,wait,potGone:st.phase==='over'&&ON.flown===st.handNo});
   if(prev){const fx=[];P.forEach((p,k)=>{if(p.bet>(prevBet[p.id]||0))fx.push(k)});if(fx.length)G.fx={in:fx}}
   $('setup').hidden=true;$('online').hidden=true;$('game').hidden=false;
-  render(anim);onlineUI();
+  render(anim);onlineUI();bsReady();
   if(st.phase==='over'&&st.winners.length&&ON.flown!==st.handNo&&ON.flyQ!==st.handNo){
     const h=st.handNo,ws=st.winners.map(id=>R(st.players.findIndex(p=>p.id===id))).filter(i=>i>=0);ON.flyQ=h;
     later(()=>{if(ON&&ON.st.handNo===h&&ON.st.phase==='over'){ON.flown=h;flyOut(ws)}},st.show?600:300);
@@ -952,7 +969,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ON)pull()
 const boot=d=>{
   let sv=null;try{sv=JSON.parse(localStorage.getItem('bs-online')||'null')}catch(e){}
   const qr=(new URLSearchParams(location.search).get('room')||'').toUpperCase();upd();
-  if(sv&&sv.room&&(!qr||qr===sv.room)){enterOnline(sv.room,sv.token,sv.pid).catch(()=>leaveOnline('Could not reconnect to the room.'));return}
+  if(sv&&sv.room&&(!qr||qr===sv.room)){enterOnline(sv.room,sv.token,sv.pid).catch(()=>leaveOnline('Could not reconnect to the room.')).finally(()=>setTimeout(bsReady,0));return}
+  setTimeout(bsReady,0);
   if(qr){$('ocode').value=qr;setTimeout(()=>{$('online').scrollIntoView({block:'start'});$('oname').focus()},50);return}
   if(!(d&&d.cfg)){try{d=JSON.parse(localStorage.getItem('hpt-table')||'null')}catch(e){d=null}}upd();if(d&&d.cfg&&d.bots){try{newTable(d.cfg,d);startHand()}catch(e){$('setup').hidden=false;$('game').hidden=true}}};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
@@ -962,10 +980,26 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 (()=>{const el=document.getElementById('splash');if(!el)return;
   const an=el.getAnimations({subtree:true}),end=an.length?Math.max(...an.map(a=>Number(a.effect?.getComputedTiming().endTime||0))):0;
   const hide=()=>el.classList.add('out');
-  Promise.race([Promise.allSettled(an.map(a=>a.finished)),new Promise(r=>setTimeout(r,end))]).then(()=>setTimeout(hide,450));
+  const landed=Promise.race([Promise.allSettled(an.map(a=>a.finished)),new Promise(r=>setTimeout(r,end))]);
+  // An online room reconnects behind the logo; wait for it, but never more than 6 s.
+  const ready=new Promise(r=>{if(window.bsIsReady&&window.bsIsReady())r();else addEventListener('bs-ready',r,{once:true});setTimeout(r,6000)});
+  Promise.all([landed,ready]).then(()=>setTimeout(hide,450));
   el.addEventListener('transitionend',()=>el.remove());
 })();
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>
+// Service worker: a new version waits until the player agrees to reload (never mid-hand without asking).
+if('serviceWorker' in navigator)addEventListener('load',async()=>{
+  let reg;try{reg=await navigator.serviceWorker.register('sw.js')}catch(e){return}
+  const dlg=document.getElementById('upd'),hadCtl=!!navigator.serviceWorker.controller;
+  const offer=w=>{if(!w||!hadCtl)return;dlg.hidden=false;
+    document.getElementById('updnow').onclick=()=>{w.postMessage('SKIP_WAITING');document.getElementById('updnow').disabled=true};
+    document.getElementById('updlater').onclick=()=>{dlg.hidden=true}};
+  if(reg.waiting)offer(reg.waiting);
+  reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')offer(w)})});
+  let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloading){reloading=true;location.reload()}});
+  setInterval(()=>reg.update().catch(()=>{}),60*60*1000);
+});
+</script>
 </body>
 </html>
