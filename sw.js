@@ -1,6 +1,6 @@
 // Offline cache for the BlindSide PWA.
 // Bump VERSION whenever index.html or the icons change, so phones pick up the new files.
-const VERSION = 'blindside-v41';
+const VERSION = 'blindside-v42';
 const SHELL = [
   './',
   './index.html',
@@ -12,11 +12,7 @@ const SHELL = [
   './icons/favicon.png',
   './supabase/functions/poker/blackjack.js',
   './supabase/functions/poker/banca.js',
-  './shop.js?v=22',
-  './assets/shop/dealer/classic.svg',
-  './assets/shop/dealer/cyber.svg',
-  './assets/shop/dealer/reaper.svg',
-  './assets/shop/dealer/king.svg',
+  './shop.js?v=23',
   './assets/shop/av/cyber.svg',
   './assets/shop/av/emerald.svg',
   './assets/shop/av/king.svg',
