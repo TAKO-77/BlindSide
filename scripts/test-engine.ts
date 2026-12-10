@@ -46,10 +46,12 @@ const chips = (st) => st.players.reduce((a, p) => a + p.chips + (st.phase === "p
 
 test("blinds are posted and every player gets two private cards", () => {
   const { st, sec } = table(3);
+  // The button moves to seat 1, so the human is first to act and no bot has bet yet.
+  st.dealerId = "h";
   startHand(st, sec);
   assert.equal(st.handNo, 1);
   const posted = st.players.map((p) => p.total).sort((a, b) => a - b);
-  assert.ok(posted.includes(SB) && posted.includes(BB) || st.phase === "over");
+  assert.deepEqual(posted, [0, 0, SB, BB]);
   for (const p of st.players) assert.equal(sec.holes[p.id].length, 2);
   assert.ok(!JSON.stringify(st).includes('"holes"'), "hole cards never sit in the public state");
 });
