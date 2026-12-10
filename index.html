@@ -113,7 +113,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .stats b{font:700 17px var(--fd);white-space:nowrap;font-variant-numeric:tabular-nums}
 .stats b span{font-size:inherit}
 .tw{position:relative;height:560px;margin-top:4px;--cw:34px}
-.felt{position:absolute;inset:46px 26px 56px;border-radius:999px;background:radial-gradient(ellipse at 50% 42%,var(--felt),var(--felt2) 78%);border:14px solid var(--wood);box-shadow:inset 0 0 0 3px #7a4a2e,inset 0 10px 40px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.5)}
+.felt{position:absolute;inset:46px 26px 56px;border-radius:999px;background:radial-gradient(ellipse at 50% 42%,var(--felt),var(--felt2) 78%);border:14px solid var(--wood);box-shadow:inset 0 0 0 3px var(--trim,#7a4a2e),inset 0 10px 40px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.5)}
 .felt::after{content:"";position:absolute;inset:7%;border-radius:999px;border:1.5px solid rgba(255,255,255,.12);pointer-events:none}
 .center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;z-index:1}
 .pot{display:flex;gap:8px;align-items:baseline;background:rgba(0,0,0,.32);padding:4px 14px;border-radius:8px}
@@ -156,12 +156,10 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .card i{position:absolute;right:7%;bottom:4%;font-style:normal;font-size:calc(var(--cw)*.5);line-height:1}
 .card.red{color:#d3262b}
 .card.back{background:repeating-linear-gradient(45deg,#b8312d 0 4px,#8e1f1c 4px 8px);border:3px solid var(--ivory)}
-.card.back.bk-blue{background:repeating-linear-gradient(45deg,#2f6fdb 0 4px,#1d4799 4px 8px)}
-.card.back.bk-black{background:repeating-linear-gradient(45deg,#3a3b40 0 4px,#16181c 4px 8px)}
-.card.back.bk-green{background:repeating-linear-gradient(45deg,#1f9a5c 0 4px,#146b3f 4px 8px)}
-.card.back.bk-gold{background:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 3px,transparent 3px 7px),linear-gradient(135deg,#f7d774,#b8860b 55%,#f2bf4a);border-color:#fff3c4}
-.card.back.bk-neon{background:repeating-linear-gradient(45deg,#b7f23f 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,#bf5af2 0 2px,#111214 2px 9px);border-color:#b7f23f}
-.card.back.bk-galaxy{background:radial-gradient(circle at 30% 30%,#fff 0 1px,transparent 1.5px) 0 0/9px 9px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.7) 0 1px,transparent 1.5px) 0 0/13px 13px,linear-gradient(160deg,#2b1055,#5b6fd0 60%,#bf5af2)}
+.card.back.art{background-size:cover;background-position:center;border-width:2px}
+.cap.art{background:var(--img) center/100% 100% no-repeat,var(--k);border:0}
+.cap.art.shine{animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%,70%,100%{filter:brightness(1)}84%{filter:brightness(1.7) saturate(1.3)}}
 .card.slot{background:rgba(0,0,0,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
 .deal{animation:dl .35s ease-out backwards}
 @keyframes dl{from{transform:translateY(-14px) rotate(-6deg);opacity:0}}
@@ -353,7 +351,7 @@ nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-a
 @media(prefers-reduced-motion:reduce){.sc,.splash-coin,.splash-spin,.splash-name{animation:none}}
 .upd{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;max-width:calc(100% - 24px);padding:9px 16px;border-radius:999px;background:var(--pan);border:1px solid var(--lime);color:var(--ink);font-size:13px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;animation:fade .2s ease}
 @keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.95)}}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#3a3a3c;border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:60;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#3a3a3c;border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:90;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 
 /* ---------- app shell: tabs, wallet, screens ---------- */
 a.brand{color:inherit;text-decoration:none}
@@ -410,32 +408,65 @@ body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .
 .balbox b{display:block;font:800 44px var(--fd);line-height:1.05;font-variant-numeric:tabular-nums}
 .balbox p{margin:4px 0 0}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.shop{max-width:880px;margin:28px auto 40px;display:grid;gap:16px}
+.shop{max-width:960px;margin:28px auto 40px;display:grid;gap:14px}
 .shop .pan{margin:0}
+.shbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#2a2210,#141416 62%);border-color:rgba(217,169,43,.45)}
+.shbar h2{margin:0;font:800 26px var(--fd);letter-spacing:.22em;color:#f2d27a}
+.shbar .small{margin:4px 0 0}
+.shsum{display:flex;align-items:center;gap:14px;margin-left:auto}
+.shsum div{text-align:right}.shsum span{font-size:12px;color:var(--mute);font-weight:600}
+.shsum b{display:block;font:800 30px var(--fd);line-height:1.05;font-variant-numeric:tabular-nums}
+.shx{width:40px;min-height:40px;height:40px;padding:0;border-radius:50%;font-size:20px}
 .shtabs{margin:0;overflow-x:auto;scrollbar-width:none}.shtabs::-webkit-scrollbar{display:none}
 .shtabs button{flex:1 0 auto;white-space:nowrap;padding:0 14px}
-.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.shopit{display:grid;gap:6px;align-content:start;text-align:center;background:var(--pan);border:1px solid var(--hair);border-radius:18px;padding:14px}
-.shopit.on{border-color:var(--lime)}
+.shfil{display:flex;flex-wrap:wrap;gap:6px}
+.shfil button{min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;background:transparent;border:1px solid var(--line);color:var(--mute)}
+.shfil button[aria-pressed=true]{color:#fff;border-color:var(--rc,var(--lime));background:color-mix(in srgb,var(--rc,var(--lime)) 24%,transparent)}
+.r-common{--rc:#9a9aa2}.r-rare{--rc:#409cff}.r-epic{--rc:#bf5af2}.r-legendary{--rc:#f2bf4a}.r-mythic{--rc:#ff453a}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.shopit{display:grid;gap:6px;align-content:start;text-align:center;background:var(--pan);border:1px solid color-mix(in srgb,var(--rc,#555) 45%,transparent);border-radius:18px;padding:12px}
+.shopit.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
 .shopit b{font-size:15px}.shopit .small{margin:0}
-.shopit button{min-height:40px;margin-top:4px}
-.shpv{height:100px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;background:#141416;--cw:44px}
-.shpv[data-fx]{cursor:pointer}
+.shopit button.act{min-height:40px;margin-top:4px}
+.shbadge{justify-self:center;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rc);border:1px solid var(--rc);border-radius:999px;padding:1px 9px}
+.shpv{position:relative;width:100%;min-height:0;height:112px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc,#555) 30%,#141416),#101012 75%);--cw:46px}
 .shpv .card:nth-child(1){transform:rotate(-8deg)}.shpv .card:nth-child(2){transform:rotate(6deg) translateY(4px)}
-.shfelt{width:130px;height:70px;border-radius:999px;background:radial-gradient(ellipse at 50% 42%,var(--a),var(--b) 78%);border:7px solid var(--wood)}
-.av svg{width:100%;height:100%;border-radius:50%}
-.avpick button svg{width:100%;height:100%;border-radius:50%;display:block}
-.felt::before,.bjfelt::before{content:"";position:absolute;inset:12%;background:var(--art,none) center/contain no-repeat;opacity:.2;pointer-events:none}
-.bjfelt::before{inset:70px 8% 30px}
-.shfelt.big{width:150px;height:86px;display:grid;place-items:center}.shfelt.big svg{width:78%;height:100%;opacity:.55}
-.wfx{position:fixed;left:0;top:0;width:0;height:0;z-index:80;pointer-events:none}
+.shpv>img{width:78px;height:78px}
+.shpv .on-tag{position:absolute;top:6px;right:6px;font-size:10px;font-weight:800;background:var(--lime);color:#111;border-radius:999px;padding:1px 7px}
+.r-mythic .shpv::after,.r-legendary .shpv::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%) 0 0/300% 100%;animation:sweep 3.4s linear infinite;pointer-events:none}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-60% 0}}
+.shfelt{position:relative;width:150px;height:84px;border-radius:999px;border:7px solid var(--wd);box-shadow:inset 0 0 0 2px var(--tm);background:var(--img) center/cover,radial-gradient(ellipse at 50% 42%,var(--a),var(--b) 78%);display:flex;align-items:center;justify-content:center;gap:4px;--cw:22px}
+.shset{display:grid;grid-template-columns:repeat(5,auto);align-items:center;justify-content:center;gap:8px}
+.shset img{width:30px;height:30px;object-fit:contain}.shset img.av-i{border-radius:50%}.shset img.tb-i{width:40px;object-fit:cover;border-radius:999px;background:#17452f}
+.dlg.pvd{width:min(420px,100%);text-align:center;display:grid;gap:8px;justify-items:center;max-height:92dvh;overflow:auto}
+.pvd h2,.pvd p{margin:0}
+.pvd .shpv{height:220px;--cw:84px;cursor:default}
+.pvd .shpv .av.xl{width:150px;height:150px;font-size:80px}.pvd .shpv>img{width:150px;height:150px}
+.pvd .shpv .shfelt{width:310px;height:172px;border-width:12px;--cw:42px}
+.pvd .go{width:100%;justify-content:center}
+.pvlist{list-style:none;padding:0;margin:0;font-size:14px;color:var(--mute)}
+.av img{width:100%;height:100%;border-radius:50%;display:block}
+.av.r-epic,.av.r-legendary,.av.r-mythic,.av.r-rare{box-shadow:0 0 0 2px var(--rc)}
+.av.r-legendary,.av.r-mythic{box-shadow:0 0 0 2px var(--rc),0 0 10px var(--rc)}
+.avpick button img{width:100%;height:100%;border-radius:50%;display:block}
+.felt::before,.bjfelt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--tbl,none) center/cover no-repeat;pointer-events:none}
+.bjfelt{isolation:isolate}.bjfelt::before{z-index:-1}
+.wfx{position:fixed;left:0;top:0;width:0;height:0;z-index:300;pointer-events:none}
 .wfx i{position:absolute;left:0;top:0;display:block;opacity:0}
 .wfx .cf{width:7px;height:12px;margin:-6px 0 0 -3.5px;border-radius:2px;background:var(--k)}
 .wfx .cn{width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--k);border:2px dashed #fff;box-sizing:border-box}
 .wfx .sp{width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--k);box-shadow:0 0 10px 2px var(--k)}
-.wfx .wglow{width:180px;height:180px;margin:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,10,.6),rgba(183,242,63,.28) 42%,transparent 70%)}
+.wfx .wglow{width:180px;height:180px;margin:-90px;border-radius:50%;background:radial-gradient(circle,var(--k),transparent 68%)}
+.wfx .bolt{width:22px;height:70px;margin:-35px 0 0 -11px;background:var(--k);clip-path:polygon(60% 0,10% 55%,45% 55%,25% 100%,95% 38%,55% 38%,85% 0);filter:drop-shadow(0 0 6px #2fb4ff)}
+.wfx .fl{width:18px;height:26px;margin:-13px -9px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 70%,#ffe08a,var(--k) 60%,transparent 74%)}
+.wfx .ring{width:110px;height:110px;margin:-55px;border-radius:50%;border:4px dashed var(--k);box-shadow:0 0 18px var(--k),inset 0 0 18px var(--k);box-sizing:border-box}
+.wfx .shard{width:12px;height:18px;margin:-9px -6px;background:linear-gradient(135deg,#fff,var(--k));clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%)}
+.wfx .rays{width:220px;height:220px;margin:-110px;border-radius:50%;background:repeating-conic-gradient(rgba(255,224,130,.75) 0 7deg,transparent 7deg 24deg);-webkit-mask:radial-gradient(circle,#000 15%,transparent 68%);mask:radial-gradient(circle,#000 15%,transparent 68%)}
+.wfx img{position:absolute;left:0;top:0;width:90px;height:90px;margin:-45px;opacity:0}
 @media(max-width:440px){.brand span{display:none}}
-@media(max-width:560px){.shop{margin-top:14px;gap:12px}.shgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shopit{padding:10px;border-radius:14px}.shpv{height:84px;--cw:38px}.shfelt{width:100px;height:56px}.shfelt.big{width:116px;height:70px}}
+@media(max-width:560px){.shop{margin-top:14px;gap:10px}.shsum{width:100%;justify-content:space-between;margin:0}.shsum div{text-align:left}.shgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shopit{padding:8px;border-radius:14px}.shpv{height:96px;--cw:38px}.shpv .shfelt{width:112px;height:66px;border-width:5px;--cw:16px}.shset{grid-template-columns:repeat(3,auto)}.pvd .shpv{height:190px;--cw:70px}.pvd .shpv .shfelt{width:250px;height:140px;--cw:34px}}
+@media(max-height:520px){.pvd .shpv{height:116px;--cw:52px}.pvd .shpv .av.xl,.pvd .shpv>img{width:92px;height:92px}.pvd .shpv .shfelt{width:190px;height:104px;--cw:28px}}
+@media(prefers-reduced-motion:reduce){.cap.art.shine,.shpv::after{animation:none!important}.r-mythic .shpv::after,.r-legendary .shpv::after{display:none}}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
 .kv div{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .kv dt{margin:0;font-size:12px;color:var(--mute);font-weight:600}
@@ -450,7 +481,7 @@ body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .
 @media(min-width:1200px){.bjl{max-width:1340px;grid-template-columns:minmax(0,900px) minmax(320px,390px);justify-content:center;align-items:start}.bjhelp{position:sticky;top:calc(var(--navh) + 16px);margin-top:20px}}
 .bjcol{min-width:0}
 .bjhelp{grid-area:auto}
-.bjfelt{position:relative;margin-top:4px;min-height:440px;display:grid;grid-template-rows:auto auto 1fr;gap:12px;padding:18px 14px 40px;background:radial-gradient(ellipse at 50% 0%,var(--felt),var(--felt2) 82%);border:14px solid var(--wood);border-top-width:10px;border-radius:22px 22px 50% 50%/22px 22px 34% 34%;box-shadow:inset 0 0 0 3px #7a4a2e,inset 0 10px 40px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.5)}
+.bjfelt{position:relative;margin-top:4px;min-height:440px;display:grid;grid-template-rows:auto auto 1fr;gap:12px;padding:18px 14px 40px;background:radial-gradient(ellipse at 50% 0%,var(--felt),var(--felt2) 82%);border:14px solid var(--wood);border-top-width:10px;border-radius:22px 22px 50% 50%/22px 22px 34% 34%;box-shadow:inset 0 0 0 3px var(--trim,#7a4a2e),inset 0 10px 40px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.5)}
 .bjdealer{display:grid;justify-items:center;gap:6px;--cw:54px}
 .bjlbl{font:700 12px var(--f);letter-spacing:.08em;text-transform:uppercase;color:#cfe3d6}
 .bjrule{justify-self:center;text-align:center;font:700 11px var(--f);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);border-top:1.5px solid rgba(255,255,255,.14);border-bottom:1.5px solid rgba(255,255,255,.14);padding:5px 14px}
@@ -620,14 +651,16 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="pan profhead" id="pfhead"></div>
 <div class="pan balbox" id="pfbal"></div>
 <div class="pgrid"><div class="pan"><h3>Poker</h3><dl class="kv" id="pfpk"></dl></div><div class="pan"><h3>Blackjack</h3><dl class="kv" id="pfbj"></dl></div></div>
-<div class="pan"><h3>Avatar</h3><div class="avpick" id="pfav"></div><div class="colpick" id="pfcol"></div><p class="small"><a href="#shop">More avatars, card backs, chips, tables and win effects in the shop.</a></p></div>
+<div class="pan"><h3>Avatar</h3><div class="avpick" id="pfav"></div><div class="colpick" id="pfcol"></div><p class="small"><a href="#shop">More avatars, card backs, chips, tables and win effects in the shop.</a></p><label class="tog"><input type="checkbox" id="fxon"> Show win effects at the table</label></div>
 <div class="pan"><div class="go" style="margin:0"><button type="button" class="ghost" id="signout">Sign out</button><span class="small" id="pfsync"></span></div></div>
 </section>
 
-<section class="shop" id="shop" hidden>
-<div class="pan balbox" id="shhead"></div>
-<div class="authtabs shtabs" id="shtabs" role="tablist" aria-label="Shop sections"></div>
+<section class="shop" id="shop" hidden aria-labelledby="shh">
+<div class="pan shbar"><div><h2 id="shh">STORE</h2><p class="small">Looks only, no advantage at the table. Only chips above 10,000 can be spent.</p></div><div class="shsum" id="shsum"></div></div>
+<div class="authtabs shtabs" id="shtabs" role="tablist" aria-label="Shop categories"></div>
+<div class="shfil" id="shfil" aria-label="Filters"></div>
 <div class="shgrid" id="shgrid"></div>
+<p class="small" id="shnone" hidden>Nothing matches these filters.</p>
 </section>
 
 <div id="pokerhub" hidden>
@@ -711,6 +744,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </aside>
 </div>
 
+<div class="modal" id="pvm" role="dialog" aria-modal="true" aria-labelledby="pvh" hidden><div class="dlg pvd" id="pvbody"></div></div>
 <div class="modal" id="jd" role="dialog" aria-modal="true" aria-labelledby="jdh" hidden><div class="dlg"><h2 id="jdh">Join room</h2><p id="jdp"></p><div class="go"><button type="button" class="ghost" id="jdno">Cancel</button><button type="button" class="prim" id="jdgo">Join</button></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="upd" id="upd" role="status" aria-live="polite" hidden></div>
@@ -757,6 +791,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <h2>Glossary</h2><dl id="gl"></dl>
 </section>
 </div>
+<script src="shop.js?v=20"></script>
 <script>
 {
 const SU=['♠','♥','♦','♣'],RN={10:'10',11:'J',12:'Q',13:'K',14:'A'},RC={10:'T',11:'J',12:'Q',13:'K',14:'A'};
@@ -933,18 +968,21 @@ function showdown(){
 }
 function endHand(m,ws){if(G.start!=null){const net=P[0].chips-G.start;wMove('poker',0,{hands:1,won:ws&&ws.includes(0)?1:0,net,best:Math.max(0,net)});G.start=null}setTimeout(saveTable,0);G.over=true;G.wait=false;G.res=m;log(m,1);render();if(ws&&ws.length)later(()=>flyOut(ws),G.show?350:150)}
 
-const card=(c,anim,b)=>c?`<div class="card${c.s===1||c.s===2?' red':''}${anim?' deal':''}" role="img" aria-label="${cs(c)}"><b>${rs(c.r)}</b><u>${SU[c.s]}</u><i>${SU[c.s]}</i></div>`:`<div class="card back${b&&b!=='red'?' bk-'+b:''}" role="img" aria-label="Face-down card"></div>`;
+const card=(c,anim,b)=>c?`<div class="card${c.s===1||c.s===2?' red':''}${anim?' deal':''}" role="img" aria-label="${cs(c)}"><b>${rs(c.r)}</b><u>${SU[c.s]}</u><i>${SU[c.s]}</i></div>`:backCard(b);
 const DEN=[[100,'#25272b'],[25,'#1f9a5c'],[5,'#d8323a']];
-// Shop styles. Chip sets: colours for 100, 25 and 5, then the edge colour.
-const CHIPSETS={classic:[DEN.map(d=>d[1]),'#fff'],pastel:[['#8e7cc3','#7fc8a9','#f4a6b7'],'#fff'],ocean:[['#0b3d91','#1aa3c8','#7fdbff'],'#e8f7ff'],
-  mono:[['#1c1c1e','#48484a','#8e8e93'],'#f5f5f7'],gold:[['#7a5a10','#b8860b','#f2bf4a'],'#fff3c4'],neon:[['#bf5af2','#30d158','#ff375f'],'#b7f23f']};
-const FELTS={green:['#1a7a4c','#0f5233'],blue:['#1d5fa8','#0f3a6e'],red:['#9b2335','#5e1220'],purple:['#5b3a9e','#33205e'],black:['#2c2c2e','#111113'],sand:['#7d5f38','#53401f']};
+// Shop items by id (shop.js). Anything unknown falls back to the free default.
+// The free defaults are repeated here so the tables still work if shop.js fails to load.
+const BUNDLES=window.SHOP_BUNDLES||[],ITEMS=window.SHOP_ITEMS||[];
+const ITEM=Object.fromEntries([{id:'back:classic'},{id:'chips:classic',sides:['#25272b','#1f9a5c','#d8323a'],edge:'#fff'},
+  {id:'table:classic',felt:['#1a7a4c','#0f5233'],rail:'#5a3520',trim:'#7a4a2e'},{id:'win:none'},...ITEMS].map(i=>[i.id,i]));
+const itemOf=(cat,name)=>ITEM[cat+':'+name];
+function backCard(b){const x=b&&itemOf('back',b);return x&&x.art?`<div class="card back art" style="background-image:url(${x.art})" role="img" aria-label="Face-down card"></div>`:'<div class="card back" role="img" aria-label="Face-down card"></div>'}
 function stack(v,max,set){
-  let r=v;const ks=[],cs=CHIPSETS[set]||CHIPSETS.classic;
-  DEN.forEach(([d],j)=>{const n=Math.floor(r/d);r-=n*d;for(let i=0;i<n;i++)ks.push(cs[0][j])});
+  let r=v;const ks=[],cs=itemOf('chips',set)||ITEM['chips:classic'];
+  DEN.forEach(([d],j)=>{const n=Math.floor(r/d);r-=n*d;for(let i=0;i<n;i++)ks.push(cs.sides[j])});
   const cols=[];for(let i=0;i<ks.length&&cols.length<3;i+=max)cols.push(ks.slice(i,i+max));
-  const h=cols.map(c=>`<span class="col">${c.slice(0,-1).map(k=>`<i class="ck" style="--k:${k}"></i>`).join('')}<i class="cap" style="--k:${c[c.length-1]}"></i></span>`).join('');
-  return`<span class="stk" style="--e:${cs[1]}" role="img" aria-label="${nf(v)} chips" title="${nf(v)}">${h}</span>`;
+  const h=cols.map(c=>`<span class="col">${c.slice(0,-1).map(k=>`<i class="ck" style="--k:${k}"></i>`).join('')}<i class="cap${cs.art?' art'+(cs.shine?' shine':''):''}" style="--k:${c[c.length-1]}${cs.art?`;--img:url(${cs.art})`:''}"></i></span>`).join('');
+  return`<span class="stk" style="--e:${cs.edge}" role="img" aria-label="${nf(v)} chips" title="${nf(v)}">${h}</span>`;
 }
 const atTable=()=>{const on=!$('game').hidden;document.body.classList.toggle('atTable',on);if(on&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})};
 new MutationObserver(atTable).observe($('game'),{attributes:true,attributeFilter:['hidden']});
@@ -1399,43 +1437,16 @@ async function wRefresh(){
 }
 addEventListener('online',wFlush);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){wFlush();wRefresh()}});
-// Shop art, drawn for BlindSide. An avatar starting with * is one of these instead of an emoji.
-const AVART={
-  ninja:'<path fill="#c2343c" d="M0 0h64v64H0z"/><circle cx="48" cy="14" r="8" fill="#ffd98a"/><circle cx="32" cy="36" r="21" fill="#1b1d26"/><path fill="#f1c7a1" d="M13 31q19-6 38 0v9q-19 5-38 0z"/><path fill="#16181c" d="M20 34l9 2-1 3q-5 1-8-2zM44 34l-9 2 1 3q5 1 8-2z"/><path fill="#2f3342" d="M12 25q20-8 40 0l-1 5q-19-6-38 0z"/><path fill="#2f3342" d="M50 27l12-4-5 7 6 5-13-3z"/><circle cx="32" cy="25" r="3" fill="#c9ccd6"/>',
-  astro:'<path fill="#141a3a" d="M0 0h64v64H0z"/><circle cx="9" cy="12" r="1" fill="#fff"/><circle cx="55" cy="9" r="1.4" fill="#fff"/><circle cx="52" cy="30" r="0.8" fill="#fff"/><circle cx="12" cy="40" r="0.8" fill="#fff"/><path fill="#e9ebf2" d="M12 64q2-14 20-14t20 14z"/><circle cx="32" cy="31" r="21" fill="#f4f5fa"/><ellipse cx="32" cy="31" rx="16" ry="14" fill="#20264d"/><path fill="#6fd6ff" d="M20 28q4-10 16-9-10 3-12 13z"/><circle cx="40" cy="36" r="5" fill="#ff8a3d"/><ellipse cx="40" cy="36" rx="9" ry="2" fill="none"/><path d="M32 10V4" fill="none" stroke="#c9ccd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="4" r="2.5" fill="#ff453a"/>',
-  pirate:'<path fill="#0f6e7c" d="M0 0h64v64H0z"/><path d="M16 44q-8 4-6 12t9 4M24 46q-2 14 6 14M40 46q2 14-6 14M48 44q8 4 6 12t-9 4" fill="none" stroke="#b0509e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="32" cy="34" rx="19" ry="17" fill="#c9629f"/><path fill="#16181c" d="M10 23q22-24 44 0-22-7-44 0z"/><circle cx="32" cy="14" r="4" fill="#fff"/><path d="M27 19l10-4M27 15l10 4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="33" r="5" fill="#fff"/><circle cx="25" cy="34" r="2.5" fill="#16181c"/><circle cx="40" cy="33" r="6" fill="#16181c"/><path d="M15 24l34 11" fill="none" stroke="#16181c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 43q5 4 10 0" fill="none" stroke="#5c1f4e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
-  wizard:'<path fill="#3b2370" d="M0 0h64v64H0z"/><circle cx="32" cy="40" r="14" fill="#f1c7a1"/><path fill="#eef0f6" d="M18 42q14 8 28 0-1 20-14 22-13-2-14-22z"/><path fill="#2f6fdb" d="M12 30L36 2q4 14 14 28z"/><path fill="#1d4799" d="M7 30q25-8 50 0l-2 5q-23-6-46 0z"/><path fill="#ffd60a" d="M31 14l2 4 5 .5-4 3 1 5-4-3-4 3 1-5-4-3 5-.5z"/><circle cx="26" cy="39" r="2" fill="#16181c"/><circle cx="38" cy="39" r="2" fill="#16181c"/><circle cx="27" cy="38" r="0.6666666666666666" fill="#fff"/><circle cx="39" cy="38" r="0.6666666666666666" fill="#fff"/><ellipse cx="32" cy="45" rx="4" ry="3" fill="#e0a889"/>',
-  vampire:'<path fill="#2a0a18" d="M0 0h64v64H0z"/><circle cx="50" cy="13" r="7" fill="#f4efdc"/><path fill="#8d1024" d="M6 64L12 34l14 20h12l14-20 6 30z"/><ellipse cx="32" cy="32" rx="16" ry="19" fill="#dfe3ee"/><path fill="#16181c" d="M16 28q0-20 16-18t16 18q-6-10-16-4-10-6-16 4z"/><circle cx="25" cy="32" r="3" fill="#c4122f"/><circle cx="39" cy="32" r="3" fill="#c4122f"/><circle cx="26" cy="31" r="1.0" fill="#fff"/><circle cx="40" cy="31" r="1.0" fill="#fff"/><path d="M24 43q8 5 16 0" fill="none" stroke="#5b1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="#fff" d="M26 44l2 6 2-5zM34 45l2 5 2-6z"/>',
-  ghost:'<path fill="#5b3a9e" d="M0 0h64v64H0z"/><path fill="#f6f4ff" d="M14 62V30a18 18 0 0 1 36 0v32l-6-6-6 6-6-6-6 6-6-6z"/><path fill="#16181c" d="M18 26h13v6q-6 8-13 0zM33 26h13v6q-7 8-13 0z"/><path d="M30 28h4" fill="none" stroke="#16181c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 28l4-1" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 28l4-1" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="32" cy="43" rx="4" ry="5" fill="#3a2a66"/><circle cx="19" cy="39" r="3" fill="#ffb3c7"/><circle cx="45" cy="39" r="3" fill="#ffb3c7"/>',
-  cactus:'<path fill="#f2a33a" d="M0 0h64v64H0z"/><circle cx="52" cy="18" r="9" fill="#ffe08a"/><path d="M20 44h-5q-4 0-4-5v-8M44 40h5q4 0 4-5v-6" fill="none" stroke="#2e8b57" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path fill="#35a566" d="M21 64V32a11 11 0 0 1 22 0v32z"/><path d="M27 28v34M37 28v34" fill="none" stroke="#2e8b57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="32" cy="21" rx="22" ry="4" fill="#6b3f1d"/><path fill="#8a5428" d="M21 21q1-17 11-12 10-5 11 12z"/><circle cx="27" cy="33" r="2.5" fill="#16181c"/><circle cx="37" cy="33" r="2.5" fill="#16181c"/><circle cx="28" cy="32" r="0.8333333333333334" fill="#fff"/><circle cx="38" cy="32" r="0.8333333333333334" fill="#fff"/><path d="M24 41q8-6 8 0 0-6 8 0" fill="none" stroke="#3a2211" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path fill="#ffd60a" d="M32 49l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z"/>',
-  shark:'<path fill="#0e3b43" d="M0 0h64v64H0z"/><path fill="#1c1c22" d="M10 64q3-18 22-18t22 18z"/><path fill="#fff" d="M26 48l6 16 6-16z"/><path fill="#d8323a" d="M30 50h4l2 12-4 3-4-3z"/><path fill="#7d93ad" d="M30 3q14 4 14 14 9 8 8 18-2 14-20 14T12 35q0-18 18-32z"/><path fill="#e8eef5" d="M16 36q16 6 32 0-2 12-16 12T16 36z"/><path fill="#fff" d="M20 38l3 5 3-4 3 5 3-5 3 5 3-5 3 4 3-5z"/><path d="M17 23l10 4M47 23l-10 4" fill="none" stroke="#16181c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="30" r="2.5" fill="#16181c"/><circle cx="42" cy="30" r="2.5" fill="#16181c"/><circle cx="23" cy="29" r="0.8333333333333334" fill="#fff"/><circle cx="43" cy="29" r="0.8333333333333334" fill="#fff"/>',
-  frog:'<path fill="#1d5fa8" d="M0 0h64v64H0z"/><ellipse cx="32" cy="42" rx="22" ry="17" fill="#5cc455"/><circle cx="20" cy="28" r="9" fill="#5cc455"/><circle cx="44" cy="28" r="9" fill="#5cc455"/><circle cx="20" cy="28" r="6" fill="#fff"/><circle cx="44" cy="28" r="6" fill="#fff"/><circle cx="21" cy="29" r="3" fill="#16181c"/><circle cx="43" cy="29" r="3" fill="#16181c"/><path fill="#ffcf33" d="M21 18l-2-13 7 6 6-9 6 9 7-6-2 13z"/><circle cx="32" cy="12" r="2" fill="#d8323a"/><path d="M18 45q14 11 28 0" fill="none" stroke="#23602a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="44" r="3" fill="#ff9db0"/><circle cx="49" cy="44" r="3" fill="#ff9db0"/>',
-  robo:'<path fill="#d9d3c3" d="M0 0h64v64H0z"/><path d="M32 18V8" fill="none" stroke="#59616e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="7" r="4" fill="#ff8a3d"/><path fill="#59616e" d="M9 28h6v14H9zM49 28h6v14h-6z"/><path fill="#8d99a8" d="M15 18h34v34H15z"/><path fill="#10261f" d="M19 24h26v14H19z"/><circle cx="26" cy="31" r="3.5" fill="#30d158"/><path fill="#30d158" d="M35 28h7v6h-7z"/><path d="M22 44h20M26 41v6M32 41v6M38 41v6" fill="none" stroke="#37414d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="48" r="2" fill="#a8541f"/><circle cx="45" cy="21" r="1.5" fill="#a8541f"/><path fill="#59616e" d="M22 54h20v10H22z"/>',
-  yeti:'<path fill="#7fc6e8" d="M0 0h64v64H0z"/><path fill="#e9f6ff" d="M0 64l18-24 12 14 12-18 22 28z"/><circle cx="32" cy="33" r="22" fill="#fff"/><circle cx="14" cy="20" r="6" fill="#fff"/><circle cx="50" cy="20" r="6" fill="#fff"/><ellipse cx="32" cy="36" rx="14" ry="13" fill="#8fb7d6"/><path d="M21 27l9 4M43 27l-9 4" fill="none" stroke="#1d3b55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="34" r="2.5" fill="#16181c"/><circle cx="38" cy="34" r="2.5" fill="#16181c"/><circle cx="27" cy="33" r="0.8333333333333334" fill="#fff"/><circle cx="39" cy="33" r="0.8333333333333334" fill="#fff"/><ellipse cx="32" cy="40" rx="4" ry="2.5" fill="#1d3b55"/><path d="M25 47q7-4 14 0" fill="none" stroke="#1d3b55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="#fff" d="M27 46l2 4 2-4z"/>',
-  jester:'<path fill="#16181c" d="M0 0h64v64H0z"/><path fill="#bf5af2" d="M13 30Q4 12 6 6q14 2 20 16z"/><path fill="#b7f23f" d="M51 30q9-18 7-24-14 2-20 16z"/><path fill="#ff375f" d="M20 26Q24 6 32 2q8 4 12 24z"/><circle cx="6" cy="6" r="3.5" fill="#ffd60a"/><circle cx="58" cy="6" r="3.5" fill="#ffd60a"/><circle cx="32" cy="3" r="3" fill="#ffd60a"/><circle cx="32" cy="38" r="17" fill="#fbf9f4"/><path fill="#409cff" d="M24 28l3 7-3 7-3-7zM40 28l3 7-3 7-3-7z"/><circle cx="24" cy="35" r="2.5" fill="#16181c"/><circle cx="40" cy="35" r="2.5" fill="#16181c"/><circle cx="25" cy="34" r="0.8333333333333334" fill="#fff"/><circle cx="41" cy="34" r="0.8333333333333334" fill="#fff"/><circle cx="32" cy="41" r="3.5" fill="#d8323a"/><path fill="#d8323a" d="M21 45q11 14 22 0-11 5-22 0z"/>',
-  dino:'<path fill="#ff375f" d="M0 0h64v64H0z"/><circle cx="52" cy="12" r="7" fill="#fff"/><path d="M45 12h14M52 5v14" fill="none" stroke="#ff9db0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path fill="#3fc7a0" d="M14 64V30q0-18 22-18t24 16v8q-2 6-14 6H36v22z"/><path fill="#ffd60a" d="M14 24l-8 4 8 5-9 5 9 5-8 6 8 3z"/><path fill="#16181c" d="M28 22h13v8q-7 6-13 0zM45 22h11v7q-6 5-11 0z"/><path d="M41 24h4" fill="none" stroke="#16181c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 37h22" fill="none" stroke="#146b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="#fff" d="M40 37l2 4 2-4zM48 37l2 4 2-4z"/><circle cx="55" cy="33" r="1.2" fill="#146b52"/>',
-  samurai:'<path fill="#e8dcc0" d="M0 0h64v64H0z"/><circle cx="32" cy="30" r="24" fill="#d8323a"/><path fill="#232733" d="M16 36q0-24 16-24t16 24z"/><path fill="#f2bf4a" d="M18 24Q6 18 8 4q6 12 18 14zM46 24Q58 18 56 4q-6 12-18 14z"/><circle cx="32" cy="20" r="4" fill="#f2bf4a"/><path fill="#3b4152" d="M11 35q21-10 42 0l3 9q-24-8-48 0z"/><path fill="#7a1720" d="M18 40q14-5 28 0l-3 16-11 7-11-7z"/><path d="M23 43l6 2M41 43l-6 2" fill="none" stroke="#ffd60a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 52q6-3 12 0M29 56h6" fill="none" stroke="#f4efdc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
-};
-// Emblems for the middle of the table.
-const TABLEART={
-  dragon:'<circle cx="200" cy="120" r="108" fill="none" stroke="#fff3d0" stroke-width="1.5" stroke-dasharray="2 8"/><path d="M96 150C80 60 190 20 250 52s70 110 10 142-130 0-112-52 82-70 112-34 0 70-38 56-26-48 6-48" fill="none" stroke="#fff3d0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 128l-22-8 20-12M112 92l-20-16 28-2M142 58l-8-24 24 14M188 40l6-24 14 22M236 46l22-16-4 26" fill="none" stroke="#fff3d0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 124l34-18 22 8-14 8 18 12-30 4-18-8z" fill="none" stroke="#fff3d0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M246 106l6-22M258 110l20-14M268 136q22 6 20 24M264 140q6 22-8 30" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="244" cy="117" r="4" fill="#fff3d0"/>',
-  compass:'<circle cx="200" cy="120" r="104" fill="none" stroke="#fff3d0" stroke-width="3"/><circle cx="200" cy="120" r="92" fill="none" stroke="#fff3d0" stroke-width="1" stroke-dasharray="3 6"/><circle cx="200" cy="120" r="34" fill="none" stroke="#fff3d0" stroke-width="2"/><g transform="rotate(0.0 200 120)"><path fill="#fff3d0" d="M200 8l12 76-12 36-12-36z"/></g><g transform="rotate(90.0 200 120)"><path fill="#fff3d0" d="M200 8l12 76-12 36-12-36z"/></g><g transform="rotate(180.0 200 120)"><path fill="#fff3d0" d="M200 8l12 76-12 36-12-36z"/></g><g transform="rotate(270.0 200 120)"><path fill="#fff3d0" d="M200 8l12 76-12 36-12-36z"/></g><g transform="rotate(45 200 120) rotate(0.0 200 120)"><path d="M200 40l6 54-6 26-6-26z" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(45 200 120) rotate(90.0 200 120)"><path d="M200 40l6 54-6 26-6-26z" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(45 200 120) rotate(180.0 200 120)"><path d="M200 40l6 54-6 26-6-26z" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(45 200 120) rotate(270.0 200 120)"><path d="M200 40l6 54-6 26-6-26z" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="200" cy="120" r="7" fill="#fff3d0"/>',
-  koi:'<circle cx="200" cy="120" r="106" fill="none" stroke="#fff3d0" stroke-width="1.5"/><circle cx="200" cy="120" r="86" fill="none" stroke="#fff3d0" stroke-width="1" stroke-dasharray="1 10"/><g transform="rotate(0.0 200 120)"><path d="M168 62C196 30 262 40 276 92c-22-22-52-30-80-14-14 8-34 6-28-16z" fill="none" stroke="#fff3d0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M276 92q20 8 18 36-14-18-30-14M206 46q10-20 30-16-6 12-4 22M214 80q-4 18 12 28 2-16 8-24" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="184" cy="60" r="4" fill="#fff3d0"/></g><g transform="rotate(180.0 200 120)"><path d="M168 62C196 30 262 40 276 92c-22-22-52-30-80-14-14 8-34 6-28-16z" fill="none" stroke="#fff3d0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M276 92q20 8 18 36-14-18-30-14M206 46q10-20 30-16-6 12-4 22M214 80q-4 18 12 28 2-16 8-24" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="184" cy="60" r="4" fill="#fff3d0"/></g>',
-  kraken:'<ellipse cx="200" cy="92" rx="44" ry="50" fill="none"/><path d="M162 112q-12-76 38-82t38 82q-16 18-38 18t-38-18z" fill="none" stroke="#fff3d0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="184" cy="96" r="8" fill="#fff3d0"/><circle cx="216" cy="96" r="8" fill="#fff3d0"/><path d="M170 120c-20 40-70 10-90 36s16 50 36 34" fill="none" stroke="#fff3d0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 130c-6 34-44 40-38 70s40 18 30 0" fill="none" stroke="#fff3d0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 130c6 34 44 40 38 70s-40 18-30 0" fill="none" stroke="#fff3d0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 120c20 40 70 10 90 36s-16 50-36 34" fill="none" stroke="#fff3d0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M162 104c-44 10-60-40-96-26s-14 46 8 32" fill="none" stroke="#fff3d0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M238 104c44 10 60-40 96-26s14 46-8 32" fill="none" stroke="#fff3d0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
-  sunmoon:'<circle cx="200" cy="120" r="56" fill="none" stroke="#fff3d0" stroke-width="3"/><path d="M214 68a56 56 0 1 0 0 104 66 66 0 0 1 0-104z" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(30.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(60.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(90.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(120.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(150.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(180.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(210.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(240.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(270.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(300.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(330.0 200 120)"><path fill="#fff3d0" d="M200 18l7 34h-14z"/></g><g transform="rotate(15 200 120) rotate(0.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(15 200 120) rotate(30.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(15 200 120) rotate(60.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(15 200 120) rotate(90.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(15 200 120) rotate(120.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(15 200 120) rotate(150.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(15 200 120) rotate(180.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(15 200 120) rotate(210.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(15 200 120) rotate(240.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(15 200 120) rotate(270.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(15 200 120) rotate(300.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(15 200 120) rotate(330.0 200 120)"><path d="M200 30q8 10 0 22" fill="none" stroke="#fff3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="224" cy="100" r="4" fill="#fff3d0"/><path d="M214 132q10 8 22 0M176 104h14" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
-  ace:'<path d="M200 44c26 32 62 46 62 78a30 30 0 0 1-50 22l10 36h-44l10-36a30 30 0 0 1-50-22c0-32 36-46 62-78z" fill="none" stroke="#fff3d0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path fill="#fff3d0" d="M170 34l-8-26 22 14 16-20 16 20 22-14-8 26z"/><path d="M128 188C74 164 66 96 92 56M272 188c54-24 62-92 36-132" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 78q-22-2-26-20 20 0 26 20zM306 78q22-2 26-20-20 0-26 20z" fill="none" stroke="#fff3d0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 108q-22-2-26-20 20 0 26 20zM316 108q22-2 26-20-20 0-26 20z" fill="none" stroke="#fff3d0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 140q-22-2-26-20 20 0 26 20zM310 140q22-2 26-20-20 0-26 20z" fill="none" stroke="#fff3d0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 170q-22-2-26-20 20 0 26 20zM290 170q22-2 26-20-20 0-26 20z" fill="none" stroke="#fff3d0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
-  wave:'<circle cx="200" cy="120" r="104" fill="none" stroke="#fff3d0" stroke-width="2"/><circle cx="236" cy="82" r="26" fill="#fff3d0"/><path d="M100 150c30-70 90-92 124-62-30-6-44 14-36 30s30 14 30-2c18 18 6 40-18 42" fill="none" stroke="#fff3d0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 164q16-16 32 0t32 0 32 0 32 0 32 0 32 0" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 184q16-16 32 0t32 0 32 0 32 0 32 0 32 0" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 204q16-16 32 0t32 0 32 0 32 0 32 0 32 0" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="120" r="3" fill="#fff3d0"/><circle cx="100" cy="136" r="2" fill="#fff3d0"/><circle cx="126" cy="104" r="2" fill="#fff3d0"/>',
-  skull:'<path d="M200 40c-40 0-62 26-62 58 0 22 12 34 24 40v22h76v-22c12-6 24-18 24-40 0-32-22-58-62-58z" fill="none" stroke="#fff3d0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="176" cy="104" rx="15" ry="17" fill="#fff3d0"/><ellipse cx="224" cy="104" rx="15" ry="17" fill="#fff3d0"/><path fill="#fff3d0" d="M200 120l-9 18h18z"/><path d="M182 148v14M200 148v14M218 148v14" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 190l208-80M96 110l208 80" fill="none" stroke="#fff3d0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="184" r="8" fill="#fff3d0"/><circle cx="100" cy="200" r="8" fill="#fff3d0"/><circle cx="308" cy="184" r="8" fill="#fff3d0"/><circle cx="300" cy="200" r="8" fill="#fff3d0"/><circle cx="92" cy="116" r="8" fill="#fff3d0"/><circle cx="100" cy="100" r="8" fill="#fff3d0"/><circle cx="308" cy="116" r="8" fill="#fff3d0"/><circle cx="300" cy="100" r="8" fill="#fff3d0"/>',
-};
-const svgOf=(box,body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${body}</svg>`;
-const avFace=av=>av[0]==='*'?AVART[av.slice(1)]?svgOf('0 0 64 64',AVART[av.slice(1)]):'':av;
-const avName=av=>av[0]==='*'?av.slice(1):av;
-const avh=(av,col,c='')=>av?`<span class="av ${c}" style="--c:${col||'#3a3a3c'}" aria-hidden="true">${avFace(av)}</span>`:'';
+// An avatar starting with * is a shop illustration instead of an emoji.
+const avItem=av=>av&&av[0]==='*'?itemOf('av',av):null;
+const avFace=av=>{if(av[0]!=='*')return av;const x=avItem(av);return x?`<img src="${x.art}" alt="">`:''};
+const avName=av=>av[0]==='*'?(avItem(av)||{name:'Shop avatar'}).name:av;
+const avh=(av,col,c='')=>av?`<span class="av ${c}${avItem(av)?' r-'+avItem(av).rarity:''}" style="--c:${col||'#3a3a3c'}" aria-hidden="true">${avFace(av)}</span>`:'';
 function wUI(){
   $('wal').hidden=!W.p;
   if(W.p)$('wal').innerHTML=avh(W.p.avatar,W.p.color)+`<b>${nf(bal())}</b>`;
   const sc=document.body.dataset.screen;
-  feltApply();
+  tableApply();
   if(sc==='profile')profileUI();else if(sc==='shop')shopUI();else if(sc==='bj'&&!ON)bjDraw();
 }
 function pickers(avEl,colEl,cur,onPick,avs=()=>AVS){
@@ -1450,122 +1461,189 @@ function pickers(avEl,colEl,cur,onPick,avs=()=>AVS){
 
 // ---------- shop ----------
 // Cosmetics bought with winnings: only chips above 10,000 can be spent, so free refills never pay
-// for anything. The server checks prices and ownership again (shop_items, shop_buy, shop_equip).
+// for anything. The catalogue is in shop.js; the server checks prices and ownership again.
 const SHOP_FLOOR=10000;
-const SHOP=[
-  ['av:*ninja','Midnight ninja',1500],['av:*astro','Lost astronaut',2000],['av:*pirate','Pirate octopus',2500],['av:*wizard','Star wizard',2000],['av:*vampire','Count Nibble',2000],['av:*ghost','Cool ghost',1500],['av:*cactus','Sheriff cactus',1500],['av:*shark','Card shark',3000],['av:*frog','Frog king',2500],['av:*robo','Rusty bot',1500],['av:*yeti','Grumpy yeti',2000],['av:*jester','The joker',3500],['av:*dino','Disco dino',2500],['av:*samurai','Iron samurai',4000],
-  ['art:dragon','Dragon coil',4000],['art:compass','Old compass',2500],['art:koi','Koi pond',3500],['art:kraken','The kraken',4500],['art:sunmoon','Sun and moon',3000],['art:ace','Royal crest',2000],['art:wave','Great wave',3000],['art:skull','Dead man\'s hand',5000],
-  ['av:🦈','Shark',600],['av:🐧','Penguin',600],['av:🦋','Butterfly',800],['av:🐝','Bee',800],['av:🦅','Eagle',1000],['av:🐉','Dragon',1500],
-  ['av:🤖','Robot',1500],['av:👽','Alien',1500],['av:🚀','Rocket',2000],['av:🔥','Fire',2000],['av:💎','Diamond',3000],['av:👑','Crown',4000],
-  ['back:blue','Royal blue',1000],['back:black','Midnight',1500],['back:green','Casino green',1500],['back:gold','Gold leaf',3000],['back:neon','Neon',4000],['back:galaxy','Galaxy',5000],
-  ['chips:pastel','Pastel',1500],['chips:ocean','Ocean',2000],['chips:mono','Graphite',2000],['chips:gold','Gold',4000],['chips:neon','Neon',5000],
-  ['felt:blue','Blue felt',1000],['felt:red','Red felt',1000],['felt:purple','Purple felt',1500],['felt:black','Black felt',2000],['felt:sand','Sand felt',2000],
-  ['win:glow','Golden glow',2000],['win:confetti','Confetti',3000],['win:coins','Chip shower',4000],['win:fireworks','Fireworks',6000]
-].map(([id,n,p])=>({id,k:id.slice(0,id.indexOf(':')),n,p}));
-const SHOP_KINDS=[['av','Avatars'],['back','Card backs'],['chips','Chips'],['felt','Tables'],['art','Table art'],['win','Win effects']];
-const SHOP_FREE={back:['red','Classic red'],chips:['classic','Classic'],felt:['green','Green felt'],art:['none','Plain'],win:['none','No effect']};
-const WINS=['glow','confetti','coins','fireworks'];
+const SHOP_CATS=[['all','All'],['av','Avatars'],['back','Card backs'],['chips','Chips'],['table','Tables'],['win','Victory effects'],['set','Collections']];
+const SLOT_DEFAULT={back:'classic',chips:'classic',table:'classic',win:'none'};
+const RARITY=[['common','Common'],['rare','Rare'],['epic','Epic'],['legendary','Legendary'],['mythic','Mythic']];
+const rarityName=k=>RARITY.find(r=>r[0]===k)[1];
+const SET=Object.fromEntries(BUNDLES.map(b=>[b.id,b]));
 const gearMine=()=>(W.p&&W.p.gear)||{};
-const owns=id=>!!(W.p&&(W.p.owned||[]).includes(id));
+const itemName=x=>x.id.slice(x.cat.length+1);
+const owns=x=>!x.price||!!(W.p&&(W.p.owned||[]).includes(x.id));
 const spendable=()=>Math.max(0,bal()-SHOP_FLOOR);
-const avsOwned=()=>SHOP.filter(x=>x.k==='av'&&owns(x.id)).map(x=>x.id.slice(3));
-function feltApply(){const f=FELTS[gearMine().felt]||FELTS.green,r=document.documentElement.style;r.setProperty('--felt',f[0]);r.setProperty('--felt2',f[1]);
-  const a=TABLEART[gearMine().art];r.setProperty('--art',a?`url("data:image/svg+xml,${encodeURIComponent(svgOf('0 0 400 240',a))}")`:'none')}
+const avsOwned=()=>ITEMS.filter(x=>x.cat==='av'&&owns(x)).map(itemName);
+const inUse=x=>x.cat==='av'?W.p.avatar===itemName(x):(gearMine()[x.cat]||SLOT_DEFAULT[x.cat])===itemName(x);
+const setItems=b=>b.items.map(id=>ITEM[id]);
+// The server computes the same figure: 80% of what is still missing, rounded down.
+const setPrice=b=>Math.floor(setItems(b).filter(x=>!owns(x)).reduce((a,x)=>a+x.price,0)*8/10);
+const tableOf=name=>itemOf('table',name)||ITEM['table:classic'];
+function tableApply(){const t=tableOf(gearMine().table),r=document.documentElement.style;
+  r.setProperty('--felt',t.felt[0]);r.setProperty('--felt2',t.felt[1]);r.setProperty('--wood',t.rail);r.setProperty('--trim',t.trim);
+  r.setProperty('--tbl',t.art?`url(${t.art})`:'none')}
 
 // Win effects play over a seat. With reduced motion every effect is a glow that fades, with no movement.
-const FXC=['#b7f23f','#ffd60a','#ff453a','#409cff','#30d158','#bf5af2','#fbf9f4'];
+const FXC=['#f2bf4a','#ffd60a','#ff453a','#409cff','#30d158','#bf5af2','#fbf9f4'];
+const FXGLOW={jackpot:'rgba(255,204,60,.75)',thunder:'rgba(47,139,255,.75)',inferno:'rgba(255,74,0,.75)',mystic:'rgba(139,61,255,.75)',diamond:'rgba(150,225,255,.8)',king:'rgba(255,211,77,.75)'};
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function winFx(el,k){
-  if(!el||!WINS.includes(k))return;
+const fxOn=()=>{try{return localStorage.getItem('bs-fx')!=='off'}catch(e){return true}};
+// preview ignores the player's setting: they asked to see it.
+function winFx(el,k,preview){
+  if(!el||!FXGLOW[k]||!(preview||fxOn()))return;
   const r=el.getBoundingClientRect();if(!r.width)return;
   const box=document.createElement('div');box.className='wfx';box.setAttribute('aria-hidden','true');
   box.style.left=r.left+r.width/2+'px';box.style.top=r.top+r.height/2+'px';document.body.appendChild(box);
   setTimeout(()=>box.remove(),2800);
-  const add=(c,k)=>{const e=document.createElement('i');e.className=c;if(k)e.style.setProperty('--k',k);box.appendChild(e);return e};
-  if(k==='glow'||RM.matches){
-    add('wglow').animate(RM.matches?[{opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.7},{opacity:0}]
-      :[{transform:'scale(.4)',opacity:0},{transform:'scale(1.1)',opacity:1,offset:.3},{transform:'scale(.9)',opacity:.85,offset:.55},{transform:'scale(1.35)',opacity:0}],{duration:1600,easing:'ease-out',fill:'both'});
-    return;
+  const add=(c,k,tag='i')=>{const e=document.createElement(tag);e.className=c;if(k)e.style.setProperty('--k',k);box.appendChild(e);return e};
+  const glow=(ms,still)=>add('wglow',FXGLOW[k]).animate(still?[{opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.7},{opacity:0}]
+    :[{transform:'scale(.4)',opacity:0},{transform:'scale(1.1)',opacity:1,offset:.25},{transform:'scale(.9)',opacity:.7,offset:.6},{transform:'scale(1.35)',opacity:0}],{duration:ms,easing:'ease-out',fill:'both'});
+  if(RM.matches){glow(1600,true);return}
+  glow(1500);
+  const at=(x,y,more='')=>`translate(${x}px,${y}px) ${more}`;
+  if(k==='jackpot'){
+    for(let n=0;n<16;n++){const vx=rnd(-130,130),up=rnd(-190,-110);
+      add('cn',['#f2bf4a','#ffd60a','#e0a526'][n%3]).animate([{transform:'translate(0,0)',opacity:0},{transform:at(vx*.2,up*.4,'scaleX(-1)'),opacity:1,offset:.12},
+        {transform:at(vx*.55,up,'scaleX(1)'),offset:.42},{transform:at(vx,rnd(140,220),'scaleX(-1)'),opacity:0}],{duration:rnd(1400,1900),delay:n*25,easing:'ease-in-out',fill:'both'})}
+    for(let n=0;n<28;n++){const vx=rnd(-170,170),up=rnd(-200,-80),rot=rnd(-900,900);
+      add('cf',FXC[n%FXC.length]).animate([{transform:'translate(0,0)',opacity:0},{transform:at(vx*.6,up,`rotate(${rot*.4}deg)`),opacity:1,offset:.3},{transform:at(vx,rnd(120,240),`rotate(${rot}deg)`),opacity:0}],
+        {duration:rnd(1300,1900),easing:'cubic-bezier(.2,.6,.4,1)',fill:'both'})}
   }
-  if(k==='confetti')for(let n=0;n<40;n++){
-    const vx=rnd(-170,170),up=rnd(-200,-90),rot=rnd(-900,900);
-    add('cf',FXC[n%FXC.length]).animate([{transform:'translate(0,0)',opacity:0},{transform:`translate(${vx*.15}px,${up*.3}px) rotate(${rot*.1}deg)`,opacity:1,offset:.08},
-      {transform:`translate(${vx*.6}px,${up}px) rotate(${rot*.4}deg)`,opacity:1,offset:.35},{transform:`translate(${vx}px,${rnd(120,240)}px) rotate(${rot}deg)`,opacity:0}],
-      {duration:rnd(1300,1900),easing:'cubic-bezier(.2,.6,.4,1)',fill:'both'});
+  if(k==='thunder')for(let n=0;n<10;n++){const a=n/10*360,t=at(0,0,`rotate(${a}deg) translateY(-72px) rotate(${rnd(-25,25)}deg)`);
+    add('bolt',n%2?'#eaf8ff':'#6fd0ff').animate([{transform:t,opacity:0},{transform:t,opacity:1,offset:.1},{transform:t,opacity:0,offset:.25},{transform:t,opacity:1,offset:.4},{transform:t,opacity:0}],
+      {duration:900,delay:(n%3)*220,fill:'both'})}
+  if(k==='inferno')for(let n=0;n<46;n++){const x=rnd(-60,60),y=rnd(5,35);
+    add('fl',['#ff8a00','#ff3b00','#ffb300'][n%3]).animate([{transform:at(x,y,'scale(.4)'),opacity:0},{transform:at(x*.9,y-35,'scale(1.3)'),opacity:1,offset:.3},{transform:at(x*.5+rnd(-14,14),y-rnd(80,150),'scale(.3)'),opacity:0}],
+      {duration:rnd(700,1100),delay:rnd(0,900),easing:'ease-out',fill:'both'})}
+  if(k==='mystic'){
+    [0,220,440].forEach((dl,n)=>add('ring',['#c98bff','#7b4dff','#ff6fe8'][n]).animate([{transform:'scaleY(1.25) scale(.1) rotate(0)',opacity:0},{transform:'scaleY(1.25) scale(.9) rotate(120deg)',opacity:1,offset:.4},{transform:'scaleY(1.25) scale(1.5) rotate(300deg)',opacity:0}],{duration:1600,delay:dl,easing:'ease-out',fill:'both'}));
+    for(let n=0;n<26;n++){const a=n/26*Math.PI*2,d=rnd(70,120),p=(f,t)=>at(Math.cos(a+t)*d*f,Math.sin(a+t)*d*f);
+      add('sp',n%2?'#d9a8ff':'#8b3dff').animate([{transform:p(1,0),opacity:0},{transform:p(.7,1.2),opacity:1,offset:.45},{transform:p(0,2.8),opacity:0}],{duration:rnd(1200,1700),delay:rnd(0,400),easing:'ease-in',fill:'both'})}
   }
-  if(k==='coins')for(let n=0;n<18;n++){
-    const vx=rnd(-130,130),up=rnd(-190,-110);
-    add('cn',['#f2bf4a','#d8323a','#1f9a5c','#25272b'][n%4]).animate([{transform:'translate(0,0)',opacity:0},{transform:`translate(${vx*.2}px,${up*.4}px) scaleX(-1)`,opacity:1,offset:.12},
-      {transform:`translate(${vx*.5}px,${up}px) scaleX(1)`,offset:.4},{transform:`translate(${vx*.8}px,${up*.5}px) scaleX(-1)`,offset:.62},{transform:`translate(${vx}px,${rnd(150,230)}px) scaleX(1)`,opacity:0}],
-      {duration:rnd(1400,1900),delay:n*25,easing:'ease-in-out',fill:'both'});
+  if(k==='diamond')for(let n=0;n<30;n++){const a=n/30*Math.PI*2+rnd(-.1,.1),d=rnd(70,170),x=Math.cos(a)*d,y=Math.sin(a)*d,rot=rnd(-500,500);
+    add('shard',['#9fd8ff','#c9b8ff','#7ff0ff'][n%3]).animate([{transform:'scale(.2)',opacity:0},{transform:at(x*.8,y*.8,`rotate(${rot*.6}deg) scale(1.2)`),opacity:1,offset:.45},{transform:at(x,y+40,`rotate(${rot}deg) scale(.4)`),opacity:0}],
+      {duration:rnd(1000,1500),delay:(n%2)*180,easing:'cubic-bezier(.15,.7,.3,1)',fill:'both'})}
+  if(k==='king'){
+    add('rays').animate([{transform:'rotate(0) scale(.3)',opacity:0},{transform:'rotate(40deg) scale(1)',opacity:1,offset:.35},{transform:'rotate(120deg) scale(1.15)',opacity:0}],{duration:2400,fill:'both'});
+    const c=add('',null,'img');c.src=ITEM['win:king']?.art||'';c.alt='';
+    c.animate([{transform:at(0,-170,'scale(.6)'),opacity:0},{transform:at(0,-48,'scale(1.1)'),opacity:1,offset:.35},{transform:at(0,-40,'scale(1)'),opacity:1,offset:.8},{transform:at(0,-52,'scale(1)'),opacity:0}],{duration:2400,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'});
   }
-  if(k==='fireworks')[[0,-40,0],[-60,-85,320],[60,-75,640]].forEach(([cx,cy,dl],b)=>{for(let n=0;n<20;n++){
-    const a=n/20*Math.PI*2,d=rnd(60,100),at=`translate(${cx}px,${cy}px)`;
-    add('sp',FXC[(b*2+n)%FXC.length]).animate([{transform:at,opacity:0},{transform:at,opacity:1,offset:.05},
-      {transform:`translate(${cx+Math.cos(a)*d}px,${cy+Math.sin(a)*d}px) scale(.9)`,opacity:1,offset:.6},{transform:`translate(${cx+Math.cos(a)*d*1.1}px,${cy+Math.sin(a)*d+30}px) scale(.3)`,opacity:0}],
-      {duration:1100,delay:dl,easing:'cubic-bezier(.15,.7,.3,1)',fill:'both'});
-  }});
 }
 
-let SHTAB='av';
-const shopItems=k=>(SHOP_FREE[k]?[{id:k+':'+SHOP_FREE[k][0],k,n:SHOP_FREE[k][1],p:0}]:[]).concat(SHOP.filter(x=>x.k===k));
-const itemName=x=>x.id.slice(x.k.length+1);
-const inUse=x=>x.k==='av'?W.p.avatar===itemName(x):(gearMine()[x.k]||SHOP_FREE[x.k][0])===itemName(x);
-function shopPreview(x){
+// ----- catalogue screen -----
+let SHTAB='all',SHOWNED=false,PVID=null;
+const SHRAR=new Set();
+const tableArt=(t,inner='')=>`<span class="shfelt" style="--a:${t.felt[0]};--b:${t.felt[1]};--wd:${t.rail};--tm:${t.trim};--img:${t.art?`url(${t.art})`:'none'}">${inner}</span>`;
+function itemArt(x,big){
   const n=itemName(x);
-  if(x.k==='av')return avh(n,W.p.color,'xl');
-  if(x.k==='back')return card(null,0,n)+card(null,0,n);
-  if(x.k==='chips')return stack(285,4,n);
-  if(x.k==='felt')return`<span class="shfelt" style="--a:${FELTS[n][0]};--b:${FELTS[n][1]}"></span>`;
-  if(x.k==='art'){const f=FELTS[gearMine().felt]||FELTS.green;return`<span class="shfelt big" style="--a:${f[0]};--b:${f[1]}">${TABLEART[n]?svgOf('0 0 400 240',TABLEART[n]):''}</span>`}
-  return avh(W.p.avatar,W.p.color,'xl');
+  if(x.cat==='av')return avh(n,W.p.color,'xl');
+  if(x.cat==='back')return backCard(n)+backCard(n);
+  if(x.cat==='chips')return big&&x.art?`<img src="${x.art}" alt="">${stack(285,5,n)}`:stack(285,4,n);
+  // Cards and chips on the felt show how readable the table stays.
+  if(x.cat==='table')return tableArt(x,card({r:14,s:0})+card({r:12,s:1})+(big?stack(130,3,gearMine().chips):''));
+  return x.art?`<img src="${x.art}" alt="">`:avh(W.p.avatar,W.p.color,'xl');
+}
+const setArt=b=>`<span class="shset">${setItems(b).map(x=>`<img src="${x.art}" alt="${x.name}" class="${x.cat==='av'?'av-i':x.cat==='table'?'tb-i':''}">`).join('')}</span>`;
+const price=v=>v?`${nf(v)} chips`:'Free';
+// The one button that fits the item's state: buy, equip, unequip, or not enough winnings.
+function itemBtn(x){
+  if(inUse(x))return x.price?`<button type="button" class="act ghost" data-off="${x.id}">Unequip</button>`:'<button type="button" class="act ghost" disabled>Equipped</button>';
+  if(owns(x))return`<button type="button" class="act ghost" data-use="${x.id}">Equip</button>`;
+  const need=x.price-spendable();
+  return need<=0?`<button type="button" class="act prim" data-buy="${x.id}">Buy · ${nf(x.price)}</button>`:`<button type="button" class="act" disabled>${nf(need)} more needed</button>`;
+}
+function setBtn(b){
+  const left=setItems(b).filter(x=>!owns(x));
+  if(!left.length)return setItems(b).every(inUse)?'<button type="button" class="act ghost" disabled>Equipped</button>':`<button type="button" class="act ghost" data-use="${b.id}">Equip all</button>`;
+  const cost=setPrice(b),need=cost-spendable();
+  return need<=0?`<button type="button" class="act prim" data-buy="${b.id}">Buy · ${nf(cost)}</button>`:`<button type="button" class="act" disabled>${nf(need)} more needed</button>`;
+}
+function itemCard(x){
+  const use=inUse(x);
+  return`<div class="shopit r-${x.rarity}${use?' on':''}"><button type="button" class="shpv" data-see="${x.id}" aria-label="Preview ${x.name}">${itemArt(x)}${use?'<span class="on-tag">EQUIPPED</span>':''}</button><b>${x.name}</b><span class="shbadge">${rarityName(x.rarity)}</span><span class="small">${price(x.price)}${x.price&&owns(x)?' · owned':''}</span>${itemBtn(x)}</div>`;
+}
+function setCard(b){
+  const left=setItems(b).filter(x=>!owns(x)),full=setItems(b).reduce((a,x)=>a+x.price,0);
+  return`<div class="shopit r-legendary${setItems(b).every(inUse)?' on':''}"><button type="button" class="shpv" data-see="${b.id}" aria-label="Preview ${b.name}">${setArt(b)}</button><b>${b.name}</b><span class="shbadge">Collection</span><span class="small">${left.length?`${nf(setPrice(b))} chips · <s>${nf(full)}</s>`:'Owned'}</span>${setBtn(b)}</div>`;
+}
+function shopList(){
+  const mine=b=>setItems(b).every(owns);
+  if(SHTAB==='set')return BUNDLES.filter(b=>b.available&&(!SHOWNED||mine(b))).map(setCard);
+  return ITEMS.filter(x=>x.available&&(SHTAB==='all'||x.cat===SHTAB)&&(!SHRAR.size||SHRAR.has(x.rarity))&&(!SHOWNED||owns(x))).map(itemCard);
 }
 function shopUI(){
   if(!W.p)return;
-  const sp=spendable();
-  $('shhead').innerHTML=`<div><span>Winnings you can spend</span><b>${nf(sp)}</b><p class="small">Only chips above ${nf(SHOP_FLOOR)} can be spent here, so free refills never pay for the shop. Wallet: ${nf(bal())}.</p></div>`;
-  $('shtabs').innerHTML=SHOP_KINDS.map(([k,t])=>`<button type="button" role="tab" aria-selected="${k===SHTAB}" class="${k===SHTAB?'on':''}" data-k="${k}">${t}</button>`).join('');
-  $('shgrid').innerHTML=shopItems(SHTAB).map(x=>{
-    const have=!x.p||owns(x.id),use=inUse(x),fx=x.k==='win'&&WINS.includes(itemName(x));
-    const btn=use?'<button type="button" class="ghost" disabled>In use</button>'
-      :have?`<button type="button" class="ghost" data-use="${x.id}">Use</button>`
-      :sp>=x.p?`<button type="button" class="prim" data-buy="${x.id}">Buy · ${nf(x.p)}</button>`
-      :`<button type="button" disabled>${nf(x.p)}</button>`;
-    const note=!x.p?'Free':have?'Owned':sp>=x.p?`${nf(x.p)} chips`:`${nf(x.p-sp)} more winnings needed`;
-    return`<div class="shopit${use?' on':''}"><div class="shpv"${fx?` data-fx="${itemName(x)}" role="button" tabindex="0" aria-label="Preview ${x.n}"`:''}>${shopPreview(x)}</div><b>${x.n}</b><span class="small">${note}${fx?' · tap to preview':''}</span>${btn}</div>`;
-  }).join('');
+  $('shsum').innerHTML=`<div><span>Wallet ${nf(bal())} · you can spend</span><b>${nf(spendable())}</b></div><button type="button" class="shx" id="shx" aria-label="Close the shop">✕</button>`;
+  $('shx').onclick=()=>{location.hash='#play'};
+  $('shtabs').innerHTML=SHOP_CATS.map(([k,t])=>`<button type="button" role="tab" aria-selected="${k===SHTAB}" class="${k===SHTAB?'on':''}" data-k="${k}">${t}</button>`).join('');
+  $('shfil').innerHTML=(SHTAB==='set'?'':RARITY.map(([k,t])=>`<button type="button" class="r-${k}" data-r="${k}" aria-pressed="${SHRAR.has(k)}">${t}</button>`).join(''))
+    +`<button type="button" data-owned="1" aria-pressed="${SHOWNED}">Owned only</button>`;
+  const list=shopList();
+  $('shgrid').innerHTML=list.join('');$('shnone').hidden=!!list.length;
+  if(PVID){pvDraw();$('pvno').focus()}
 }
-$('shtabs').onclick=e=>{const b=e.target.closest('button');if(b){SHTAB=b.dataset.k;shopUI()}};
-$('shgrid').onclick=e=>{
-  const pv=e.target.closest('[data-fx]');if(pv){winFx(pv,pv.dataset.fx);return}
-  const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.buy)shopBuy(b.dataset.buy,b);else if(b.dataset.use)shopUse(b.dataset.use,b).catch(e=>toast(e.message)).finally(shopUI);
-};
-$('shgrid').onkeydown=e=>{const pv=e.target.closest('[data-fx]');if(pv&&(e.key==='Enter'||e.key===' ')){e.preventDefault();winFx(pv,pv.dataset.fx)}};
-// Puts an item in use: avatars are a profile field, the rest go through shop_equip.
-async function shopUse(id,btn){
-  const x=shopItems(id.slice(0,id.indexOf(':'))).find(i=>i.id===id);if(!x)return;
-  if(btn)btn.disabled=true;
-  const c=await sbc(),n=itemName(x);
-  const r=x.k==='av'?await c.from('profiles').update({avatar:n}).eq('id',W.p.id).select().single()
-    :await c.rpc('shop_equip',{p_kind:x.k,p_name:x.p?n:null});
-  if(r.error)throw new Error(/fetch|network/i.test(r.error.message)?'Could not save. Check your connection.':r.error.message);
+
+// ----- preview panel -----
+function pvDraw(){
+  const set=SET[PVID],x=set||ITEM[PVID];if(!x)return;
+  const body=set?`<div class="shpv">${setArt(set)}</div><h2 id="pvh">${set.name}</h2><span class="shbadge r-legendary">Collection</span><p>${set.desc}</p><ul class="pvlist">${setItems(set).map(i=>`<li>${i.name} · ${rarityName(i.rarity)}${owns(i)&&i.price?' · owned':''}</li>`).join('')}</ul><p>${setItems(set).every(owns)?'Owned':`${nf(setPrice(set))} chips`}</p>`
+    :`<div class="shpv">${itemArt(x,true)}</div><h2 id="pvh">${x.name}</h2><span class="shbadge">${rarityName(x.rarity)}</span><p>${x.desc}</p><p>${price(x.price)}${x.price&&owns(x)?' · owned':''}</p>`;
+  $('pvbody').className='dlg pvd r-'+(set?'legendary':x.rarity);
+  const fx=!set&&x.cat==='win'&&x.art?itemName(x):null;
+  $('pvbody').innerHTML=body+`<div class="go"><button type="button" class="ghost" id="pvno">Close</button>${fx?'<button type="button" class="ghost" id="pvfx">Play again</button>':''}${set?setBtn(set):itemBtn(x)}</div>`;
+  $('pvno').onclick=pvClose;
+  if(fx)$('pvfx').onclick=()=>winFx($('pvbody').querySelector('.shpv'),fx,true);
+}
+let PVFROM=null;
+function pvOpen(id){
+  PVFROM=id;PVID=id;$('pvm').hidden=false;pvDraw();$('pvno').focus();
+  const x=ITEM[id];if(x&&x.cat==='win')setTimeout(()=>{if(PVID===id)winFx($('pvbody').querySelector('.shpv'),itemName(x),true)},RM.matches?250:550);
+}
+function pvClose(){if(!PVID)return;PVID=null;$('pvm').hidden=true;document.querySelector(`#shgrid [data-see="${PVFROM}"]`)?.focus()}
+
+// ----- buying and equipping -----
+const netMsg=(m,fallback)=>/fetch|network/i.test(m)?fallback:m;
+// Avatars are a profile field, the other slots go through shop_equip. off puts the free default back.
+async function shopEquip(x,off){
+  const c=await sbc();let r;
+  if(x.cat==='av'){
+    let free=null;try{free=localStorage.getItem('bs-av-free')}catch(e){}
+    if(!off&&W.p.avatar[0]!=='*')try{localStorage.setItem('bs-av-free',W.p.avatar)}catch(e){}
+    r=await c.from('profiles').update({avatar:off?(AVS.includes(free)?free:AVS[0]):itemName(x)}).eq('id',W.p.id).select().single();
+  }else r=await c.rpc('shop_equip',{p_kind:x.cat,p_name:off||!x.price?null:itemName(x)});
+  if(r.error)throw new Error(netMsg(r.error.message,'Could not save. Check your connection.'));
   W.p=r.data;wSave();wUI();
 }
+async function shopEquipAll(list){for(const x of list)if(!inUse(x))await shopEquip(x)}
 async function shopBuy(id,btn){
-  const x=SHOP.find(i=>i.id===id);if(!x)return;
-  if(!await ask(`Buy ${x.n}?`,`${nf(x.p)} chips come out of your winnings. Your wallet goes from ${nf(bal())} to ${nf(bal()-x.p)}.`,'Buy'))return;
+  const set=SET[id],x=set||ITEM[id];if(!x)return;
+  const cost=set?setPrice(set):x.price;
+  if(!await ask(`Buy ${x.name}?`,`${nf(cost)} chips come out of your winnings. Your wallet goes from ${nf(bal())} to ${nf(bal()-cost)}.`,'Buy'))return;
   btn.disabled=true;
   try{
     await wFlush();
     if(Object.keys(W.pend).length)throw new Error('Connect to the internet first: some results are still waiting to sync.');
-    const{data,error}=await (await sbc()).rpc('shop_buy',{p_item:id});
-    if(error)throw new Error(/fetch|network/i.test(error.message)?'Could not buy. Check your connection.':error.message);
+    const c=await sbc(),{data,error}=set?await c.rpc('shop_buy_bundle',{p_bundle:id}):await c.rpc('shop_buy',{p_item:id});
+    if(error)throw new Error(netMsg(error.message,'Could not buy. Check your connection.'));
     W.p=data;wSave();wUI();
-    try{await shopUse(id);toast(`${x.n} is yours and in use.`)}catch(e){toast(`${x.n} is yours. Tap Use to put it on.`)}
+    try{await shopEquipAll(set?setItems(set):[x]);toast(`${x.name} is yours and equipped.`)}catch(e){toast(`${x.name} is yours. Tap Equip to put it on.`)}
   }catch(e){toast(e.message||'Could not buy. Check your connection.')}
   finally{shopUI()}
 }
+function shopClick(e){
+  const see=e.target.closest('[data-see]');if(see){pvOpen(see.dataset.see);return}
+  const b=e.target.closest('button.act');if(!b||b.disabled)return;
+  const{buy,use,off}=b.dataset;
+  if(buy){shopBuy(buy,b);return}
+  b.disabled=true;
+  (off?shopEquip(ITEM[off],true):SET[use]?shopEquipAll(setItems(SET[use])):shopEquip(ITEM[use])).catch(x=>toast(x.message)).finally(shopUI);
+}
+$('shgrid').onclick=shopClick;
+$('pvm').onclick=e=>{if(e.target===$('pvm'))pvClose();else shopClick(e)};
+$('shtabs').onclick=e=>{const b=e.target.closest('button');if(b){SHTAB=b.dataset.k;shopUI()}};
+$('shfil').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.owned)SHOWNED=!SHOWNED;else if(!SHRAR.delete(b.dataset.r))SHRAR.add(b.dataset.r);shopUI()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PVID&&$('jd').hidden)pvClose()});
+addEventListener('hashchange',pvClose);
 
 // ---------- screens ----------
 const SCREENS=['auth','home','pokerhub','game','bjhub','bj','profile','shop'];
@@ -1647,6 +1725,7 @@ function profileUI(){
   $('pfbal').innerHTML=`<div><span>Wallet</span><b>${nf(bal())}</b>${t?`<p class="small">Plus ${nf(t.me)} on your practice poker table.</p>`:''}<p class="small">${low?'Your wallet is under 100, so you can refill it for free.':'Free refills unlock when your wallet drops under 100.'}${(p.stats||{}).refills?` Refills so far: ${p.stats.refills}.`:''}</p></div><button type="button" class="${low?'prim':'ghost'}" id="refill"${low?'':' disabled'}>Refill to 10,000</button>`;
   $('pfpk').innerHTML=kv([['Hands played',nf(pk.hands||0)],['Hands won',nf(pk.won||0)],['Win rate',rate(pk.won,pk.hands)],['Net chips',signed(pk.net)],['Biggest win',nf(pk.best||0)]]);
   $('pfbj').innerHTML=kv([['Hands played',nf(bj.hands||0)],['Won',nf(bj.won||0)],['Lost',nf(bj.lost||0)],['Pushes',nf(bj.push||0)],['Blackjacks',nf(bj.blackjacks||0)],['Win rate',rate(bj.won,bj.hands)],['Net chips',signed(bj.net)],['Best round',nf(bj.best||0)]]);
+  $('fxon').checked=fxOn();
   $('pfsync').textContent=Object.keys(W.pend).length?'Some results are waiting to sync.':'';
   PFP.av=p.avatar;PFP.col=p.color;
   pickers($('pfav'),$('pfcol'),PFP,async()=>{
@@ -1661,6 +1740,7 @@ function profileUI(){
     catch(e){toast(/online tables/.test(e.message)?e.message:'Could not refill. Check your connection.');profileUI()}
   };
 }
+$('fxon').onchange=e=>{try{localStorage.setItem('bs-fx',e.target.checked?'on':'off')}catch(x){}};
 $('signout').onclick=async()=>{
   if(Object.keys(W.pend).length){await wFlush();if(Object.keys(W.pend).length&&!await ask('Sign out?','Some results have not synced yet because you are offline. They will sync next time you sign in on this device.','Sign out'))return}
   try{await (await sbc()).auth.signOut()}catch(e){}

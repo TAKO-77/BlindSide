@@ -1,6 +1,6 @@
 // Offline cache for the BlindSide PWA.
 // Bump VERSION whenever index.html or the icons change, so phones pick up the new files.
-const VERSION = 'blindside-v18';
+const VERSION = 'blindside-v20';
 const SHELL = [
   './',
   './index.html',
@@ -10,7 +10,39 @@ const SHELL = [
   './icons/maskable-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon.png',
-  './supabase/functions/poker/blackjack.js'
+  './supabase/functions/poker/blackjack.js',
+  './shop.js?v=20',
+  './assets/shop/av/cyber.svg',
+  './assets/shop/av/emerald.svg',
+  './assets/shop/av/king.svg',
+  './assets/shop/av/million.svg',
+  './assets/shop/av/reaper.svg',
+  './assets/shop/av/shadow.svg',
+  './assets/shop/av/wolf.svg',
+  './assets/shop/back/blood.svg',
+  './assets/shop/back/cyber.svg',
+  './assets/shop/back/diamond.svg',
+  './assets/shop/back/emerald.svg',
+  './assets/shop/back/fortune.svg',
+  './assets/shop/back/royal.svg',
+  './assets/shop/chips/diamond.svg',
+  './assets/shop/chips/emerald.svg',
+  './assets/shop/chips/galaxy.svg',
+  './assets/shop/chips/neon.svg',
+  './assets/shop/chips/royal.svg',
+  './assets/shop/chips/skull.svg',
+  './assets/shop/table/atlantis.svg',
+  './assets/shop/table/cyber.svg',
+  './assets/shop/table/emerald.svg',
+  './assets/shop/table/inferno.svg',
+  './assets/shop/table/royal.svg',
+  './assets/shop/table/velvet.svg',
+  './assets/shop/win/diamond.svg',
+  './assets/shop/win/inferno.svg',
+  './assets/shop/win/jackpot.svg',
+  './assets/shop/win/king.svg',
+  './assets/shop/win/mystic.svg',
+  './assets/shop/win/thunder.svg'
 ];
 
 self.addEventListener('install', e => {
