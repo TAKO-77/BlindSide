@@ -27,6 +27,7 @@ A free table where a beginner learns the maths of each decision while playing, a
 - **Practice table:** 1 to 8 bots, three difficulties (Easy, Medium, Hard), buy-in of 1,000, 2,000 or 5,000 chips, blinds 10/20.
 - **Offline and online:** each game first asks which one. Offline is practice poker or solo blackjack; online is a room.
 - **Room leaderboard:** each online room ranks the players now at the table by profit or loss since the room was created.
+- **Home game:** a money counter for a real-life night, in euros. Buy-in and chip value, players, rebuys, final chip counts, who pays whom, and a history with all-time results per player. One person keeps it on their device; it works offline and the app never moves money.
 - **Skip to result:** in practice poker, after folding, the rest of the hand plays at once.
 - **Offline:** without a connection the online-room options are hidden and a notice says why; practice and solo games still work.
 - **Odds assistant:** win, tie and lose from Monte Carlo run-outs, hand strength, price to call and a live recommended action.
@@ -36,8 +37,8 @@ A free table where a beginner learns the maths of each decision while playing, a
 - **Phone:** landscape layout at the table, portrait layout on request, installable from the browser, practice mode offline, the table resumes after closing the app.
 
 ## 06 Out of Scope
-- Real money, deposits, payouts or anything that could be gambling.
-- Email, password reset, friends lists, chat and leaderboards.
+- Real money, deposits, payouts or anything that could be gambling. The home game counter only records what friends owe each other.
+- Email, password reset, friends lists, chat and global leaderboards.
 - Blackjack side bets and early surrender.
 - Tournaments, other poker variants and limit betting.
 
