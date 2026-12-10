@@ -801,7 +801,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 body:is([data-screen=game],[data-screen=bj],[data-screen=bank]) nav{padding-top:8px;padding-bottom:8px}
 body:not(.bare) #game.layout:not(.no-odds){grid-template-columns:300px minmax(0,1fr)}
 body:not(.bare) #game .bar1{margin:0}
-body:not(.bare) #game .tw{height:max(340px,calc(100dvh - 312px));margin:0 0 40px}
+body:not(.bare) #game .tw{height:max(340px,calc(100dvh / var(--z) - 312px));margin:0 0 40px}
 body:not(.bare) #game #act{margin-top:0}
 body:not(.bare) #game .pan{margin-top:0;padding-top:10px;padding-bottom:10px}
 body:not(.bare) #game :is(.keys,.rhint){display:none}
@@ -809,13 +809,21 @@ body:not(.bare) #game :is(.keys,.rhint){display:none}
 body:not(.bare) :is(#bj,#bank).bjl{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "l" "c"}
 body:not(.bare) :is(#bj,#bank) .bjcol{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"bar act" "tw act";column-gap:20px;align-items:start}
 body:not(.bare) :is(#bj,#bank) .bar1{grid-area:bar;margin-top:0}
-body:not(.bare) :is(#bj,#bank) .bjfelt{grid-area:tw;min-height:calc(100dvh - 125px)}
-body:not(.bare) :is(#bjact,#bfact){grid-area:act;margin-top:8px;max-height:calc(100dvh - 85px);overflow-y:auto}
+body:not(.bare) :is(#bj,#bank) .bjfelt{grid-area:tw;min-height:calc(100dvh / var(--z) - 125px)}
+body:not(.bare) :is(#bjact,#bfact){grid-area:act;margin-top:8px;max-height:calc(100dvh / var(--z) - 85px);overflow-y:auto}
 body :is(#bj,#bank) :is(#bjact,#bfact) .acts{flex-wrap:wrap}body :is(#bj,#bank) :is(#bjact,#bfact) .acts button{flex:1 1 40%}
 /* Table only: the stock minimum height is taller than this screen. */
-body.bare #game .tw{height:calc(100dvh - 200px);min-height:360px;margin-bottom:40px}
+body.bare #game .tw{height:calc(100dvh / var(--z) - 200px);min-height:360px;margin-bottom:40px}
 body.bare #game .acts button{white-space:nowrap;font-size:15px;padding:0 4px}
 }
+/* The Android TV app, seen from the sofa: everything grows. The tables grow less, so that the buttons stay on screen. */
+html.tv body{--z:1.2;zoom:var(--z)}
+html.tv body:is([data-screen=game],[data-screen=bj],[data-screen=bank]){--z:1.1}
+html.tv body[data-screen=pokerhub]{--z:1.1}
+html.tv .nm{font-size:16px}html.tv .ch{font-size:15px}html.tv body.bare #game .tw{height:calc(100dvh / var(--z) - 215px)}
+/* One row of bet sizes leaves the table that much taller. */
+html.tv body:not(.bare) #game.layout:not(.no-odds){grid-template-columns:270px minmax(0,1fr)}
+html.tv #game .q{padding:0 7px;font-size:13px}html.tv #game .sz .row{gap:4px;flex-wrap:nowrap}
 </style>
 </head>
 <body>
@@ -2412,6 +2420,9 @@ document.addEventListener('keydown',e=>{
   const i=f.indexOf(document.activeElement),last=f.length-1;
   e.preventDefault();f[e.shiftKey?(i>0?i-1:last):(i<0||i===last?0:i+1)].focus();
 });
+// The Android TV app is known by the page width it asks for once the page has loaded.
+{const vp=document.querySelector('meta[name=viewport]'),mark=()=>document.documentElement.classList.toggle('tv',vp.content==='width=1280');
+new MutationObserver(mark).observe(vp,{attributes:true});mark()}
 // Arrow keys jump to the nearest control in that direction, so a TV remote can drive the whole app.
 let NAVAT=null;// where the last jump landed, for when a redraw drops the focus
 const navList=()=>[...(openDlg()||document).querySelectorAll('button,input,select,textarea,a[href],summary,[tabindex]')].filter(x=>!x.disabled&&x.type!=='number'&&x.getAttribute('tabindex')!=='-1'&&x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'&&(!x.checkVisibility||x.checkVisibility()));// the last test drops what a closed menu hides
