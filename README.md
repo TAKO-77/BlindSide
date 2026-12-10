@@ -1,56 +1,128 @@
-# BlindSide
+<p align="center">
+  <img src="icons/icon-192.png" alt="BlindSide logo" width="96" height="96">
+</p>
 
-Learn and play no-limit Texas Hold'em and blackjack in the browser. Practice against bots or the dealer with a coach, or open a room and play with friends from your phones. Practice chips only, no real money.
+<h1 align="center">BlindSide</h1>
 
-**Play:** https://tako-77.github.io/BlindSide/
+<p align="center">
+  <strong>Learn and play Texas Hold'em and blackjack.</strong><br>
+  Against bots with a coach, or with friends from your phones. Practice chips only, never real money.
+</p>
+
+<p align="center">
+  <img alt="Web, Android and iPhone" src="https://img.shields.io/badge/Web%20%C2%B7%20Android%20%C2%B7%20iPhone-1c1c1c?style=flat-square">
+  <a href="https://tako-77.github.io/BlindSide/"><img alt="Web app" src="https://img.shields.io/badge/web%20app-open-b7f23a?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://tako-77.github.io/BlindSide/"><strong>Play in the browser</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#install"><strong>Install on your phone</strong></a>
+</p>
+
+<p align="center">
+  <img src="docs/images/poker.png" alt="A poker table against four bots, with the odds assistant recommending an action" width="900">
+</p>
+
+## Why BlindSide
+
+- **Learn while you play.** An odds assistant at the poker table and a basic-strategy coach at blackjack explain each decision.
+- **Play with friends.** Create a room and share the link or the 5-letter code. Bots can fill empty poker seats.
+- **Works offline.** Practice poker and solo blackjack run without a connection, and results sync later.
+- **One account.** A single wallet of practice chips and your stats for both games, with only a username and password.
+- **No real money.** The wallet starts at 10,000 chips and refills for free when it drops under 100.
 
 ## Features
 
-- **Account and wallet:** sign up with a username and password (no email). One wallet of practice chips for both games, starting at 10,000, with a free refill when it drops under 100.
-- **Profile:** pick an avatar and a colour, and see your stats for each game.
-- **Blackjack:** solo against the dealer or online with up to 7 friends. 6 decks, 3 to 2 blackjack, the dealer stands on soft 17, double, split, insurance and surrender, and a basic-strategy coach. Above the table, session stats show the net result, hands, hands won and biggest win since you sat down; they reset when you leave.
-- **Practice against bots:** 1 to 8 bots, three difficulties (Easy, Medium, Hard), buy-in of 1,000, 2,000 or 5,000 chips.
-- **Odds assistant:** win, tie and lose odds from Monte Carlo run-outs, hand strength, price to call and a live recommended action.
-- **Cheat sheet:** hand rankings, the actions on your turn and the order of a hand.
-- **View menu:** show or hide the odds assistant, the cheat sheet, the recommended actions and the bots' cards. **Just the table** hides every helper at once and brings them back when turned off. At the blackjack table the menu has Just the table, the rules panel and the recommended actions.
-- **Play with friends:** create a room, share the link or the 5-letter code, and add bots to fill seats. Each player gets 30 seconds per turn.
-- **Animated start-up:** chips drop into a stack and the BlindSide chip spins out on top when the app opens.
-- **Phone layout:** the table opens in landscape on phones, with a portrait layout on request.
-- **Installable app (PWA):** works offline in practice mode and resumes your table when you come back. New versions install on their own: a practice table is saved and reloads at once; in an online room the update waits until the room is back in the lobby, then reconnects you to the same seat.
-- **Link previews:** shared links show the BlindSide title and image (`og-image.png`).
+### Texas Hold'em
 
-## Install on your phone
+No-limit Hold'em against 1 to 8 bots on three difficulties, or online with up to 9 seats. The odds assistant shows win, tie and lose odds from Monte Carlo run-outs, hand strength, the price to call and a recommended action. A cheat sheet lists the hand rankings, and the View menu hides any helper.
 
-- **Android (Chrome):** open the link, then ⋮ → *Install app*.
-- **iPhone (Safari):** open the link, then Share → *Add to Home Screen*.
+### Blackjack
 
-## How it is built
+Solo against the dealer or online with up to 7 players. 6 decks, blackjack pays 3 to 2, the dealer stands on soft 17, with double, split, insurance and surrender.
 
-| Part | Where | What it does |
-|---|---|---|
-| App | `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` | One HTML file with the table, the bots and the odds assistant. The service worker caches the app for offline use. |
-| Dealer | `supabase/functions/poker/index.ts` | Supabase Edge Function. It shuffles, deals, checks every action, plays the bots and settles the pots. It is the only code that sees the deck and the hole cards. |
-| Rules | `supabase/functions/poker/engine.ts`, `supabase/functions/poker/blackjack.js` | The pure engines used by the dealer: poker betting, hand ranking, side pots and bots; blackjack dealing, payouts and basic strategy (also used in the page for solo play). |
-| Tests | `scripts/test-engine.ts`, `scripts/test-blackjack.ts` | `node:assert` tests of both engines. Run `node scripts/test-engine.ts` and `node scripts/test-blackjack.ts` (Node 22.18 or later). |
-| Database | `supabase/migrations/` | `profiles` holds each account's avatar, wallet and stats. `rooms` holds the public table state and streams it to players with Realtime. `room_secrets` holds the deck, the hole cards and the hashed player tokens; it has no access policies, so only the Edge Function can read it. |
+<p align="center"><img src="docs/images/blackjack.png" alt="A blackjack hand with the strategy coach recommending to hit" width="900"></p>
 
-Each player only ever receives their own two cards. Other players' cards become visible only at showdown.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Shop</h3>
+      <p>Avatars, card backs, chips, tables and win effects. Looks only, paid with winnings above 10,000 chips.</p>
+      <img src="docs/images/shop.png" alt="The shop with avatars of different rarities">
+    </td>
+    <td width="50%" valign="top">
+      <h3>Profile</h3>
+      <p>Your avatar, your wallet and your stats for each game, kept across devices.</p>
+      <img src="docs/images/profile.png" alt="Profile with wallet and stats for poker and blackjack">
+    </td>
+  </tr>
+</table>
 
-More detail is in [`docs/`](docs/): the product ([PRD](docs/PRD.md)), the [design system](docs/DESIGN_SYSTEM.md) and the [architecture](docs/ARCHITECTURE.md).
+### Phone
 
-## Run it yourself
+<p align="center">
+  <img src="docs/images/phone-home.png" alt="Home screen on a phone" width="240">
+  &nbsp;
+  <img src="docs/images/phone-shop.png" alt="Shop on a phone" width="240">
+</p>
 
-1. Serve the folder with any static server, for example `python -m http.server 8000`, and open http://localhost:8000.
-2. Accounts, wallets and online rooms need a Supabase project. Create one, then link it and deploy:
+<p align="center">
+  <img src="docs/images/phone-table.png" alt="Poker table on a phone in landscape" width="600">
+</p>
 
-   ```sh
-   supabase link --project-ref <your-project-ref>
-   supabase db push
-   supabase functions deploy poker --no-verify-jwt
-   ```
+Tables open in landscape on phones, with a portrait layout on request.
 
-3. In `index.html`, set `SBURL` and `SBKEY` to your project URL and publishable key.
+> The screenshots use demo data.
 
-## Updating the app
+## Install
 
-Change `VERSION` in `sw.js` (for example from `blindside-v11` to `blindside-v12`) whenever you change `index.html` or the icons, so installed apps fetch the new files.
+BlindSide is a web app (PWA), so it installs from [the browser](https://tako-77.github.io/BlindSide/):
+
+- **Android (Chrome):** open the address and choose **⋮ → Install app**.
+- **iPhone (Safari):** open the address and choose **Share → Add to Home Screen**.
+
+## Shortcuts
+
+| Key | Action |
+| --- | --- |
+| `F` `C` `R` | Poker: fold, check or call, bet or raise |
+| `H` `S` `D` `P` `R` | Blackjack: hit, stand, double, split, surrender |
+| `N` | Next hand |
+
+## Accounts and data
+
+Sign up with a username and password, no email, so a password can't be reset. Wallet and stats are stored in Supabase. Games on the device update the wallet at once and sync when there is a connection.
+
+In online rooms the server deals the cards. Each player only receives their own, and other hands become visible at showdown.
+
+## Updates
+
+New versions install on their own. A practice table is saved and reloads at once; in an online room the update waits for the lobby, then reconnects you to the same seat.
+
+## Development
+
+The app is a single `index.html` with no build step. Supabase provides accounts, the database and the Edge Function that deals online games. More detail is in the [PRD](docs/PRD.md), the [design system](docs/DESIGN_SYSTEM.md) and the [architecture](docs/ARCHITECTURE.md).
+
+Serve the folder with any static server and open http://localhost:8000:
+
+```sh
+python -m http.server 8000
+```
+
+Run the engine tests (Node 22.18 or later):
+
+```sh
+node scripts/test-engine.ts
+node scripts/test-blackjack.ts
+```
+
+To use your own Supabase project, link it and deploy, then set `SBURL` and `SBKEY` in `index.html`:
+
+```sh
+supabase link --project-ref <your-project-ref>
+supabase db push
+supabase functions deploy poker --no-verify-jwt
+```
+
+Change `VERSION` in `sw.js` whenever you change `index.html`, the icons or the manifest, so installed apps fetch the new files.
