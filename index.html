@@ -822,7 +822,8 @@ html.tv body:is([data-screen=game],[data-screen=bj],[data-screen=bank]){--z:1.1}
 html.tv body[data-screen=pokerhub]{--z:1.1}
 html.tv .nm{font-size:16px}html.tv .ch{font-size:15px}
 /* The poker table on a TV: it takes the whole screen height, with the actions and the odds in a column beside it. */
-html.tv body[data-screen=game] nav{padding-top:4px;padding-bottom:4px}
+html.tv body[data-screen=game] nav{padding-top:2px;padding-bottom:2px}
+html.tv body[data-screen=game] nav :is(button,summary){min-height:34px}html.tv body[data-screen=game] .brand svg{width:24px;height:24px}
 html.tv body #game.layout.layout{max-width:none;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"tw act" "tw coach" "lb lb" "c c";grid-template-rows:auto minmax(0,1fr);align-items:start;column-gap:20px}
 html.tv #game .gcol{display:contents}
 html.tv #game .lcol{display:block;grid-area:coach;position:static;height:0;min-height:100%;overflow-y:auto}
@@ -832,12 +833,14 @@ html.tv #game #lb{grid-area:lb}
 /* Hand number and stats are dropped; an online room keeps its code in a corner of the table. */
 html.tv #game .bar1{grid-area:tw;justify-self:start;z-index:3;margin:6px 0 0}
 html.tv #game .bar1:not(:has(.code)),html.tv #game :is(#hno,.stats){display:none}
-html.tv body #game .tw{grid-area:tw;height:calc(100dvh / var(--z) - 82px);min-height:0;margin:14px 0 0;--cw:38px}
+html.tv body #game .tw{grid-area:tw;height:calc(100dvh / var(--z) - 70px);min-height:0;margin:14px 0 0;--cw:38px}
 html.tv #game .felt{inset:42px 24px 70px;border-width:14px}
 html.tv #game .seat.me{--cw:58px;top:auto;bottom:0;transform:translateX(-50%)}
 html.tv #game .seat.me .plate{width:176px;padding-top:16px}html.tv #game .seat.me .hc{margin-bottom:-12px}
 html.tv #game .plate{width:124px}
-html.tv #game .board{gap:6px}html.tv #game .board .card{--cw:58px}
+/* The top seat stays clear of the bar, and the middle of the table sits high enough to clear your chips. */
+html.tv #game .seat:not(.me){top:calc(var(--y) + 14px)}html.tv #game .center{padding-bottom:56px}
+html.tv #game .board{gap:6px}html.tv #game .board .card{--cw:58px}html.tv #game .many .board .card{--cw:48px}
 html.tv #game #act{grid-area:act;position:static;margin:4px 0 12px;padding:12px;max-height:none}
 html.tv #game .turn{display:flex;flex-direction:column;align-items:stretch;gap:10px}
 html.tv #game .acts{flex-wrap:nowrap}html.tv #game .acts button{flex:1 1 0;padding:0 4px;white-space:nowrap;font-size:15px}
