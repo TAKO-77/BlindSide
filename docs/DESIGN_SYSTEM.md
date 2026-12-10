@@ -73,6 +73,7 @@ On a portrait phone at the poker table, a dialog asks to turn the phone, with **
 - **Buttons:** 48px high (52px in the phone bar), 12px corners. Fold is outlined, Call is white, Raise is lime, `.prim` is lime, `.ghost` is a lime outline. In the top bar, View and `.ghost` are capsules, and so are the bet-size chips (`.q`).
 - **Segmented controls:** the Play/Profile tabs and Sign in/Create account sit on `--fill`, with the selected segment in `#636366`.
 - **Recommended action:** a coloured ring around the matching button and a coloured card in the odds assistant.
+- **Shop art:** illustrated avatars (64×64) and table emblems (400×240, one pale ink at low opacity) are inline SVG in `index.html` (`AVART`, `TABLEART`).
 - **Avatar:** an emoji on a round coloured background (`.av`, small `.s`, large `.xl`). 16 emoji and 8 colours.
 - **Dialog:** `.modal` with a `.dlg` card (22px corners) over a blurred backdrop, used to join a room and to confirm leaving a table or signing out. On phones it is a bottom sheet.
 - **Blackjack chips:** round bet buttons for 10, 25, 100 and 500, with Clear, Last bet and ×2.
