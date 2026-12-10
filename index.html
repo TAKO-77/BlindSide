@@ -483,7 +483,7 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .wfx .rays{width:220px;height:220px;margin:-110px;border-radius:50%;background:repeating-conic-gradient(rgba(255,224,130,.75) 0 7deg,transparent 7deg 24deg);-webkit-mask:radial-gradient(circle,#000 15%,transparent 68%);mask:radial-gradient(circle,#000 15%,transparent 68%)}
 .wfx img{position:absolute;left:0;top:0;width:90px;height:90px;margin:-45px;opacity:0}
 @media(max-width:440px){.brand span{display:none}}
-@media(max-width:560px){.shop{margin-top:14px;gap:10px}.shsum{width:100%;justify-content:space-between;margin:0}.shsum div{text-align:left}.shgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shopit{padding:8px;border-radius:14px}.shpv{height:96px;--cw:38px}.shpv .shfelt{width:112px;height:66px;border-width:5px;--cw:16px}.shset{grid-template-columns:repeat(3,auto)}.pvd .shpv{height:190px;--cw:70px}.pvd .shpv .shfelt{width:250px;height:140px;--cw:34px}}
+@media(max-width:560px){.shop{margin-top:14px;gap:10px}.shsum{width:100%;justify-content:space-between;margin:0}.shsum div{text-align:left}.shgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shopit{padding:8px;border-radius:14px}.shpv{height:96px;--cw:38px}.shpv .shfelt{width:112px;height:66px;border-width:5px;--cw:16px}.pvd .shpv{height:190px;--cw:70px}.pvd .shpv .shfelt{width:250px;height:140px;--cw:34px}}
 @media(max-height:520px){.pvd .shpv{height:116px;--cw:52px}.pvd .shpv .av.xl,.pvd .shpv>img{width:92px;height:92px}.pvd .shpv .shfelt{width:190px;height:104px;--cw:28px}}
 @media(prefers-reduced-motion:reduce){.cap.art.shine,.shpv::after{animation:none!important}.r-mythic .shpv::after,.r-legendary .shpv::after{display:none}}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
@@ -743,6 +743,52 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 :root{--line:#8e8e93;--hair:#8e8e93;--mute:#c7c7cc}
 .cbox,.box,.fld input,.sz input[type=number]{border-color:var(--line)}
 }
+/* ---------- cosmetics: card faces, frames, titles, dealers, emotes, bet effects ---------- */
+.card .fc{position:absolute;left:24%;right:6%;bottom:5%;height:54%;text-decoration:none;color:inherit}
+.card .fc svg{width:100%;height:100%;display:block;fill:currentColor}
+.card.f-neon{background:#101114;color:#d9f6ff;box-shadow:inset 0 0 0 1.5px #5ee6ff,0 0 8px rgba(94,230,255,.45)}
+.card.f-neon.red{color:#ff6ea9;box-shadow:inset 0 0 0 1.5px #ff6ea9,0 0 8px rgba(255,110,169,.45)}
+.card.f-neon .fc svg{fill:none;stroke:currentColor;stroke-width:2}
+.card.f-cyber{background:linear-gradient(160deg,#171b4d,#080a22);color:#7df3ff;box-shadow:inset 0 0 0 1.5px #5a34c9,0 4px 10px rgba(0,0,0,.35)}
+.card.f-cyber.red{color:#ff5fd2}
+.card.f-underworld{background:radial-gradient(circle at 50% 70%,#35232a,#121012);color:#ece7da;box-shadow:inset 0 0 0 1.5px #6e0a14,0 4px 10px rgba(0,0,0,.35)}
+.card.f-underworld.red{color:#ff4d5e}
+.card.f-royal{background:linear-gradient(160deg,#fff8e1,#eed9a0);color:#2a1d05;box-shadow:inset 0 0 0 2px #b88a1e,0 4px 10px rgba(0,0,0,.35)}
+.card.f-royal.red{color:#9d1020}
+.card.f-royal .fc{color:#a8770f}
+.card.f-royal.red .fc{color:#9d1020}
+.av{position:relative}
+.av[class*=" fr-"]::after{content:"";position:absolute;inset:-4px;border-radius:50%;padding:3px;background:conic-gradient(var(--f1),var(--f2),var(--f1),var(--f2),var(--f1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:frspin 4s linear infinite;pointer-events:none}
+.av.fr-gold{--f1:#fff1b0;--f2:#b8860b}.av.fr-emerald{--f1:#8affc4;--f2:#0a6b47}.av.fr-electric{--f1:#eaf8ff;--f2:#1769ff}.av.fr-fire{--f1:#ffd14a;--f2:#e62200}
+.av.fr-electric::after{animation:frspin .9s steps(7) infinite}
+.av.fr-fire::after{animation:frspin 1.6s linear infinite,frflick .5s ease-in-out infinite alternate}
+.av.xl[class*=" fr-"]::after{inset:-7px;padding:5px}
+@keyframes frspin{to{transform:rotate(1turn)}}
+@keyframes frflick{to{filter:brightness(1.6) blur(.6px)}}
+.ptitle{display:block;max-width:100%;margin:0 auto;font:800 11px var(--f);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#f2d27a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dealer{position:absolute;width:52px;height:52px;pointer-events:none}
+.potrow .dealer{right:calc(100% + 14px);top:50%;margin-top:-26px}
+.bjfelt .dealer{left:16px;top:14px;width:58px;height:58px}
+@media(max-width:560px),(orientation:landscape) and (max-height:520px){.dealer{width:34px;height:34px}.potrow .dealer{margin-top:-17px}.bjfelt .dealer{left:6px;top:6px;width:38px;height:38px}}
+.emo{position:absolute;left:0;bottom:0;z-index:5}
+.emo summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid var(--hair);font-size:22px}
+.emo summary::-webkit-details-marker{display:none}
+.emo>div{position:absolute;left:0;bottom:50px;display:grid;grid-template-columns:repeat(5,44px);gap:4px;padding:8px;border-radius:16px;background:#141416;border:1px solid var(--hair);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.emo>div button{width:44px;height:44px;min-height:0;padding:0;font-size:22px;border-radius:10px}
+.bjfelt .emo{left:-6px;bottom:-6px}
+.emsay{position:fixed;z-index:250;translate:-50% -100%;display:grid;justify-items:center;pointer-events:none;animation:emsay 2.6s var(--spring) both}
+.emsay span{font-size:34px;line-height:1.1;animation:emjig .5s ease-in-out 4 alternate}
+.emsay b{font:800 12px var(--f);background:#fff;color:#111;border-radius:99px;padding:2px 9px;white-space:nowrap}
+@keyframes emsay{0%{opacity:0;scale:.4}12%,80%{opacity:1;scale:1}100%{opacity:0;margin-top:-18px}}
+@keyframes emjig{from{rotate:-12deg}to{rotate:12deg;translate:0 -4px}}
+.wfx .wave{width:60px;height:60px;margin:-30px;border-radius:50%;border:3px solid var(--k);box-shadow:0 0 14px var(--k);box-sizing:border-box}
+.lkico{font-size:36px;line-height:1}.lkemo{display:flex;gap:6px;font-size:26px}.lkstack{display:grid;justify-items:center;gap:6px}
+.pvd .shpv .lkico{font-size:84px}.pvd .shpv .lkemo{font-size:40px}.pvd .shpv .ptitle{font-size:18px}.pvd .shpv .dealer{width:150px;height:150px}
+.shpv .dealer{position:static;width:84px;height:84px}
+.shset{grid-template-columns:repeat(5,auto);gap:5px}
+.lookrow .shpv .av.xl{width:60px;height:60px;font-size:32px}
+@media(max-height:520px){.pvd .shpv .dealer{width:92px;height:92px}}.shset img{width:24px;height:24px}.shset img.tb-i{width:32px}.shset .si{font-size:18px;line-height:24px;text-align:center}
+@media(prefers-reduced-motion:reduce){.av[class*=" fr-"]::after,.emsay,.emsay span{animation:none!important}}
 </style>
 </head>
 <body>
@@ -756,7 +802,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <nav>
 <a class="brand" href="#play" aria-label="BlindSide home"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#d8323a"/><circle cx="15" cy="15" r="11.5" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/><circle cx="15" cy="15" r="7" fill="#fbf9f4"/><path d="M15 10.5c2 2.2 4 3.3 4 5.1a2 2 0 0 1-3.4 1.4l.6 2.3h-2.4l.6-2.3A2 2 0 0 1 11 15.6c0-1.8 2-2.9 4-5.1z" fill="#16181c"/></svg><span>BlindSide</span></a>
 <div class="tabs" id="tabs"><a href="#play" data-tab="play">Play</a><a href="#homegame" data-tab="homegame">Home game</a></div>
-<div class="navr"><a class="shopbtn" id="shopbtn" href="#shop" aria-label="Shop" title="Shop" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></a><a class="wal" id="wal" href="#profile" aria-label="Your profile and wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog" id="lodds"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog" id="lrec"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog" id="lstudy"><input type="checkbox" id="study"> Show bot cards</label></div></details><button class="ghost" id="newt">Leave table</button></div>
+<div class="navr"><a class="shopbtn" id="shopbtn" href="#shop" aria-label="Shop" title="Shop" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></a><a class="wal" id="wal" href="#profile" aria-label="Your profile and wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog" id="lodds"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog" id="lrec"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog" id="lstudy"><input type="checkbox" id="study"> Show bot cards</label><hr class="msep"><label class="tog"><input type="checkbox" data-snd="sfx"> Table sounds</label><label class="tog"><input type="checkbox" data-snd="music"> Background music</label></div></details><button class="ghost" id="newt">Leave table</button></div>
 </nav>
 
 <main class="wrap">
@@ -792,7 +838,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="pan profhead" id="pfhead"></div>
 <div class="pan balbox" id="pfbal"></div>
 <div class="pgrid"><div class="pan"><h3>Texas Hold'em Poker</h3><dl class="kv" id="pfpk"></dl></div><div class="pan"><h3>Blackjack</h3><dl class="kv" id="pfbj"></dl></div><div class="pan"><h3>French Bank</h3><dl class="kv" id="pfbf"></dl></div></div>
-<div class="pan"><h3>Your looks</h3><div class="looks" id="pflooks"></div><p class="small"><a href="#shop">Get more looks in the shop.</a></p><label class="tog"><input type="checkbox" id="fxon"> Show win effects at the table</label></div>
+<div class="pan"><h3>Your looks</h3><div class="looks" id="pflooks"></div><p class="small"><a href="#shop">Get more looks in the shop.</a></p><label class="tog"><input type="checkbox" id="fxon"> Show win and bet effects at the table</label><label class="tog"><input type="checkbox" data-snd="sfx"> Table sounds</label><label class="tog"><input type="checkbox" data-snd="music"> Background music</label></div>
 <div class="pan"><div class="go" style="margin:0"><button type="button" class="ghost" id="signout">Sign out</button><span class="small" id="pfsync"></span></div></div>
 </section>
 
@@ -914,7 +960,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="bjcol">
 <div class="bar1"><div class="hand"><b id="bfh">French Bank</b><span id="bfcfg"></span></div><div class="stats" id="bfstats"></div></div>
 <section class="bjfelt" aria-label="French Bank table">
-<div class="bftop">
+<div class="bftop"><img class="dealer live" src="assets/shop/dealer/classic.svg" alt="Dealer"><details class="emo"><summary aria-label="Reactions" title="Reactions">😀</summary><div></div></details>
 <div class="bjdealer" id="bfd" aria-live="polite"></div>
 <div class="bfhist" id="bfhist" role="img" aria-label="Last results"></div>
 </div>
@@ -948,7 +994,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="bjcol">
 <div class="bar1"><div class="hand"><b id="bjh">Blackjack</b><span id="bjcfg"></span></div><div class="stats" id="bjstats"></div></div>
 <section class="bjfelt" aria-label="Blackjack table">
-<div class="deck" id="bjdeck" aria-hidden="true"></div>
+<div class="deck" id="bjdeck" aria-hidden="true"></div><img class="dealer live" src="assets/shop/dealer/classic.svg" alt="Dealer"><details class="emo"><summary aria-label="Reactions" title="Reactions">😀</summary><div></div></details>
 <div class="bjdealer" id="bjd"></div>
 <div class="bjrule">Blackjack pays 3 to 2 · Dealer stands on soft 17</div>
 <div class="bjspots" id="bjspots"></div>
@@ -983,8 +1029,8 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="hand"><b id="hno">Hand #1</b><span id="cfg"></span></div>
 <div class="stats" id="stats"></div>
 </div>
-<section class="tw" id="tw" aria-label="Table">
-<div class="felt"><div class="center"><div id="potst"></div><div class="potrow"><div class="pot"><span>Pot</span><b id="pot">0</b></div><div class="deck" id="pdeck" aria-hidden="true"></div></div><div class="board" id="board"></div><div class="street" id="street"></div></div></div>
+<section class="tw" id="tw" aria-label="Table"><details class="emo"><summary aria-label="Reactions" title="Reactions">😀</summary><div></div></details>
+<div class="felt"><div class="center"><div id="potst"></div><div class="potrow"><img class="dealer live" src="assets/shop/dealer/classic.svg" alt="Dealer"><div class="pot"><span>Pot</span><b id="pot">0</b></div><div class="deck" id="pdeck" aria-hidden="true"></div></div><div class="board" id="board"></div><div class="street" id="street"></div></div></div>
 <div id="bots"></div><div id="me"></div><div id="bets"></div>
 </section>
 <div class="pan" id="act">
@@ -1015,7 +1061,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </div>
 
 </main>
-<script src="shop.js?v=21"></script>
+<script src="shop.js?v=22"></script>
 <script>
 {
 const SU=['♠','♥','♦','♣'],RN={10:'10',11:'J',12:'Q',13:'K',14:'A'},RC={10:'T',11:'J',12:'Q',13:'K',14:'A'};
@@ -1193,7 +1239,10 @@ function showdown(){
 }
 function endHand(m,ws){if(G.start!=null){const net=P[0].chips-G.start;wMove('poker',0,{hands:1,won:ws&&ws.includes(0)?1:0,net,best:Math.max(0,net)});G.start=null}setTimeout(saveTable,0);G.over=true;G.wait=false;G.res=m;log(m,1);render();if(ws&&ws.length)later(()=>flyOut(ws),G.show?350:150)}
 
-const card=(c,anim,b)=>c?`<div class="card${c.s===1||c.s===2?' red':''}" role="img" aria-label="${cs(c)}"><b>${rs(c.r)}</b><u>${SU[c.s]}</u><i>${SU[c.s]}</i></div>`:backCard(b);
+// f picks a card face set; by default it is the one in use.
+const card=(c,anim,b,f=gearMine().face)=>{if(!c)return backCard(b);
+  const set=f&&f!=='classic'&&itemOf('face',f)?f:'';
+  return`<div class="card${c.s===1||c.s===2?' red':''}${set?' f-'+set:''}" role="img" aria-label="${cs(c)}"><b>${rs(c.r)}</b><u>${SU[c.s]}</u>${set&&c.r>10?courtArt(c.r):`<i>${SU[c.s]}</i>`}</div>`};
 const DEN=[[100,'#25272b'],[25,'#1f9a5c'],[5,'#d8323a']];
 // Shop items by id (shop.js). Anything unknown falls back to the free default.
 // The free defaults are repeated here so the tables still work if shop.js fails to load.
@@ -1237,7 +1286,7 @@ function flyDeal(m,deck,root,gap,landed){
   const turn=els.filter(e=>{const r=m.get(e.dataset.d);return r&&r.down&&!isBack(e)});
   if(turn.length){const at=Math.max(now,...[...m.values()].map(r=>r.at+FLY));turn.forEach(e=>Object.assign(m.get(e.dataset.d),{down:false,flip:at}));next=at+FLIP}
   m.forEach(r=>next=Math.max(next,r.at+gap));
-  els.filter(e=>!m.has(e.dataset.d)).sort((a,b)=>a.dataset.o-b.dataset.o).forEach(e=>{m.set(e.dataset.d,{at:next,down:isBack(e)});next+=gap});
+  els.filter(e=>!m.has(e.dataset.d)).sort((a,b)=>a.dataset.o-b.dataset.o).forEach(e=>{m.set(e.dataset.d,{at:next,down:isBack(e)});setTimeout(()=>sfx('deal'),next-now+FLY*.6);next+=gap});
   const[dx,dy]=ctr(from);
   els.forEach(e=>{
     const r=m.get(e.dataset.d);
@@ -1259,6 +1308,7 @@ const holdBack=(els,ms)=>{if(ms>0&&!RM.matches)els.forEach(e=>e.animate([{opacit
 function flyIn(i){
   if(RM.matches)return;
   const b=document.querySelector(`#bets .bt[data-i="${i}"]`),s=document.querySelector(`.seat[data-i="${i}"] .plate`);
+  sfx('chip');
   if(!b||!s)return;
   const[bx,by]=ctr(b),[sx,sy]=ctr(s);
   b.animate([{transform:`${BT}translate(${sx-bx}px,${sy-by}px) scale(.5)`,opacity:.3},{transform:`${BT}translate(0,-6px) scale(1.06)`,opacity:1,offset:.8},{transform:BT}],{duration:460,easing:'cubic-bezier(.2,.7,.3,1)'});
@@ -1273,6 +1323,7 @@ function collect(cb){
 function flyOut(ws){
   const s=document.querySelector(`.seat[data-i="${ws[0]}"] .plate`),els=[...document.querySelectorAll('#potst .stk,#bets .bt')];
   G.potGone=true;
+  sfx('win');
   ws.forEach(i=>{const k=P[i]&&P[i].gear&&P[i].gear.win;if(k)setTimeout(()=>winFx(document.querySelector(`.seat[data-i="${i}"] .plate`),k),RM.matches?0:650)});
   if(!s)return;
   if(RM.matches){els.forEach(e=>e.style.visibility='hidden');return}
@@ -1289,9 +1340,10 @@ function render(anim){
     const showC=!p.bot||study||(G.show&&!p.folded);
     const on=!G.over&&G.cur===i&&!p.folded&&!p.allin;
     const badge=(G.dealer===i?'<span class="pos d" title="Dealer">D</span>':'')+(G.sb===i&&n>2?'<span class="pos">SB</span>':'')+(G.bb===i?'<span class="pos">BB</span>':'');
-    return`<div data-i="${i}" class="seat${i?'':' me'}${on?' on':''}${p.folded?' fold':''}${p.tk==='w'?' win':''}" style="${pos(i,i?(ph?40:42):0,i?(ph?40:41):(ph?40:44))}">
+    const g=gearAt(p,!i&&!G.online);
+    return`<div data-i="${i}" data-pid="${p.id??i}" class="seat${i?'':' me'}${on?' on':''}${p.folded?' fold':''}${p.tk==='w'?' win':''}" style="${pos(i,i?(ph?40:42):0,i?(ph?40:41):(ph?40:44))}">
       <div class="hc">${p.hole.map((c,k)=>dealCard(showC?card(c):card(null,0,p.gear&&p.gear.back),`h${p.id??i}:${k}`,k*n+(i-Math.max(0,G.sb)+n)%n)).join('')}</div>
-      <div class="plate"><div class="nm">${avh(p.av,p.col,'s')}${p.name}${badge}</div><div class="ch">${nf(p.chips)}</div></div>
+      <div class="plate"><div class="nm">${avh(p.av,p.col,'s'+frameCls(g))}${p.name}${badge}</div>${titleTag(g)}<div class="ch">${nf(p.chips)}</div></div>
       <div class="tag ${p.tk||''}">${p.tag}</div></div>`};
   $('me').innerHTML=seat(P[0],0);
   $('bots').innerHTML=P.slice(1).map((p,k)=>seat(p,k+1)).join('');
@@ -1310,7 +1362,8 @@ function render(anim){
   $('stats').innerHTML=[['Hands',nf(S.hands)],['Won',nf(S.won)],['Session',(net>0?'+':net<0?'−':'')+nf(Math.abs(net))],['Buy-ins',nf(S.buy)],['Biggest pot',nf(S.big)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
     coach();controls();
   if(G.over)holdBack($('game').querySelectorAll('.tag,#stat'),dealLeft(G.deals));
-  if(G.fx){const f=[].concat(G.fx.in);G.fx=null;f.forEach(flyIn)}
+  if(G.fx){const f=[].concat(G.fx.in);G.fx=null;f.forEach(i=>{flyIn(i);const p=P[i];
+    if(p&&(p.allin||p.bet>=BIG_BET))betFx(document.querySelector(`.seat[data-i="${i}"] .plate`),gearAt(p,!i&&!G.online).bet)})}
 }
 // With a mouse, Skip and Next hand sit where Fold was, so a hand ends without moving the pointer.
 const FINE=matchMedia('(hover:hover) and (pointer:fine)');
@@ -1437,7 +1490,7 @@ function coach(){
 }
 const RK=[['Royal flush','10-J-Q-K-A, one suit','10♥ J♥ Q♥ K♥ A♥'],['Straight flush','5 in a row, one suit','5♣ 6♣ 7♣ 8♣ 9♣'],['Four of a kind','all four of one card','9♠ 9♥ 9♦ 9♣ K♠'],['Full house','three + a pair','10♣ 10♥ 10♦ 4♠ 4♣'],['Flush','5 of one suit, any order','K♥ J♥ 8♥ 4♥ 2♥'],['Straight','5 in a row, any suits','5♣ 6♦ 7♠ 8♥ 9♣'],['Three of a kind','three of one card','Q♣ Q♥ Q♦ 3♣ 7♠'],['Two pair','two different pairs','7♣ 7♥ J♠ J♦ 2♠'],['One pair','two of one card','7♣ 7♥ K♠ 9♦ 4♠'],['High card','nothing matches','A♠ J♦ 8♣ 5♥ 2♣']];
 const pc=t=>({r:{J:11,Q:12,K:13,A:14}[t.slice(0,-1)]||+t.slice(0,-1),s:SU.indexOf(t.slice(-1))});
-$('crk').innerHTML=RK.map(([n,d,c],i)=>`<li><span class="n">${i+1}</span><span class="t">${n}</span><span class="c">${c.split(' ').map(t=>card(pc(t))).join('')}</span><span class="d">${d}</span></li>`).join('');
+$('crk').innerHTML=RK.map(([n,d,c],i)=>`<li><span class="n">${i+1}</span><span class="t">${n}</span><span class="c">${c.split(' ').map(t=>card(pc(t),0,0,'classic')).join('')}</span><span class="d">${d}</span></li>`).join('');
 $('cord').innerHTML=[['Blinds',`small ${SB} · big ${BB}, before the cards`],['Two cards','face down, each player'],['Before the flop','first round of action'],['Flop','burn 1 · 3 cards up'],['Turn','burn 1 · 1 card'],['River','burn 1 · last card'],['Showdown','best five cards win']].map(([a,b],i)=>`<li><i>${i+1}</i><b>${a}</b><span>${b}</span></li>`).join('');
 $('oppn').innerHTML=[1,2,3,4,5,6,7,8].map(k=>`<label class="opt"><input type="radio" name="opp" value="${k}"${k===4?' checked':''}>${k}</label>`).join('');
 const upd=()=>{const f=new FormData($('setup'));$('oppl').textContent=`${f.get('opp')} opponent${f.get('opp')==='1'?'':'s'}`;$('bbl').textContent=`${nf(f.get('stk')/BB)} big blinds`};
@@ -1564,7 +1617,7 @@ function recv(st){
   if(ON.st&&(st.rev||0)<=(ON.st.rev||0))return;
   if(HOUSE[st.game]){
     if(!st.players.some(p=>p.id===ON.pid))return leaveOnline('You are no longer at this table.');
-    const h=HOUSE[st.game];ON.st=st;ON.game=st.game;clearTimeout(ON.nudge);if(st.phase==='rolling')ON.nudge=setTimeout(clockTick,Math.max(0,st.deadline-Date.now())+250);bjSess('room:'+st.code+':'+ON.pid,st);if(document.body.dataset.screen!==h.table)go(h.table);h.draw();bsReady();return;
+    const h=HOUSE[st.game];ON.st=st;ON.game=st.game;clearTimeout(ON.nudge);if(st.phase==='rolling')ON.nudge=setTimeout(clockTick,Math.max(0,st.deadline-Date.now())+250);bjSess('room:'+st.code+':'+ON.pid,st);if(document.body.dataset.screen!==h.table)go(h.table);h.draw();emoteSync();bsReady();return;
   }
   if(ON.busy){ON.queued=st;return}
   if(!st.players.some(p=>p.id===ON.pid))return leaveOnline('You are no longer at this table.');
@@ -1576,11 +1629,13 @@ function recv(st){
   }
   if(prev&&prev.handNo===st.handNo&&st.street>prev.street&&document.querySelector('#bets .bt')){
     ON.busy=true;
+    st.players.forEach(p=>{const o=prev.players.find(q=>q.id===p.id),add=o?p.total-o.total:0;
+      if(add>0&&(p.allin||o.bet+add>=BIG_BET))betFx(seatEl(p.id),p.gear&&p.gear.bet)});
     collect(()=>{if(!ON)return;ON.busy=false;show(prev,true);if(ON.queued){const q=ON.queued;ON.queued=null;recv(q)}});
   }else show(prev,!prev||prev.handNo!==st.handNo);
 }
 function show(prev,anim){
-  if(ON&&HOUSE[ON.game])return HOUSE[ON.game].draw();
+  if(ON&&HOUSE[ON.game]){HOUSE[ON.game].draw();emoteSync();return}
   const st=ON.st,n=st.players.length,mi=st.players.findIndex(p=>p.id===ON.pid),R=i=>i<0?-1:(i-mi+n)%n,meP=st.players[mi];
   const newHand=!prev||prev.handNo!==st.handNo,prevBet={};
   if(prev&&!newHand)prev.players.forEach(p=>prevBet[p.id]=prev.street===st.street?p.bet:0);
@@ -1591,7 +1646,7 @@ function show(prev,anim){
   CFG={dif:st.settings.dif,stack:st.settings.stack,opp:n-1};
   if(st.phase==='over'&&ON.seen!==st.handNo){ON.seen=st.handNo;ON.big=Math.max(ON.big,st.players.reduce((a,p)=>a+p.total,0));if(st.winners.includes(ON.pid))ON.won++}
   S={hands:st.handNo,won:ON.won,buy:1+(meP.rebuys||0),big:ON.big};
-  const over=st.phase!=='playing',wait=st.phase==='playing'&&st.cur===mi&&ON.cards.length>0;
+  const over=st.phase!=='playing',wait=st.phase==='playing'&&st.cur===mi&&ON.cards.length>0&&!ON.acting;
   if(!G||!G.online)G={online:true,hid:1,log:[],sel:'',lastMid:0};
   if(!prev)G.landed=true;
   if(newHand){ck='';CO=null;chg='';G.lastMid=0;G.deals=new Map()}
@@ -1600,7 +1655,7 @@ function show(prev,anim){
     over,res:(st.res||'').replace(/\b\d{4,}\b/g,v=>nf(+v)),bust:over&&meP.chips<=0,wait,potGone:st.phase==='over'&&ON.flown===st.handNo});
   if(prev){const fx=[];P.forEach((p,k)=>{if(p.bet>(prevBet[p.id]||0))fx.push(k)});if(fx.length)G.fx={in:fx}}
   if(document.body.dataset.screen!=='game')go('game');
-  render(anim);onlineUI();bsReady();
+  render(anim);onlineUI();bsReady();emoteSync();
   if(st.phase==='over'&&st.winners.length&&ON.flown!==st.handNo&&ON.flyQ!==st.handNo){
     const h=st.handNo,ws=st.winners.map(id=>R(st.players.findIndex(p=>p.id===id))).filter(i=>i>=0);ON.flyQ=h;
     later(()=>{if(ON&&ON.st.handNo===h&&ON.st.phase==='over'){ON.flown=h;flyOut(ws)}},(st.show?600:300)+dealLeft(G.deals));
@@ -1640,10 +1695,10 @@ function clockTick(){
 }
 async function send(action,body={}){
   if(!ON)return;
-  try{const r=await api(action,body);if(action==='rebuy')wRefresh();if(ON&&r.cards&&r.state){ON.cards=r.cards;ON.cardsHand=r.state.handNo}await pull()}
-  catch(e){toast(e.message);pull()}
+  try{const r=await api(action,body);if(action==='rebuy')wRefresh();if(ON){if(action==='act')ON.acting=false;if(r.cards&&r.state){ON.cards=r.cards;ON.cardsHand=r.state.handNo}}await pull()}
+  catch(e){if(ON&&action==='act')ON.acting=false;toast(e.message);pull()}
 }
-function onAct(type,amount){$('turn').hidden=true;G.wait=false;send('act',{type,amount})}
+function onAct(type,amount){$('turn').hidden=true;G.wait=false;const room=ON;if(room)room.acting=true;send('act',{type,amount}).finally(()=>{if(room)room.acting=false})}
 async function shareRoom(){
   const url=location.origin+location.pathname+'?room='+ON.room,text=`Join my BlindSide table. Room code ${ON.room}`;
   try{if(navigator.share){await navigator.share({title:"BlindSide",text,url});return}}catch(e){if(e.name==='AbortError')return}
@@ -1732,8 +1787,8 @@ function pickers(avEl,colEl,cur,onPick,avs=()=>AVS){
 // Cosmetics bought with winnings: only chips above 10,000 can be spent, so free refills never pay
 // for anything. The catalogue is in shop.js; the server checks prices and ownership again.
 const SHOP_FLOOR=10000;
-const SHOP_CATS=[['all','All'],['av','Avatars'],['back','Card backs'],['chips','Chips'],['table','Tables'],['win','Victory effects'],['set','Collections']];
-const SLOT_DEFAULT={back:'classic',chips:'classic',table:'classic',win:'none'};
+const SHOP_CATS=[['all','All'],['av','Avatars'],['frame','Avatar frames'],['title','Titles'],['face','Card faces'],['back','Card backs'],['chips','Chips'],['table','Tables'],['dealer','Dealers'],['emote','Emotes'],['bet','Bet effects'],['win','Victory effects'],['sound','Sound packs'],['set','Collections']];
+const SLOT_DEFAULT={frame:'none',title:'none',face:'classic',back:'classic',chips:'classic',table:'classic',dealer:'classic',emote:'classic',bet:'none',win:'none',sound:'classic'};
 const RARITY=[['common','Common'],['rare','Rare'],['epic','Epic'],['legendary','Legendary'],['mythic','Mythic']];
 const rarityName=k=>RARITY.find(r=>r[0]===k)[1];
 const SET=Object.fromEntries(BUNDLES.map(b=>[b.id,b]));
@@ -1749,7 +1804,7 @@ const setPrice=b=>Math.floor(setItems(b).filter(x=>!owns(x)).reduce((a,x)=>a+x.p
 const tableOf=name=>itemOf('table',name)||ITEM['table:classic'];
 function tableApply(){const t=tableOf(gearMine().table),r=document.documentElement.style;
   r.setProperty('--felt',t.felt[0]);r.setProperty('--felt2',t.felt[1]);r.setProperty('--wood',t.rail);r.setProperty('--trim',t.trim);
-  r.setProperty('--tbl',t.art?`url(${t.art})`:'none')}
+  r.setProperty('--tbl',t.art?`url(${t.art})`:'none');dealerApply();soundSync()}
 
 // Win effects play over a seat. With reduced motion every effect is a glow that fades, with no movement.
 const FXC=['#f2bf4a','#ffd60a','#ff453a','#409cff','#30d158','#bf5af2','#fbf9f4'];
@@ -1798,6 +1853,150 @@ function winFx(el,k,preview){
   }
 }
 
+// ---------- table cosmetics ----------
+const SLOT_ITEM=(cat,name)=>itemOf(cat,name||SLOT_DEFAULT[cat]);
+const frameCls=g=>g&&g.frame&&g.frame!=='none'&&itemOf('frame',g.frame)?' fr-'+g.frame:'';
+const titleTag=g=>{const x=g&&g.title&&g.title!=='none'&&itemOf('title',g.title);return x?`<em class="ptitle">${x.name}</em>`:''};
+// In a room the seat carries what the table sees; on this device it is whatever is in use now.
+const gearAt=(p,mine)=>mine?gearMine():p.gear||{};
+
+// Court cards get an emblem in every set but the classic one.
+const COURT={11:'<path fill-rule="evenodd" d="M20 4l16 12v16L20 44 4 32V16zM20 14l-8 6v8l8 6 8-6v-8z"/>',
+  12:'<path d="M4 36l2-24 8 10 6-18 6 18 8-10 2 24zM6 39h28v5H6z"/>',
+  13:'<path d="M4 34V10l9 9 7-15 7 15 9-9v24zM4 37h32v7H4z"/>',
+  14:'<path d="M20 2l5 13 13 2-10 9 4 15-12-8-12 8 4-15-10-9 13-2z"/>'};
+const courtArt=r=>`<s class="fc"><svg viewBox="0 0 40 46" aria-hidden="true">${COURT[r]}</svg></s>`;
+
+const dealerArt=name=>{const x=SLOT_ITEM('dealer',name);return x&&x.art?x.art:'assets/shop/dealer/classic.svg'};
+function dealerApply(){const src=dealerArt(gearMine().dealer);document.querySelectorAll('img.dealer.live').forEach(e=>{if(e.getAttribute('src')!==src)e.src=src})}
+
+// Reactions. The keys match EMOTES in the dealer function, which checks them again.
+const EMOTE={clap:['👏','Nice hand'],laugh:['😂','Ha!'],sweat:['😅','Sweating'],gg:['🤝','GG'],think:['🤔','Hmm…'],fire:['🔥','On fire'],
+  chips:['💸','Make it rain'],dice:['🎲','Feeling lucky'],cool:['😎','Too easy'],cheers:['🥂','Cheers'],
+  robot:['🤖','Calculating'],zap:['⚡','Charged'],alien:['👽','Not human'],brain:['🧠','200 IQ'],
+  skull:['💀','Rest in chips'],devil:['😈','Muahaha'],ghost:['👻','Boo'],coffin:['⚰️','Buried'],
+  crown:['👑','Bow down'],bow:['🙇','Your Majesty'],gem:['💎','Flawless'],rose:['🌹','Charmed']};
+const EMOTE_PACKS={classic:['clap','laugh','sweat','gg','think','fire'],casino:['chips','dice','cool','cheers'],
+  cyber:['robot','zap','alien','brain'],underworld:['skull','devil','ghost','coffin'],royal:['crown','bow','gem','rose']};
+const emotesFor=g=>EMOTE_PACKS.classic.concat(g.emote&&g.emote!=='classic'&&EMOTE_PACKS[g.emote]||[]);
+// A callout over a seat. It lives outside the table, so a redraw doesn't wipe it.
+function emoteSay(el,k){
+  const e=EMOTE[k];if(!el||!e)return;
+  const r=el.getBoundingClientRect();if(!r.width)return;
+  const b=document.createElement('div');b.className='emsay';b.setAttribute('role','status');
+  b.innerHTML=`<span aria-hidden="true">${e[0]}</span><b>${e[1]}</b>`;
+  b.style.left=Math.max(60,Math.min(innerWidth-60,r.left+r.width/2))+'px';b.style.top=Math.max(70,r.top)+'px';
+  document.body.appendChild(b);setTimeout(()=>b.remove(),2600);
+  if(k==='chips')betFx(el,'crown');
+  sfx('emote');
+}
+const tableEl=()=>[$('game'),$('bj'),$('bank')].find(e=>!e.hidden);
+const seatEl=id=>{const t=tableEl();return t&&t.querySelector(`[data-pid="${id}"] .plate,[data-pid="${id}"] .splate`)};
+// Shows reactions that arrived since the last look. The first look only takes note of them.
+function emoteSync(){
+  if(!ON||!ON.st)return;
+  const first=!ON.em,seen=ON.em||(ON.em={});
+  ON.st.players.forEach(p=>{const n=p.em?p.em.n:0;if(!first&&n>(seen[p.id]||0))emoteSay(seatEl(p.id),p.em.k);seen[p.id]=n});
+}
+let EMWAIT=0;
+document.querySelectorAll('.emo').forEach(d=>{
+  const box=d.querySelector('div'),mine=()=>ON&&ON.st?(ON.st.players.find(p=>p.id===ON.pid)||{}).gear||{}:gearMine();
+  d.ontoggle=()=>{if(d.open)box.innerHTML=emotesFor(mine()).map(k=>`<button type="button" data-k="${k}" aria-label="${EMOTE[k][1]}" title="${EMOTE[k][1]}">${EMOTE[k][0]}</button>`).join('')};
+  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.open=false;
+    if(Date.now()<EMWAIT){toast('Wait a moment before reacting again.');return}
+    EMWAIT=Date.now()+3300;
+    if(ON)send('emote',{k:b.dataset.k});
+    else{const t=tableEl();emoteSay(t&&t.querySelector('.seat.me .plate,.spot.me .splate')||d,b.dataset.k)}};
+});
+document.addEventListener('click',e=>document.querySelectorAll('.emo[open]').forEach(d=>{if(!d.contains(e.target))d.open=false}));
+
+// Big pushes: all-in, or at least this many chips in front of a player.
+const BIG_BET=500;
+function betFx(el,k,preview){
+  const col={shock:'rgba(160,210,255,.9)',bolt:'rgba(47,139,255,.75)',burn:'rgba(255,90,0,.8)',crown:'rgba(255,211,77,.75)'}[k];
+  if(!el||!col||!(preview||fxOn()))return;
+  const r=el.getBoundingClientRect();if(!r.width)return;
+  const box=document.createElement('div');box.className='wfx';box.setAttribute('aria-hidden','true');
+  box.style.left=r.left+r.width/2+'px';box.style.top=r.top+r.height/2+'px';document.body.appendChild(box);
+  setTimeout(()=>box.remove(),2000);
+  const add=(c,v)=>{const e=document.createElement('i');e.className=c;e.style.setProperty('--k',v);box.appendChild(e);return e};
+  const at=(x,y,more='')=>`translate(${x}px,${y}px) ${more}`;
+  add('wglow',col).animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1200,fill:'both'});
+  if(RM.matches)return;
+  if(k==='shock')[0,160,320].forEach(d=>add('wave','#bfe0ff').animate([{transform:'scale(.2)',opacity:1},{transform:'scale(3.4)',opacity:0}],{duration:800,delay:d,easing:'ease-out',fill:'both'}));
+  if(k==='bolt')for(let n=0;n<3;n++){const t=at((n-1)*18,-62,`rotate(${(n-1)*12}deg) scaleY(1.3)`);
+    add('bolt',n===1?'#eaf8ff':'#6fd0ff').animate([{transform:t,opacity:0},{transform:t,opacity:1,offset:.1},{transform:t,opacity:0,offset:.3},{transform:t,opacity:1,offset:.5},{transform:t,opacity:0}],{duration:800,delay:n*110,fill:'both'})}
+  if(k==='burn')for(let n=0;n<30;n++){const x=rnd(-45,45),y=rnd(0,25);
+    add('fl',['#ff8a00','#ff3b00','#ffb300'][n%3]).animate([{transform:at(x,y,'scale(.4)'),opacity:0},{transform:at(x*.8,y-30,'scale(1.1)'),opacity:1,offset:.3},{transform:at(x*.5,y-rnd(60,110),'scale(.2)'),opacity:0}],{duration:rnd(600,1000),delay:rnd(0,600),easing:'ease-out',fill:'both'})}
+  if(k==='crown')for(let n=0;n<18;n++){const x=rnd(-70,70);
+    add('cn',['#f2bf4a','#ffd60a','#e0a526'][n%3]).animate([{transform:at(x,rnd(-150,-90)),opacity:0},{transform:at(x,-60,'scaleX(-1)'),opacity:1,offset:.3},{transform:at(x*1.1,rnd(10,45),'scaleX(1)'),opacity:0}],{duration:rnd(800,1200),delay:n*35,easing:'ease-in',fill:'both'})}
+}
+// Fires the effect when a stake grows into a big one. The first look at a round only takes note.
+function stakeFx(seen,id,stake,allin,el,kind){
+  const had=seen[id];
+  if(!el&&had!==undefined&&stake>had)return;
+  seen[id]=stake;
+  if(had!==undefined&&stake>had&&(allin||stake>=BIG_BET))betFx(el,kind);
+}
+
+// ----- sound -----
+// Everything is synthesised, so packs work offline and add no files. Both switches start off.
+const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)==='on';localStorage.setItem(k,v?'on':'off')}catch(e){return false}};
+const SOUND={sfx:pref('bs-sfx'),music:pref('bs-music')};
+const PACK={classic:{wave:'triangle',tone:1},
+  jazz:{wave:'triangle',tone:1,beat:.5,chords:[[50,53,57,60],[55,59,62,65],[48,52,55,59],[45,49,52,55]],bass:true},
+  lofi:{wave:'sine',tone:.75,beat:.75,chords:[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]]},
+  synth:{wave:'sawtooth',tone:1.25,beat:.22,chords:[[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59]],arp:true},
+  crypt:{wave:'sine',tone:.6,beat:1.1,chords:[[45,48,52],[44,48,51],[41,45,48],[40,44,47]]}};
+const packNow=()=>PACK[gearMine().sound]||PACK.classic;
+let AC=null,BGT=0,BGSTEP=0,BGAT=0;
+const hz=n=>440*Math.pow(2,(n-69)/12);
+const audio=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function note(f,at,len,vol,wave){
+  const o=AC.createOscillator(),g=AC.createGain();o.type=wave;o.frequency.value=f;
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+len);
+  o.connect(g).connect(AC.destination);o.start(at);o.stop(at+len+.05);
+}
+function sfx(kind){
+  if(!SOUND.sfx||!AC||AC.state!=='running'||document.hidden)return;
+  const p=packNow(),t=AC.currentTime,n=(f,d,len,v)=>note(f*p.tone,t+d,len,v,p.wave);
+  if(kind==='deal')n(320,0,.07,.05);
+  else if(kind==='chip'){n(1400,0,.05,.06);n(1900,.04,.06,.05)}
+  else if(kind==='win')[523,659,784,1047].forEach((f,i)=>n(f,i*.09,.3,.07));
+  else{n(660,0,.12,.06);n(880,.09,.14,.05)}
+}
+// Schedules the loop a little ahead: a chord at the start of each bar, then bass or arpeggio.
+function bgTick(){
+  const p=packNow();
+  if(!p.chords||!AC||AC.state!=='running')return;
+  if(BGAT<AC.currentTime)BGAT=AC.currentTime+.05;
+  while(BGAT<AC.currentTime+.4){
+    const c=p.chords[Math.floor(BGSTEP/8)%p.chords.length],i=BGSTEP%8;
+    if(p.arp){note(hz(c[i%c.length]+12),BGAT,p.beat*1.4,.018,p.wave);if(!i)note(hz(c[0]-12),BGAT,p.beat*7,.03,'triangle')}
+    else{if(!i)c.forEach(m=>note(hz(m),BGAT,p.beat*7,.02,p.wave));
+      if(p.bass&&!(i%2))note(hz(c[(i/2)%c.length]-12),BGAT,p.beat*1.6,.05,'triangle')}
+    BGAT+=p.beat;BGSTEP++;
+  }
+}
+// The music plays at a table only, and stops while the page is hidden.
+function soundSync(){
+  const play=SOUND.music&&!document.hidden&&!!AC&&!!tableEl()&&!!packNow().chords;
+  if(play&&!BGT){BGT=setInterval(bgTick,150);bgTick()}
+  else if(!play&&BGT){clearInterval(BGT);BGT=0}
+}
+// Browsers only start audio from a tap or a key.
+function soundWake(){
+  if(!(SOUND.sfx||SOUND.music))return;
+  try{const a=audio();if(a.state==='suspended')a.resume().then(soundSync);soundSync()}catch(e){}
+}
+function soundUI(){document.querySelectorAll('[data-snd]').forEach(e=>e.checked=SOUND[e.dataset.snd])}
+function soundSet(k,v){SOUND[k]=v;pref('bs-'+k,v);soundUI();soundWake();soundSync()}
+document.querySelectorAll('[data-snd]').forEach(e=>e.onchange=()=>soundSet(e.dataset.snd,e.checked));
+soundUI();
+document.addEventListener('pointerdown',soundWake);document.addEventListener('keydown',soundWake);
+document.addEventListener('visibilitychange',soundSync);
+new MutationObserver(soundSync).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
+
 // ----- catalogue screen -----
 let SHTAB='all',SHOWNED=false,PVID=null;
 const SHRAR=new Set();
@@ -1809,9 +2008,17 @@ function itemArt(x,big){
   if(x.cat==='chips')return big&&x.art?`<img src="${x.art}" alt="">${stack(285,5,n)}`:stack(285,4,n);
   // Cards and chips on the felt show how readable the table stays.
   if(x.cat==='table')return tableArt(x,card({r:14,s:0})+card({r:12,s:1})+(big?stack(130,3,gearMine().chips):''));
-  return x.art?`<img src="${x.art}" alt="">`:avh(W.p.avatar,W.p.color,'xl');
+  const face=g=>avh(W.p.avatar,W.p.color,'xl'+frameCls(g||gearMine()));
+  if(x.cat==='face')return card({r:13,s:0},0,0,n)+card({r:12,s:1},0,0,n);
+  if(x.cat==='frame')return face({frame:n});
+  if(x.cat==='title')return`<span class="lkstack">${face()}${titleTag({title:n})||'<em class="ptitle">No title</em>'}</span>`;
+  if(x.cat==='emote')return`<span class="lkemo">${EMOTE_PACKS[n].slice(0,4).map(k=>`<span>${EMOTE[k][0]}</span>`).join('')}</span>`;
+  if(x.cat==='dealer')return`<img class="dealer" src="${x.art}" alt="">`;
+  if(x.cat==='bet')return n==='none'?stack(285,4):`<span class="lkico">${x.icon}</span>${stack(285,4)}`;
+  if(x.cat==='sound')return`<span class="lkico">${x.icon}</span>`;
+  return x.art?`<img src="${x.art}" alt="">`:face();
 }
-const setArt=b=>`<span class="shset">${setItems(b).map(x=>`<img src="${x.art}" alt="${x.name}" class="${x.cat==='av'?'av-i':x.cat==='table'?'tb-i':''}">`).join('')}</span>`;
+const setArt=b=>`<span class="shset">${setItems(b).map(x=>x.art?`<img src="${x.art}" alt="${x.name}" class="${x.cat==='av'?'av-i':x.cat==='table'?'tb-i':''}">`:`<span class="si" role="img" aria-label="${x.name}">${x.icon}</span>`).join('')}</span>`;
 const price=v=>v?`${nf(v)} chips`:'Free';
 // The one button that fits the item's state: buy, owned, or not enough winnings. Looks are picked on the profile.
 const OWNED='<button type="button" class="act ghost" disabled>Owned</button>';
@@ -1847,15 +2054,34 @@ function pvDraw(){
   const body=set?`<div class="shpv">${setArt(set)}</div><h2 id="pvh">${set.name}</h2><span class="shbadge r-legendary">Collection</span><p>${set.desc}</p><ul class="pvlist">${setItems(set).map(i=>`<li>${i.name} · ${rarityName(i.rarity)}${owns(i)&&i.price?' · owned':''}</li>`).join('')}</ul><p>${setItems(set).every(owns)?'Owned':`${nf(setPrice(set))} chips`}</p>`
     :`<div class="shpv">${itemArt(x,true)}</div><h2 id="pvh">${x.name}</h2><span class="shbadge">${rarityName(x.rarity)}</span><p>${x.desc}</p><p>${price(x.price)}${x.price&&owns(x)?' · owned':''}</p>`;
   $('pvbody').className='dlg pvd r-'+(set?'legendary':x.rarity);
-  const fx=!set&&x.cat==='win'&&x.art?itemName(x):null;
-  $('pvbody').innerHTML=body+`<div class="go"><button type="button" class="ghost" id="pvno">Close</button>${fx?'<button type="button" class="ghost" id="pvfx">Play again</button>':''}${set?setBtn(set):itemBtn(x)}</div>`;
+  const fx=!set&&pvPlayable(x);
+  $('pvbody').innerHTML=body+`<div class="go"><button type="button" class="ghost" id="pvno">Close</button>${fx?`<button type="button" class="ghost" id="pvfx">${x.cat==='sound'?'Listen':'Play again'}</button>`:''}${set?setBtn(set):itemBtn(x)}</div>`;
   $('pvno').onclick=pvClose;
-  if(fx)$('pvfx').onclick=()=>winFx($('pvbody').querySelector('.shpv'),fx,true);
+  if(fx)$('pvfx').onclick=()=>pvPlay(x);
 }
 let PVFROM=null;
+const pvPlayable=x=>['win','bet','emote','sound'].includes(x.cat)&&itemName(x)!=='none';
+function pvPlay(x){
+  const el=$('pvbody').querySelector('.shpv'),n=itemName(x);
+  if(x.cat==='win')winFx(el,n,true);
+  else if(x.cat==='bet')betFx(el,n,true);
+  else if(x.cat==='emote'){const l=EMOTE_PACKS[n];emoteSay(el,l[Math.floor(Math.random()*l.length)])}
+  else if(x.cat==='sound')soundDemo(n);
+}
+// A few seconds of a pack, whatever the switches say: the player asked to hear it.
+function soundDemo(name){
+  let a;try{a=audio()}catch(e){toast('Sound is not available on this device.');return}
+  a.resume().then(()=>{
+    const p=PACK[name],t=a.currentTime+.05;
+    if(!p.chords){[320,1400,1900].forEach((f,i)=>note(f,t+i*.15,.1,.07,p.wave));return}
+    p.chords.slice(0,2).forEach((c,b)=>{const at=t+b*1.6;
+      if(p.arp)for(let i=0;i<7;i++)note(hz(c[i%c.length]+12),at+i*p.beat,p.beat*1.4,.025,p.wave);
+      else{c.forEach(m=>note(hz(m),at,1.5,.025,p.wave));if(p.bass)for(let i=0;i<3;i++)note(hz(c[i]-12),at+i*.5,.45,.06,'triangle')}});
+  });
+}
 function pvOpen(id){
   PVFROM=id;PVID=id;$('pvm').hidden=false;pvDraw();$('pvno').focus();
-  const x=ITEM[id];if(x&&x.cat==='win')setTimeout(()=>{if(PVID===id)winFx($('pvbody').querySelector('.shpv'),itemName(x),true)},RM.matches?250:550);
+  const x=ITEM[id];if(x&&x.cat!=='sound'&&pvPlayable(x))setTimeout(()=>{if(PVID===id)pvPlay(x)},RM.matches?250:550);
 }
 function pvClose(){if(!PVID)return;PVID=null;$('pvm').hidden=true;document.querySelector(`#shgrid [data-see="${PVFROM}"]`)?.focus()}
 
@@ -1882,6 +2108,7 @@ async function shopBuy(id,btn){
     const c=await sbc(),{data,error}=set?await c.rpc('shop_buy_bundle',{p_bundle:id}):await c.rpc('shop_buy',{p_item:id});
     if(error)throw new Error(netMsg(error.message,'Could not buy. Check your connection.'));
     W.p=data;wSave();wUI();
+    if((set?setItems(set):[x]).some(i=>i.cat==='sound')){soundSet('sfx',true);soundSet('music',true)}
     try{await shopEquipAll(set?setItems(set):[x]);toast(`${x.name} is yours and equipped.`)}catch(e){toast(`${x.name} is yours. Pick it on your profile.`)}
   }catch(e){toast(e.message||'Could not buy. Check your connection.')}
   finally{shopUI()}
@@ -2105,7 +2332,7 @@ const PFP={av:'',col:''};
 function profileUI(){
   if(!W.p)return;
   const p=W.p,pk=statsOf('poker'),bj=statsOf('blackjack'),bf=statsOf('banca'),t=savedTable(),low=bal()<100;
-  $('pfhead').innerHTML=`<button type="button" class="avedit" id="avedit" aria-label="Change avatar" aria-haspopup="dialog">${avh(p.avatar,p.color,'xl')}<i aria-hidden="true">✎</i></button><div><h2>${p.username}</h2><p class="sub">Playing since ${new Date(p.created_at).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</p></div>`;
+  $('pfhead').innerHTML=`<button type="button" class="avedit" id="avedit" aria-label="Change avatar" aria-haspopup="dialog">${avh(p.avatar,p.color,'xl'+frameCls(gearMine()))}<i aria-hidden="true">✎</i></button><div><h2>${p.username}</h2>${titleTag(gearMine())}<p class="sub">Playing since ${new Date(p.created_at).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</p></div>`;
   $('pfbal').innerHTML=`<div><span>Wallet</span><b>${nf(bal())}</b>${t?`<p class="small">Plus ${nf(t.me)} on your practice poker table.</p>`:''}</div><div class="refill"><button type="button" class="${low?'prim':'ghost'}" id="refill"${low?'':' disabled'}>Refill to 10,000</button><button type="button" class="info" id="rfi" aria-label="About refills" aria-describedby="rftip">i</button><span class="tip" id="rftip" role="tooltip">${low?'Your wallet is under 100, so you can refill it for free.':'Free refills unlock when your wallet drops under 100.'}</span></div>`;
   $('rfi').onclick=e=>e.currentTarget.focus();// Safari does not focus a tapped button
   $('pfpk').innerHTML=kv([['Hands played',nf(pk.hands||0)],['Hands won',nf(pk.won||0)],['Win rate',rate(pk.won,pk.hands)],['Net chips',signed(pk.net)],['Biggest win',nf(pk.best||0)]]);
@@ -2285,7 +2512,7 @@ function bjDraw(){
     if(p.hands.length)hands=p.hands.map((h,k)=>`<div class="bh${turn&&st.cur.h===k?' on':''}"><div class="cards">${h.cards.map((c,j)=>dealCard(card(c),`${p.id}:${c.r}.${c.s}.${copies[c.r+'.'+c.s]=(copies[c.r+'.'+c.s]||0)+1}`,j*10+i)).join('')}</div><span class="val">${vtext(h.cards,h.done)}</span>${h.result?`<span class="res ${h.result}">${RES[h.result]}${h.pay>h.bet?' +'+nf(h.pay-h.bet):''}</span>`:''}<span class="betstk">${stack(h.bet,8,p.gear&&p.gear.chips)}<b>${nf(h.bet)}</b></span></div>`).join('');
     else if(p.bet)hands=`<div class="bh"><span class="betstk">${stack(p.bet,8,p.gear&&p.gear.chips)}<b>${nf(p.bet)}</b></span><span class="res push">Bet in</span></div>`;
     else hands=`<div class="bh empty">${st.phase==='betting'?(p.out?'Needs chips':'Betting…'):st.phase==='playing'||st.phase==='insurance'?'Sits out':''}</div>`;
-    return`<div class="spot${isMe?' me':''}${p.left?' gone':''}" data-pid="${p.id}"><div class="hands">${hands}</div><div class="splate">${avh(p.av,p.col)}<div><div class="nm">${isMe&&on?'You':p.name}${on&&st.hostId===p.id?' <span class="pos">Host</span>':''}</div><div class="ch">${nf(p.chips)}${p.ins>0?` · ${p.insPay?`insurance +${nf(p.insPay-p.ins)}`:st.phase==='insurance'?`insured ${nf(p.ins)}`:'insurance lost'}`:''}</div></div></div></div>`};
+    return`<div class="spot${isMe?' me':''}${p.left?' gone':''}" data-pid="${p.id}"><div class="hands">${hands}</div><div class="splate">${avh(p.av,p.col,frameCls(p.gear))}<div><div class="nm">${isMe&&on?'You':p.name}${on&&st.hostId===p.id?' <span class="pos">Host</span>':''}</div>${titleTag(p.gear)}<div class="ch">${nf(p.chips)}${p.ins>0?` · ${p.insPay?`insurance +${nf(p.insPay-p.ins)}`:st.phase==='insurance'?`insured ${nf(p.ins)}`:'insurance lost'}`:''}</div></div></div></div>`};
   const others=st.players.map((p,i)=>p.id===meId?'':spot(p,i)).join('');
   setH($('bjspots'),(others?`<div class="others">${others}</div>`:'')+spot(me,mi));
   setH($('bjdeck'),backCard(gearMine().back));
@@ -2295,6 +2522,7 @@ function bjDraw(){
   const dLate=dealLeft(BJSEEN.m);holdBack($('bj').querySelectorAll('.res'),st.phase==='over'?dLate:0);
   if(st.phase==='over'&&!BJSEEN.fx){BJSEEN.fx=1;st.players.forEach(p=>{const k=p.gear&&p.gear.win;
     if(k&&!p.left&&p.hands.length&&BJ.roundStats(p).net>0)setTimeout(()=>winFx(document.querySelector(`#bjspots .spot[data-pid="${p.id}"] .splate`),k),dLate+300)})}
+  st.players.forEach(p=>stakeFx(BJSEEN.stake||(BJSEEN.stake={}),p.id,p.bet+p.hands.reduce((a,h)=>a+h.bet,0),!p.chips,seatEl(p.id),p.gear&&p.gear.bet));
   lbUI($('bjlb'),on?st:null);
   bjControls(st,on,me,mi);
 }
@@ -2522,9 +2750,10 @@ function bfDraw(){
     const isMe=p.id===meId;if(isMe&&!on&&!done)return'';
     const bets=BF.SPOTS.filter(k=>p.bets[k]).map(k=>`${BF.NAMES[k]} ${nf(p.bets[k])}`).join(' · ');
     const net=done&&bfSum(p.bets)?`<span class="res ${p.net>0?'win':p.net<0?'lose':'push'} reveal">${p.net>0?'+'+nf(p.net):p.net<0?'−'+nf(-p.net):'Even'}</span>`:'';
-    return`<div class="spot${isMe?' me':''}" data-pid="${p.id}">${net}<div class="splate">${avh(p.av,p.col)}<div><div class="nm">${isMe&&on?'You':p.name}${on&&st.hostId===p.id?' <span class="pos">Host</span>':''}</div><div class="ch">${rolling&&st.result?'…':nf(p.chips)}</div></div></div>${on&&!isMe?`<span class="bfbets">${bets||(p.out?'Needs chips':'')}${p.next&&bfSum(p.next)?`${bets?'<br>':''}Next: ${nf(bfSum(p.next))}`:''}</span>`:''}</div>`}).join('')}</div>`);
+    return`<div class="spot${isMe?' me':''}" data-pid="${p.id}">${net}<div class="splate">${avh(p.av,p.col,frameCls(p.gear))}<div><div class="nm">${isMe&&on?'You':p.name}${on&&st.hostId===p.id?' <span class="pos">Host</span>':''}</div>${titleTag(p.gear)}<div class="ch">${rolling&&st.result?'…':nf(p.chips)}</div></div></div>${on&&!isMe?`<span class="bfbets">${bets||(p.out?'Needs chips':'')}${p.next&&bfSum(p.next)?`${bets?'<br>':''}Next: ${nf(bfSum(p.next))}`:''}</span>`:''}</div>`}).join('')}</div>`);
   if(done&&!BFSEEN.fx){BFSEEN.fx=1;st.players.forEach(p=>{const k=p.gear&&p.gear.win;
     if(k&&p.net>0)setTimeout(()=>winFx(document.querySelector(`#bfspots .spot[data-pid="${p.id}"] .splate`),k),100)})}
+  st.players.forEach(p=>stakeFx(BFSEEN.stake||(BFSEEN.stake={}),p.id,bfSum(p.bets)+(p.next?bfSum(p.next):0),!p.chips,seatEl(p.id),p.gear&&p.gear.bet));
   lbUI($('bflb'),on?st:null);
   bfControls(st,on,me,rolling,open);
 }

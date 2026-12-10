@@ -103,7 +103,16 @@ async function take(uid, amount) {
   if (!data) fail(`You need ${nf(amount)} in your wallet for this table. Refill it from your profile.`, 402);
 }
 // Shop items a player has in use, shown to the whole table. Only short names, only these keys.
-const GEAR_KEYS = ["back", "chips", "win"];
+const GEAR_KEYS = ["back", "chips", "win", "frame", "title", "bet", "emote"];
+// Reactions a seat may send: the free ones plus those of the pack it has in use.
+const EMOTES = {
+  classic: ["clap", "laugh", "sweat", "gg", "think", "fire"],
+  casino: ["chips", "dice", "cool", "cheers"],
+  cyber: ["robot", "zap", "alien", "brain"],
+  underworld: ["skull", "devil", "ghost", "coffin"],
+  royal: ["crown", "bow", "gem", "rose"],
+};
+const EMOTE_GAP = 3000;
 const gearOf = (me) => Object.fromEntries(GEAR_KEYS.map((k) => [k, me.gear?.[k]]).filter(([, v]) => typeof v === "string" && /^[a-z]{1,12}$/.test(v)));
 const give = (uid, amount) => db.rpc("wallet_give", { p_uid: uid, p_amount: amount });
 // Takes a buy-in, runs fn, and gives the money back if fn fails.
@@ -264,6 +273,13 @@ async function handle(b, req) {
       } else { fx.pay.push({ uid, amount: me.chips }); log(st, `${me.name} leaves the table`); st.players.splice(i, 1); }
       if (me.id === st.hostId) st.hostId = (st.players.find((p) => !p.bot && !p.left) || {}).id || null;
       return null;
+    }
+    if (a === "emote") {
+      const pack = Object.hasOwn(EMOTES, me.gear?.emote) ? EMOTES[me.gear.emote] : [];
+      if (!EMOTES.classic.includes(b.k) && !pack.includes(b.k)) fail("You don't have that reaction.");
+      if (Date.now() - (me.em?.at || 0) < EMOTE_GAP) fail("Wait a moment before reacting again.", 429);
+      me.em = { k: b.k, at: Date.now(), n: (me.em?.n || 0) + 1 };
+      return me.id;
     }
     const house = HOUSE[st.game];
     if (house) {
