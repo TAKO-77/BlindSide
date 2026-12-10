@@ -11,7 +11,6 @@ Learn and play no-limit Texas Hold'em and blackjack in the browser. Practice aga
 - **Blackjack:** solo against the dealer or online with up to 7 friends. 6 decks, 3 to 2 blackjack, the dealer stands on soft 17, double, split, insurance and surrender, and a basic-strategy coach. Above the table, session stats show the net result, hands, hands won and biggest win since you sat down; they reset when you leave.
 - **Practice against bots:** 1 to 8 bots, three difficulties (Easy, Medium, Hard), buy-in of 1,000, 2,000 or 5,000 chips.
 - **Odds assistant:** win, tie and lose odds from Monte Carlo run-outs, hand strength, price to call and a live recommended action.
-- **Outs panel:** the exact cards that improve your hand and how often they arrive.
 - **Cheat sheet:** hand rankings, the actions on your turn and the order of a hand.
 - **View menu:** show or hide the odds assistant, the cheat sheet, the recommended actions and the bots' cards. **Just the table** hides every helper at once and brings them back when turned off. At the blackjack table the menu has Just the table, the rules panel and the recommended actions.
 - **Play with friends:** create a room, share the link or the 5-letter code, and add bots to fill seats. Each player gets 30 seconds per turn.

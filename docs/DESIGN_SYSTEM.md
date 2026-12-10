@@ -47,10 +47,10 @@ Chip denominations in stacks: 100 black `#25272B`, 25 green `#1F9A5C`, 5 red `#D
 |---|---|
 | ≥ 1560px | Odds assistant · table · cheat sheet in three columns |
 | 1100–1559px | Odds assistant and cheat sheet on the left, table on the right |
-| < 1100px | One column: table, actions, odds, outs, cheat sheet |
+| < 1100px | One column: table, actions, odds, cheat sheet |
 | ≤ 560px, portrait | Phone: seats on an arc around the player, sticky bottom action bar |
 | Landscape, height ≤ 520px | Phone sideways: table on the left, action panel on the right |
-| ≥ 1100px wide and ≥ 600px high, **Just the table** on | The table fills the window height, with bigger cards and seats; the action panel sits in a sticky column on the right. The outs panel and glossary are hidden |
+| ≥ 1100px wide and ≥ 600px high, **Just the table** on | The table fills the window height, with bigger cards and seats; the action panel sits in a sticky column on the right. |
 
 Screens: sign-in, home (two game cards and a room-code box), the poker and blackjack lobbies, the tables, the shop and the profile. The shop shows the spendable winnings, a segmented control of categories and a grid of item cards (two columns on a phone). The top bar has the Play/Shop/Profile tabs and the wallet pill (avatar and balance). The blackjack table is a half-moon felt with the dealer at the top and each player's hands in a row below.
 

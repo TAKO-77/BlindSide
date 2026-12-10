@@ -16,7 +16,7 @@
 <!-- Link previews (WhatsApp, Telegram, Discord, X). These services need absolute URLs, so the image points at the published site. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BlindSide">
-<meta property="og:title" content="BlindSide · Poker and blackjack with friends">
+<meta property="og:title" content="BlindSide · Texas Hold'em Poker and blackjack with friends">
 <meta property="og:description" content="Learn and play Texas Hold'em and blackjack: practice with a live coach, or open a room and play with friends from your phones.">
 <meta property="og:url" content="https://tako-77.github.io/BlindSide/">
 <meta property="og:image" content="https://tako-77.github.io/BlindSide/og-image.png">
@@ -30,7 +30,7 @@
    PICTURE the oval table with seats on the rail, live cards and chip stacks
    COLOUR near-black room, felt green, walnut rail, ivory cards, lime for your turn, chip red; glass bars and sheets over it
    TYPE the system font (SF Pro on Apple devices), display cut for figures and headings
-   LAYOUT one column: status strip, table, turn bar, odds, outs, history; setup card before the first hand */
+   LAYOUT one column: status strip, table, turn bar, odds, history; setup card before the first hand */
 :root{color-scheme:dark;--bg:#0b0b0c;--pan:#1c1c1e;--pan2:#2c2c2e;--line:#38383a;--ink:#f5f5f7;--mute:#98989f;--fill:rgba(118,118,128,.24);--glass:rgba(28,28,30,.72);--hair:rgba(255,255,255,.08);--f:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--spring:cubic-bezier(.2,.8,.2,1);--navh:76px;--felt:#1a7a4c;--felt2:#0f5233;--wood:#5a3520;--ivory:#fbf9f4;--lime:#b7f23f;--red:#d8323a;--cw:34px}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}
@@ -47,8 +47,6 @@ h3{font-size:17px}
 @media(min-width:1100px){.layout{max-width:none;grid-template-columns:minmax(320px,370px) minmax(0,1fr);grid-template-areas:"l g" "c g";align-items:start}.lcol #coach{margin-top:20px}}
 @media(min-width:1560px){.layout{grid-template-columns:minmax(300px,360px) minmax(560px,900px) minmax(360px,420px);grid-template-areas:"l g c";justify-content:center}.lcol{position:sticky;top:calc(var(--navh) + 16px)}.cheat{position:sticky;top:calc(var(--navh) + 16px);margin-top:20px}}
 .layout.no-odds .lcol,.layout.no-cheat .cheat{display:none}
-/* Just the table: no outs panel and no glossary either. */
-body.bare #outs,body.bare[data-screen=game] .learn{display:none}
 /* Just the table on a large screen: the table fills the window and the actions move to a side column. */
 @media(min-width:1100px) and (min-height:600px){
 body.bare #game.layout,body.bare #bj.bjl{max-width:1800px;grid-template-columns:minmax(0,1fr)}
@@ -208,11 +206,6 @@ summary{cursor:pointer;min-height:30px}
 .box h4{margin:0 0 6px;font:700 13px var(--f);color:var(--mute)}
 .box p{margin:4px 0}
 .verdict{font-weight:600;color:#fff}
-.out{background:var(--pan2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:10px}
-.out h4{margin:0 0 4px;font:700 16px var(--fd)}
-.out .cs{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;--cw:28px}
-.out .pr{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute)}
-.out .pr b{color:var(--ink);font-variant-numeric:tabular-nums}
 .log{list-style:none;margin:8px 0 0;padding:0;font-size:14px;max-height:260px;overflow-y:auto}
 .log li{padding:5px 0;border-bottom:1px solid var(--line);color:#c9cbd0}
 .log li.h{color:#fff;font-weight:600}
@@ -231,8 +224,6 @@ legend span{font-weight:500;color:var(--mute)}
 .nums.wide .opt{min-width:90px}
 .go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
 #take{background:var(--lime);color:#111}
-.learn{max-width:900px;margin:40px auto 0;padding:30px 0 50px;border-top:1px solid var(--line)}
-.learn dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}
 dl{margin:10px 0 0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0;color:var(--mute)}
 @media(max-width:760px){.turn{grid-template-columns:minmax(0,1fr)}.stats div{justify-items:start}}
 #mini,#mycards{display:none}
@@ -293,7 +284,7 @@ nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-a
 .brand{font-size:15px;white-space:nowrap}.bx{display:none}.brand svg{width:24px;height:24px}nav{flex-wrap:nowrap}.navr{flex-wrap:nowrap;gap:6px}.view{margin:0}
 .view summary,.ghost{min-height:36px;padding:0 12px;font-size:14px}
 .wrap{padding:0 max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px))}
-.gcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,32%);grid-template-areas:"bar act" "tw act" "outs outs";column-gap:12px;align-items:start}
+.gcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,32%);grid-template-areas:"bar act" "tw act";column-gap:12px;align-items:start}
 .bar1{grid-area:bar;margin:4px 0 0;gap:2px 14px;flex-wrap:nowrap;align-items:center}
 .hand b{font-size:16px}.hand span{font-size:12px}.hand{flex-wrap:nowrap;white-space:nowrap}
 .stats{gap:2px 12px;flex-wrap:nowrap;overflow-x:auto}.stats span{font-size:10px}.stats b{font-size:13px}
@@ -312,7 +303,6 @@ nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-a
 .ck{width:16px;height:4px}.cap{width:16px;height:8px;margin-bottom:-5px;border-width:1.5px}
 .bt{gap:3px}.bt b{font-size:10px;padding:0 5px}
 #act{grid-area:act;position:sticky;top:6px;margin-top:6px;padding:10px 12px;max-height:calc(100dvh - 60px);overflow-y:auto}
-#outs{grid-area:outs}
 .pan{padding:12px;margin-top:10px}
 .status{min-height:40px;font-size:14px;gap:8px}
 .status button,.lobby button{min-height:42px;padding:0 12px;font-size:14px}
@@ -371,8 +361,7 @@ body:not([data-screen=game]):not([data-screen=bj]) #newt{display:none}
 body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .tabs,body[data-screen=auth] .wal{display:none}
 /* Narrow phones at a table: logo only, so the wallet, View and Leave table fit on one line. */
 @media(max-width:420px){body[data-screen=game] .brand span,body[data-screen=bj] .brand span{display:none}#newt{white-space:nowrap}}
-.learn{display:none}body[data-screen=game] .learn,body[data-screen=pokerhub] .learn{display:block}
-.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12px;color:var(--mute);text-decoration:none;font-weight:600}
+a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12px;color:var(--mute);text-decoration:none;font-weight:600}
 .hub{max-width:640px;margin:0 auto}
 .resume{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .resume p{margin:0}
@@ -476,6 +465,11 @@ body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .
 .modal{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);animation:fade .2s ease}
 .dlg{width:min(400px,100%);background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:pop .25s cubic-bezier(.2,.75,.25,1)}
 .dlg p{color:var(--mute);margin:8px 0 0}.dlg .go{justify-content:flex-end;margin-top:18px}
+/* Offline: hide what needs the server and say why. */
+.offnote{display:none;max-width:640px;margin:16px auto 0;color:var(--mute);font-weight:600}
+body.offline .netonly{display:none!important}
+body[data-screen=auth] .offin,body:not([data-screen=auth]) .offout{display:none}
+body.offline:is([data-screen=auth],[data-screen=home],[data-screen=pokerhub],[data-screen=bjhub]) .offnote{display:block}
 /* blackjack table */
 .bjl{display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px;max-width:900px;margin:0 auto}
 @media(min-width:1200px){.bjl{max-width:1340px;grid-template-columns:minmax(0,900px) minmax(320px,390px);justify-content:center;align-items:start}.bjhelp{position:sticky;top:calc(var(--navh) + 16px);margin-top:20px}}
@@ -545,9 +539,9 @@ body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .
 /* Shapes: larger, softer corners. */
 button{border-radius:12px}
 .pan,.cheat{border-radius:20px;background:var(--pan);border-color:var(--hair)}
-.box,.out,.recl,.kv div,.opt,.go2{border-radius:12px}
+.box,.recl,.kv div,.opt,.go2{border-radius:12px}
 .cbox{border-radius:14px;background:rgba(118,118,128,.12);border-color:transparent}
-.box,.out{border-color:transparent}
+.box{border-color:transparent}
 .q,.view summary,nav .ghost{border-radius:999px}
 .fld input,.sz input[type=number]{border-radius:10px;border-color:transparent}
 .plate{border-radius:10px;background:rgba(22,22,24,.92)}
@@ -603,7 +597,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 }
 @media(prefers-contrast:more){
 :root{--line:#8e8e93;--hair:#8e8e93;--mute:#c7c7cc}
-.cbox,.box,.out,.fld input,.sz input[type=number]{border-color:var(--line)}
+.cbox,.box,.fld input,.sz input[type=number]{border-color:var(--line)}
 }
 </style>
 </head>
@@ -622,6 +616,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </nav>
 
 <div class="wrap">
+<p class="pan offnote" role="status">No internet connection. <span class="offin">Online rooms are unavailable; practice and solo games still work.</span><span class="offout">Connect to the internet to sign in.</span></p>
 <section class="setup pan" id="auth" hidden>
 <h2 id="authh">Welcome to BlindSide</h2>
 <p class="sub">Your account keeps your wallet and stats on every device. Practice chips only, never real money.</p>
@@ -641,16 +636,16 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <section class="home" id="home" hidden>
 <h2 class="hi">Hi <span id="hiname"></span>, what are we playing?</h2>
 <div class="games">
-<a class="gcard" href="#poker"><div class="gart" id="gpk" aria-hidden="true"></div><h3>Texas Hold'em</h3><p>Play bots with a live odds assistant, or open a room for friends.</p><span class="go2">Play poker</span></a>
+<a class="gcard" href="#poker"><div class="gart" id="gpk" aria-hidden="true"></div><h3>Texas Hold'em Poker</h3><p>Play bots with a live odds assistant, or open a room for friends.</p><span class="go2">Play poker</span></a>
 <a class="gcard bjc" href="#blackjack"><div class="gart" id="gbj" aria-hidden="true"></div><h3>Blackjack</h3><p>Beat the dealer to 21. Play solo with a strategy coach, or sit at one table with friends.</p><span class="go2">Play blackjack</span></a>
 </div>
-<div class="pan joinrow"><label class="fld">Got a room code?<input id="hcode" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCDE"></label><button type="button" class="ghost" id="hjoin">Join room</button></div>
+<div class="pan joinrow netonly"><label class="fld">Got a room code?<input id="hcode" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCDE"></label><button type="button" class="ghost" id="hjoin">Join room</button></div>
 </section>
 
 <section class="prof" id="profile" hidden>
 <div class="pan profhead" id="pfhead"></div>
 <div class="pan balbox" id="pfbal"></div>
-<div class="pgrid"><div class="pan"><h3>Poker</h3><dl class="kv" id="pfpk"></dl></div><div class="pan"><h3>Blackjack</h3><dl class="kv" id="pfbj"></dl></div></div>
+<div class="pgrid"><div class="pan"><h3>Texas Hold'em Poker</h3><dl class="kv" id="pfpk"></dl></div><div class="pan"><h3>Blackjack</h3><dl class="kv" id="pfbj"></dl></div></div>
 <div class="pan"><h3>Avatar</h3><div class="avpick" id="pfav"></div><div class="colpick" id="pfcol"></div><p class="small"><a href="#shop">More avatars, card backs, chips, tables and win effects in the shop.</a></p><label class="tog"><input type="checkbox" id="fxon"> Show win effects at the table</label></div>
 <div class="pan"><div class="go" style="margin:0"><button type="button" class="ghost" id="signout">Sign out</button><span class="small" id="pfsync"></span></div></div>
 </section>
@@ -686,7 +681,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="go"><button id="take" type="submit">Take a seat</button><button type="button" id="rnd">Random start</button></div>
 </form>
 
-<section class="setup pan" id="online" aria-labelledby="onh">
+<section class="setup pan netonly" id="online" aria-labelledby="onh">
 <h2 id="onh">Play with friends</h2>
 <p class="sub">Create a room and share the link. Friends join from their own phones, and bots can fill empty seats.</p>
 <div class="go"><button type="button" id="ocreate" class="prim">Create room</button><span class="small">Uses the difficulty and buy-in chosen above.</span></div>
@@ -704,7 +699,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <p class="sub">You against the dealer. 6 decks, blackjack pays 3 to 2, the dealer stands on soft 17. Bets from 10 to 1,000.</p>
 <div class="go"><button type="button" class="prim" id="bjsolo">Play solo</button><span class="small">Bets come straight from your wallet.</span></div>
 </section>
-<section class="setup pan">
+<section class="setup pan netonly">
 <h2>Play with friends</h2>
 <p class="sub">Up to 7 players at one table, each playing their own hands against the dealer.</p>
 <fieldset><legend>Buy-in</legend>
@@ -774,10 +769,9 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="keys">Keys: F fold · C check/call · R bet/raise · N next hand</div>
 </div>
 </div>
-<div class="pan" id="outs"></div>
 </div>
 <aside class="cheat" aria-label="Cheat sheet">
-<h2>Poker cheat sheet · <span>Texas Hold'em</span></h2>
+<h2>Texas Hold'em Poker · <span>cheat sheet</span></h2>
 <div class="cbox"><h4>HAND RANKINGS · BEST AT THE TOP</h4><ol class="crk" id="crk"></ol></div>
 <div class="cbox"><h4>ON YOUR TURN</h4>
 <dl class="cturn"><dt style="color:#ff453a">Fold</dt><dd>give up the hand</dd><dt style="color:#409cff">Call</dt><dd>match what's been put in</dd><dt style="color:#ffd60a">Raise</dt><dd>put in more; others must match</dd><dt style="color:#30d158">Check</dt><dd>pass for free, if nothing's in yet</dd></dl>
@@ -787,9 +781,6 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </aside>
 </div>
 
-<section class="learn">
-<h2>Glossary</h2><dl id="gl"></dl>
-</section>
 </div>
 <script src="shop.js?v=20"></script>
 <script>
@@ -804,7 +795,6 @@ const p1=x=>(x*100).toFixed(1)+'%',p0=x=>Math.round(x*100)+'%';
 const cs=c=>rs(c.r)+SU[c.s];
 const vb=(p,m)=>p.bot?m:m.replace(/^(\w+?)s(?=[\s,.]|$)/,'$1');
 const amt=v=>`<span class="amt"> ${nf(v)}</span>`;
-const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return r};
 
 function straightHi(ranks){const h=Array(15).fill(false);for(const r of ranks)h[r]=true;if(h[14])h[1]=true;
   for(let t=14;t>=5;t--){let ok=true;for(let k=0;k<5;k++)if(!h[t-k]){ok=false;break}if(ok)return t}return 0}
@@ -1042,7 +1032,7 @@ function render(anim){
   $('cfg').textContent=`${DIFF[CFG.dif].label} · ${n-1} opponent${n===2?'':'s'}`;
   const net=P[0].chips+(G.over?0:P[0].total)-CFG.stack*S.buy;
   $('stats').innerHTML=[['Hands',nf(S.hands)],['Won',nf(S.won)],['Session',(net>0?'+':net<0?'−':'')+nf(Math.abs(net))],['Buy-ins',nf(S.buy)],['Biggest pot',nf(S.big)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
-    coach();controls();outs();
+    coach();controls();
   if(G.fx){const f=[].concat(G.fx.in);G.fx=null;f.forEach(flyIn)}
 }
 function controls(){
@@ -1150,46 +1140,10 @@ function coach(){
     <p style="margin:6px 0 0;color:#d6d7db">${st.desc}</p>
     ${ad?`<div class="box"><h4>${ad.title}</h4><p>${ad.head}</p>${V.rec?`<p class="verdict">${ad.verdict}</p>`:''}</div>`:''}`;
 }
-function outs(){
-  const me=P[0],el=$('outs');
-  if(!me.hole.length||me.folded||G.bust){el.hidden=true;return}
-  el.hidden=false;
-  const pr=(lbl,v)=>`<span>${lbl} <b>${p1(v)}</b></span>`;
-  const grp=(h,txt,cards,a)=>`<div class="out"><h4>${h}</h4><p class="small" style="color:#c9cbd0">${txt}</p>${cards.length?`<div class="cs">${cards.map(c=>card(c)).join('')}</div>`:''}<div class="pr">${a}</div></div>`;
-  let html;
-  if(!G.board.length){
-    const[a,b]=me.hole,U=50,parts=[];
-    if(a.r===b.r){
-      const c=unseen(me.hole).filter(x=>x.r===a.r);
-      parts.push(grp('Three of a kind (a set)',`Hit one of the ${c.length} cards left of your rank:`,c,pr('On the flop',1-C(U-2,3)/C(U,3))+pr('By the river',1-C(U-2,5)/C(U,5))));
-    }else{
-      const c=unseen(me.hole).filter(x=>x.r===a.r||x.r===b.r);
-      parts.push(grp('A pair',`Pair one of your cards: ${c.length} cards left that do it:`,c,pr('On the flop',1-C(U-6,3)/C(U,3))+pr('By the river',1-C(U-6,5)/C(U,5))));
-    }
-    if(a.s===b.s){const f=k=>{let s=0;for(let j=3;j<=k;j++)s+=C(11,j)*C(39,k-j);return s/C(U,k)};
-      parts.push(grp('A flush','Three more cards of your suit. 11 are left.',[],pr('On the flop',f(3))+pr('By the river',f(5))))}
-    html=`<h2>What you're waiting for</h2><p class="sub">No exact outs before the flop. Here is what this hand can turn into, what it needs, and how often it gets there:</p>${parts.join('')}`;
-  }else if(G.board.length<5){
-    const all=me.hole.concat(G.board),cur=cat(score(all)),U=unseen(all),groups={};
-    for(const c of U){const nc=cat(score([...all,c]));if(nc>cur&&cat(score([...G.board,c]))<nc)(groups[nc]=groups[nc]||[]).push(c)}
-    const ks=Object.keys(groups).map(Number).sort((a,b)=>b-a),u=U.length,tot=ks.reduce((s,k)=>s+groups[k].length,0),flop=G.board.length===3;
-    const nxt=k=>k/u,riv=k=>1-C(u-k,2)/C(u,2),lbl=flop?'On the turn':'On the river';
-    html=`<h2>What you're waiting for</h2><p class="sub">You have ${NAMES[cur].toLowerCase()}. ${tot?`${tot} out${tot>1?'s':''} improve your hand:`:'No single card improves your hand.'}</p>`+
-      ks.map(k=>grp(NAMES[k],`${groups[k].length} card${groups[k].length>1?'s':''} left that do it:`,groups[k],pr(lbl,nxt(groups[k].length))+(flop?pr('By the river',riv(groups[k].length)):''))).join('')+
-      (tot?`<p class="small" style="margin-top:12px">All outs together: ${p1(nxt(tot))} ${lbl.toLowerCase()}${flop?`, ${p1(riv(tot))} by the river`:''}. Quick rule: outs × 4 on the flop, outs × 2 on the turn.</p>`:'');
-  }else{
-    html=`<h2>What you're waiting for</h2><p class="sub">All five cards are out. You have ${NAMES[cat(score(me.hole.concat(G.board)))].toLowerCase()}, with no more cards to come.</p>`;
-  }
-  el.innerHTML=html+'<p class="small" style="margin-top:12px">Outs are counted against the unseen deck. They can’t see opponents’ cards, so an out isn’t a guaranteed win.</p>';
-}
-
 const RK=[['Royal flush','10-J-Q-K-A, one suit','10♥ J♥ Q♥ K♥ A♥'],['Straight flush','5 in a row, one suit','5♣ 6♣ 7♣ 8♣ 9♣'],['Four of a kind','all four of one card','9♠ 9♥ 9♦ 9♣ K♠'],['Full house','three + a pair','10♣ 10♥ 10♦ 4♠ 4♣'],['Flush','5 of one suit, any order','K♥ J♥ 8♥ 4♥ 2♥'],['Straight','5 in a row, any suits','5♣ 6♦ 7♠ 8♥ 9♣'],['Three of a kind','three of one card','Q♣ Q♥ Q♦ 3♣ 7♠'],['Two pair','two different pairs','7♣ 7♥ J♠ J♦ 2♠'],['One pair','two of one card','7♣ 7♥ K♠ 9♦ 4♠'],['High card','nothing matches','A♠ J♦ 8♣ 5♥ 2♣']];
 const pc=t=>({r:{J:11,Q:12,K:13,A:14}[t.slice(0,-1)]||+t.slice(0,-1),s:SU.indexOf(t.slice(-1))});
 $('crk').innerHTML=RK.map(([n,d,c],i)=>`<li><span class="n">${i+1}</span><span class="t">${n}</span><span class="c">${c.split(' ').map(t=>card(pc(t))).join('')}</span><span class="d">${d}</span></li>`).join('');
 $('cord').innerHTML=[['Blinds',`small ${SB} · big ${BB}, before the cards`],['Two cards','face down, each player'],['Before the flop','first round of action'],['Flop','burn 1 · 3 cards up'],['Turn','burn 1 · 1 card'],['River','burn 1 · last card'],['Showdown','best five cards win']].map(([a,b],i)=>`<li><i>${i+1}</i><b>${a}</b><span>${b}</span></li>`).join('');
-const GL=[['Blinds','Forced bets before the cards: small blind 10 and big blind 20, posted by the two players left of the dealer.'],['Check, call, bet, raise, fold','Pass, match the current bet, open the betting, increase it, or give up the hand.'],['Equity','Your share of the pot if the hand were played out many times: wins plus your part of split pots.'],['Pot odds','What you must pay compared with the pot after you call. Call when your equity is higher.'],['Outs','Unseen cards that improve your hand. Rule of 4 and 2: outs × 4 on the flop, × 2 on the turn gives a rough %.'],['Position','Acting after others is an edge. The dealer (D) acts last after the flop.'],['Semi-bluff','Betting a draw: you can win now if they fold, or later if you hit.'],['Kicker','The side card that breaks a tie between equal pairs or trips.']];
-$('gl').innerHTML=GL.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('');
-
 $('oppn').innerHTML=[1,2,3,4,5,6,7,8].map(k=>`<label class="opt"><input type="radio" name="opp" value="${k}"${k===4?' checked':''}>${k}</label>`).join('');
 const upd=()=>{const f=new FormData($('setup'));$('oppl').textContent=`${f.get('opp')} opponent${f.get('opp')==='1'?'':'s'}`;$('bbl').textContent=`${nf(f.get('stk')/BB)} big blinds`};
 $('setup').onchange=upd;
@@ -1436,6 +1390,8 @@ async function wRefresh(){
   try{const{data}=await (await sbc()).from('profiles').select('*').eq('id',W.p.id).maybeSingle();if(data){W.p=data;wSave();wUI()}}catch(e){}
 }
 addEventListener('online',wFlush);
+const netUI=()=>document.body.classList.toggle('offline',!navigator.onLine);
+addEventListener('online',netUI);addEventListener('offline',netUI);netUI();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){wFlush();wRefresh()}});
 // An avatar starting with * is a shop illustration instead of an emoji.
 const avItem=av=>av&&av[0]==='*'?itemOf('av',av):null;

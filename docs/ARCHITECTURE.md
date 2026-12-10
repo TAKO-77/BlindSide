@@ -14,7 +14,7 @@ Phone / browser ──► index.html (game, bots, odds, UI)        GitHub Pages
 ## 02 Files
 | Path | What it is |
 |---|---|
-| `index.html` | The whole app: HTML, CSS and one script. Practice engine, bots, odds assistant, outs, rendering, animations, online client. |
+| `index.html` | The whole app: HTML, CSS and one script. Practice engine, bots, odds assistant, rendering, animations, online client. |
 | `shop.js`, `assets/shop/` | Shop catalogue and its art. |
 | `sw.js` | Service worker. Network first for the page, cache first for icons and fonts, never caches Supabase. Bump `VERSION` on every change. |
 | `manifest.webmanifest` | PWA manifest: name, icons, landscape orientation. |
