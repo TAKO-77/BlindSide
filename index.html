@@ -159,14 +159,18 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .cap.art.shine{animation:shine 2.6s ease-in-out infinite}
 @keyframes shine{0%,70%,100%{filter:brightness(1)}84%{filter:brightness(1.7) saturate(1.3)}}
 .card.slot{background:rgba(0,0,0,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
-.deal{animation:dl .35s ease-out backwards}
+/* The deck the cards are dealt from, and the face-down side a card shows while it flies. */
+.deck{--cw:26px;position:absolute;pointer-events:none}.deck .card{box-shadow:2px 2px 0 #cfc8b8,4px 4px 0 #8e1f1c,5px 5px 0 #cfc8b8,6px 8px 12px rgba(0,0,0,.45)}
+.potrow{position:relative}.potrow .deck{left:calc(100% + 14px);top:50%;translate:0 -50%}
+.bjfelt .deck{--cw:34px;right:18px;top:14px;rotate:8deg}
+.card.fb{position:absolute;inset:0;width:auto;height:auto;margin:0!important;box-shadow:none}
 @keyframes dl{from{transform:translateY(-14px) rotate(-6deg);opacity:0}}
 .pan{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-height:56px;color:#d6d7db}
 .dots{display:inline-flex;gap:3px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes bl{50%{opacity:.25}}
-@media(prefers-reduced-motion:reduce){.deal,.dots i{animation:none}}
+@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
 .turn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 18px;align-items:center}
 .yt{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
 .yt::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime)}
@@ -941,6 +945,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="bjcol">
 <div class="bar1"><div class="hand"><b id="bjh">Blackjack</b><span id="bjcfg"></span></div><div class="stats" id="bjstats"></div></div>
 <section class="bjfelt" aria-label="Blackjack table">
+<div class="deck" id="bjdeck" aria-hidden="true"></div>
 <div class="bjdealer" id="bjd"></div>
 <div class="bjrule">Blackjack pays 3 to 2 · Dealer stands on soft 17</div>
 <div class="bjspots" id="bjspots"></div>
@@ -976,7 +981,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="stats" id="stats"></div>
 </div>
 <section class="tw" id="tw" aria-label="Table">
-<div class="felt"><div class="center"><div id="potst"></div><div class="pot"><span>Pot</span><b id="pot">0</b></div><div class="board" id="board"></div><div class="street" id="street"></div></div></div>
+<div class="felt"><div class="center"><div id="potst"></div><div class="potrow"><div class="pot"><span>Pot</span><b id="pot">0</b></div><div class="deck" id="pdeck" aria-hidden="true"></div></div><div class="board" id="board"></div><div class="street" id="street"></div></div></div>
 <div id="bots"></div><div id="me"></div><div id="bets"></div>
 </section>
 <div class="pan" id="act">
@@ -1100,7 +1105,7 @@ function startHand(){
   seatChanges();
   P.forEach(p=>Object.assign(p,{hole:[],bet:0,total:0,folded:false,allin:false,acted:false,tag:'',tk:''}));
   const d=unseen([]);for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
-  Object.assign(G,{deck:d,board:[],street:0,show:false,over:false,res:'',wait:false,sel:'',potGone:false,lastMid:0,fast:false});S.hands++;
+  Object.assign(G,{deck:d,board:[],street:0,show:false,over:false,res:'',wait:false,sel:'',potGone:false,lastMid:0,fast:false,deals:new Map()});S.hands++;
   ck='';CO=null;chg='';
   G.dealer=nextSeat(G.dealer);
   G.sb=N()===2?G.dealer:nextSeat(G.dealer);G.bb=nextSeat(G.sb);
@@ -1121,8 +1126,9 @@ function step(anim){
   render(anim);
   const lv=live();
   if(lv.length===1)return winFold(lv[0]);
-  if(roundDone())return later(()=>collect(nextStreet),450);
-  if(P[G.cur].bot)later(()=>botAct(G.cur),N()>6?600:850);
+  const wait=G.fast?0:dealLeft(G.deals);
+  if(roundDone())return later(()=>collect(nextStreet),450+wait);
+  if(P[G.cur].bot)later(()=>botAct(G.cur),(N()>6?600:850)+wait);
   else{G.wait=true;G.sel='';render()}
 }
 function nextStreet(){
@@ -1184,7 +1190,7 @@ function showdown(){
 }
 function endHand(m,ws){if(G.start!=null){const net=P[0].chips-G.start;wMove('poker',0,{hands:1,won:ws&&ws.includes(0)?1:0,net,best:Math.max(0,net)});G.start=null}setTimeout(saveTable,0);G.over=true;G.wait=false;G.res=m;log(m,1);render();if(ws&&ws.length)later(()=>flyOut(ws),G.show?350:150)}
 
-const card=(c,anim,b)=>c?`<div class="card${c.s===1||c.s===2?' red':''}${anim?' deal':''}" role="img" aria-label="${cs(c)}"><b>${rs(c.r)}</b><u>${SU[c.s]}</u><i>${SU[c.s]}</i></div>`:backCard(b);
+const card=(c,anim,b)=>c?`<div class="card${c.s===1||c.s===2?' red':''}" role="img" aria-label="${cs(c)}"><b>${rs(c.r)}</b><u>${SU[c.s]}</u><i>${SU[c.s]}</i></div>`:backCard(b);
 const DEN=[[100,'#25272b'],[25,'#1f9a5c'],[5,'#d8323a']];
 // Shop items by id (shop.js). Anything unknown falls back to the free default.
 // The free defaults are repeated here so the tables still work if shop.js fails to load.
@@ -1208,6 +1214,45 @@ const LS=matchMedia('(orientation:landscape) and (max-height:520px)');
 const MQ=matchMedia('(max-width:560px)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
 const ctr=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 const BT='translate(-50%,-50%) ';
+// Cards leave the deck and land in their place, flipping face up. Start times are kept in `m`,
+// so a table that redraws mid-deal picks each flight up where it was.
+const FLY=560,FLIP=320;
+const dealCard=(html,key,order)=>html.replace('<div ',`<div data-d="${key}" data-o="${order}" `);
+const dealEnd=r=>Math.max(r.at+FLY,r.flip?r.flip+FLIP:0);
+const dealLeft=m=>m?Math.max(0,...[...m.values()].map(r=>dealEnd(r)-performance.now())):0;
+const coverCard=e=>{e.insertAdjacentHTML('beforeend',backCard(gearMine().back).replace('class="card','aria-hidden="true" class="fb card'));return e.lastElementChild};
+// The back shows until `at` (a fraction of the animation), then the face under it.
+const uncover=(fb,at,time)=>fb.animate([{opacity:1},{opacity:1,offset:at},{opacity:0,offset:at},{opacity:0}],{...time,fill:'both'}).onfinish=()=>fb.remove();
+// `landed` records the cards without flying them (a table joined or reloaded mid-hand).
+function flyDeal(m,deck,root,gap,landed){
+  const els=[...root.querySelectorAll('[data-d]')],isBack=e=>e.classList.contains('back');
+  if(landed)els.forEach(e=>{if(!m.has(e.dataset.d))m.set(e.dataset.d,{at:-1e9,down:isBack(e)})});
+  const from=deck.firstElementChild;if(RM.matches||!from||!from.offsetWidth)return;
+  const now=performance.now();
+  let next=now;
+  // Cards turned face up wait for the ones still in the air.
+  const turn=els.filter(e=>{const r=m.get(e.dataset.d);return r&&r.down&&!isBack(e)});
+  if(turn.length){const at=Math.max(now,...[...m.values()].map(r=>r.at+FLY));turn.forEach(e=>Object.assign(m.get(e.dataset.d),{down:false,flip:at}));next=at+FLIP}
+  m.forEach(r=>next=Math.max(next,r.at+gap));
+  els.filter(e=>!m.has(e.dataset.d)).sort((a,b)=>a.dataset.o-b.dataset.o).forEach(e=>{m.set(e.dataset.d,{at:next,down:isBack(e)});next+=gap});
+  const[dx,dy]=ctr(from);
+  els.forEach(e=>{
+    const r=m.get(e.dataset.d);
+    if(r.flip&&now-r.flip<FLIP&&!e._p){
+      e._p=1;const time={duration:FLIP,delay:r.flip-now};
+      e.animate([{scale:'1 1'},{scale:'0 1'},{scale:'1 1'}],time);uncover(coverCard(e),.5,time);
+    }
+    if(now-r.at>=FLY||e._d)return;e._d=1;
+    const[x,y]=ctr(e),k=from.offsetWidth/e.offsetWidth,time={duration:FLY,delay:r.at-now,fill:'backwards'};
+    const path=[{translate:`${dx-x}px ${dy-y}px`,scale:`${k} ${k}`,transform:'rotate(-200deg)',opacity:0,easing:'cubic-bezier(.25,.7,.3,1)'},
+      {opacity:1,offset:.06},{translate:'0 0',scale:'1 1',transform:'rotate(0deg)',offset:.74}];
+    if(isBack(e)||r.flip)return void e.animate([...path,{translate:'0 0',scale:'1 1'}],time);
+    e.animate([...path,{scale:'0 1',offset:.87},{scale:'1 1'}],time);
+    uncover(coverCard(e),.87,time);
+  });
+}
+// Totals and results stay hidden until the cards they count have landed.
+const holdBack=(els,ms)=>{if(ms>0&&!RM.matches)els.forEach(e=>e.animate([{opacity:0},{opacity:0}],{duration:ms,fill:'backwards'}))};
 function flyIn(i){
   if(RM.matches)return;
   const b=document.querySelector(`#bets .bt[data-i="${i}"]`),s=document.querySelector(`.seat[data-i="${i}"] .plate`);
@@ -1242,7 +1287,7 @@ function render(anim){
     const on=!G.over&&G.cur===i&&!p.folded&&!p.allin;
     const badge=(G.dealer===i?'<span class="pos d" title="Dealer">D</span>':'')+(G.sb===i&&n>2?'<span class="pos">SB</span>':'')+(G.bb===i?'<span class="pos">BB</span>':'');
     return`<div data-i="${i}" class="seat${i?'':' me'}${on?' on':''}${p.folded?' fold':''}${p.tk==='w'?' win':''}" style="${pos(i,i?(ph?40:42):0,i?(ph?40:41):(ph?40:44))}">
-      <div class="hc">${p.hole.map(c=>showC?card(c,anim):card(null,0,p.gear&&p.gear.back)).join('')}</div>
+      <div class="hc">${p.hole.map((c,k)=>dealCard(showC?card(c):card(null,0,p.gear&&p.gear.back),`h${p.id??i}:${k}`,k*n+(i-Math.max(0,G.sb)+n)%n)).join('')}</div>
       <div class="plate"><div class="nm">${avh(p.av,p.col,'s')}${p.name}${badge}</div><div class="ch">${nf(p.chips)}</div></div>
       <div class="tag ${p.tk||''}">${p.tag}</div></div>`};
   $('me').innerHTML=seat(P[0],0);
@@ -1251,7 +1296,9 @@ function render(anim){
   const inMid=G.potGone?0:potSize()-P.reduce((a,p)=>a+p.bet,0);$('potst').innerHTML=inMid>0?stack(inMid,12,gearMine().chips):'';
   if(inMid>(G.lastMid||0)&&!RM.matches){const k=$('potst').firstElementChild;k&&k.animate([{transform:'scale(.6)',opacity:.4},{transform:'scale(1.12)'},{transform:'scale(1)',opacity:1}],{duration:340,easing:'ease-out'})}
   G.lastMid=inMid;
-  $('board').innerHTML=[0,1,2,3,4].map(k=>G.board[k]?card(G.board[k],anim&&k>=G.board.length-(G.street===1?3:1)):'<div class="card slot" role="img" aria-label="Card not dealt yet"></div>').join('');
+  $('board').innerHTML=[0,1,2,3,4].map(k=>G.board[k]?dealCard(card(G.board[k]),`b${k}`,100+k):'<div class="card slot" role="img" aria-label="Card not dealt yet"></div>').join('');
+  $('pdeck').innerHTML=backCard(gearMine().back);
+  if(!G.fast){flyDeal(G.deals||(G.deals=new Map()),$('pdeck'),$('tw'),Math.min(130,1300/(2*n)),G.landed);G.landed=false}
   $('pot').textContent=nf(potSize());
   $('street').textContent=G.over&&G.show?'Showdown':['Pre-flop','Flop','Turn','River'][G.street]||'';
   $('hno').textContent='Hand #'+Math.max(1,S.hands);
@@ -1259,6 +1306,7 @@ function render(anim){
   const net=P[0].chips+(G.over?0:P[0].total)-CFG.stack*S.buy;
   $('stats').innerHTML=[['Hands',nf(S.hands)],['Won',nf(S.won)],['Session',(net>0?'+':net<0?'−':'')+nf(Math.abs(net))],['Buy-ins',nf(S.buy)],['Biggest pot',nf(S.big)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
     coach();controls();
+  if(G.over)holdBack($('game').querySelectorAll('.tag,#stat'),dealLeft(G.deals));
   if(G.fx){const f=[].concat(G.fx.in);G.fx=null;f.forEach(flyIn)}
 }
 function controls(){
@@ -1525,7 +1573,8 @@ function show(prev,anim){
   S={hands:st.handNo,won:ON.won,buy:1+(meP.rebuys||0),big:ON.big};
   const over=st.phase!=='playing',wait=st.phase==='playing'&&st.cur===mi&&ON.cards.length>0;
   if(!G||!G.online)G={online:true,hid:1,log:[],sel:'',lastMid:0};
-  if(newHand){ck='';CO=null;chg='';G.lastMid=0}
+  if(!prev)G.landed=true;
+  if(newHand){ck='';CO=null;chg='';G.lastMid=0;G.deals=new Map()}
   if(!wait||!G.wait)G.sel='';
   Object.assign(G,{dealer:R(st.dealer),sb:R(st.sb),bb:R(st.bb),cur:R(st.cur),curBet:st.curBet,minR:st.minR,board:st.board,street:st.street,show:st.show,
     over,res:(st.res||'').replace(/\b\d{4,}\b/g,v=>nf(+v)),bust:over&&meP.chips<=0,wait,potGone:st.phase==='over'&&ON.flown===st.handNo});
@@ -1534,7 +1583,7 @@ function show(prev,anim){
   render(anim);onlineUI();bsReady();
   if(st.phase==='over'&&st.winners.length&&ON.flown!==st.handNo&&ON.flyQ!==st.handNo){
     const h=st.handNo,ws=st.winners.map(id=>R(st.players.findIndex(p=>p.id===id))).filter(i=>i>=0);ON.flyQ=h;
-    later(()=>{if(ON&&ON.st.handNo===h&&ON.st.phase==='over'){ON.flown=h;flyOut(ws)}},st.show?600:300);
+    later(()=>{if(ON&&ON.st.handNo===h&&ON.st.phase==='over'){ON.flown=h;flyOut(ws)}},(st.show?600:300)+dealLeft(G.deals));
   }
 }
 // Profit and loss of the people at the table. Someone who left and came back keeps their earlier result.
@@ -2180,11 +2229,6 @@ function vtext(cards,done){
   if(total>21)return total+' · Bust';
   return soft&&total<21&&!done?`${total-10} / ${total}`:String(total);
 }
-// Cards that appeared since the last draw deal in, one after another.
-function dealt(key,cards,lead){
-  const seen=BJSEEN[key]||0;BJSEEN[key]=cards.length;let k=0;
-  return cards.map((c,i)=>i<seen?card(c):card(c,true).replace('<div ',`<div style="animation-delay:${lead+(k++)*220}ms" `)).join('');
-}
 function bjWhy(act,cards,up){
   const{total,soft}=BJ.handValue(cards),u=BJ.cardVal(up),U=u===11?'an ace':u===10?'a 10':'a '+u;
   const pair=cards.length===2&&BJ.cardVal(cards[0])===BJ.cardVal(cards[1]);
@@ -2203,7 +2247,8 @@ function bjDraw(){
   const on=!!(ON&&ON.game==='blackjack'),st=on?ON.st:SOLO&&SOLO.st;
   if(!st||!BJ)return;
   const meId=on?ON.pid:'me',mi=st.players.findIndex(p=>p.id===meId),me=st.players[mi];if(!me)return;
-  if(BJSEEN.round!==st.round)BJSEEN={round:st.round};
+  const tid=on?st.code:'solo';
+  if(BJSEEN.round!==st.round||BJSEEN.t!==tid)BJSEEN={round:st.round,t:tid,m:new Map(),land:BJSEEN.t!==tid&&st.dealer.cards.length>0};
   // header
   $('bjh').textContent=st.round?`Round #${st.round}`:'Blackjack';
   $('bjcfg').innerHTML=on?`Room <b class="code">${st.code}</b> · ${st.players.length} player${st.players.length>1?'s':''}`:'Solo · 6 decks';
@@ -2211,19 +2256,23 @@ function bjDraw(){
   $('bjstats').innerHTML=[on?['Chips',nf(me.chips+me.bet)]:['Wallet',nf(bal())],['Session',signed(BJS.net)],['Hands',nf(BJS.hands||0)],['Won',nf(BJS.won||0)],['Biggest win',nf(BJS.best||0)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
   // dealer: new cards appear after the players' cards
   const d=st.dealer,nd=d.cards.length;
-  const dHTML=nd?dealt('d',d.cards,st.phase==='over'?250:0)+(d.hidden?card(null,0,gearMine().back):''):'<div class="card slot" role="img" aria-label="No card yet"></div><div class="card slot" role="img" aria-label="No card yet"></div>';
-  const dLate=st.phase==='over'?250+Math.max(0,nd-2)*220+250:0;
-  setH($('bjd'),`<span class="bjlbl">Dealer</span><div class="cards">${dHTML}</div>${nd?`<span class="val reveal" style="animation-delay:${dLate}ms">${d.hidden?BJ.cardVal(d.cards[0])===11?'A':BJ.cardVal(d.cards[0]):vtext(d.cards,true)}</span>`:''}`);
+  const dHTML=nd?d.cards.map((c,j)=>dealCard(card(c),'d'+j,j*10+9)).join('')+(d.hidden?dealCard(card(null,0,gearMine().back),'d1',19):''):'<div class="card slot" role="img" aria-label="No card yet"></div><div class="card slot" role="img" aria-label="No card yet"></div>';
+  setH($('bjd'),`<span class="bjlbl">Dealer</span><div class="cards">${dHTML}</div>${nd?`<span class="val">${d.hidden?BJ.cardVal(d.cards[0])===11?'A':BJ.cardVal(d.cards[0]):vtext(d.cards,true)}</span>`:''}`);
   // players
   const spot=(p,i)=>{
     const isMe=p.id===meId,turn=st.phase==='playing'&&st.cur&&st.cur.p===i;
-    let hands;
-    if(p.hands.length)hands=p.hands.map((h,k)=>`<div class="bh${turn&&st.cur.h===k?' on':''}"><div class="cards">${dealt(p.id+':'+k,h.cards,0)}</div><span class="val">${vtext(h.cards,h.done)}</span>${h.result?`<span class="res ${h.result} reveal" style="animation-delay:${dLate}ms">${RES[h.result]}${h.pay>h.bet?' +'+nf(h.pay-h.bet):''}</span>`:''}<span class="betstk">${stack(h.bet,8,p.gear&&p.gear.chips)}<b>${nf(h.bet)}</b></span></div>`).join('');
+    let hands;const copies={};
+    if(p.hands.length)hands=p.hands.map((h,k)=>`<div class="bh${turn&&st.cur.h===k?' on':''}"><div class="cards">${h.cards.map((c,j)=>dealCard(card(c),`${p.id}:${c.r}.${c.s}.${copies[c.r+'.'+c.s]=(copies[c.r+'.'+c.s]||0)+1}`,j*10+i)).join('')}</div><span class="val">${vtext(h.cards,h.done)}</span>${h.result?`<span class="res ${h.result}">${RES[h.result]}${h.pay>h.bet?' +'+nf(h.pay-h.bet):''}</span>`:''}<span class="betstk">${stack(h.bet,8,p.gear&&p.gear.chips)}<b>${nf(h.bet)}</b></span></div>`).join('');
     else if(p.bet)hands=`<div class="bh"><span class="betstk">${stack(p.bet,8,p.gear&&p.gear.chips)}<b>${nf(p.bet)}</b></span><span class="res push">Bet in</span></div>`;
     else hands=`<div class="bh empty">${st.phase==='betting'?(p.out?'Needs chips':'Betting…'):st.phase==='playing'||st.phase==='insurance'?'Sits out':''}</div>`;
     return`<div class="spot${isMe?' me':''}${p.left?' gone':''}" data-pid="${p.id}"><div class="hands">${hands}</div><div class="splate">${avh(p.av,p.col)}<div><div class="nm">${isMe&&on?'You':p.name}${on&&st.hostId===p.id?' <span class="pos">Host</span>':''}</div><div class="ch">${nf(p.chips)}${p.ins>0?` · ${p.insPay?`insurance +${nf(p.insPay-p.ins)}`:st.phase==='insurance'?`insured ${nf(p.ins)}`:'insurance lost'}`:''}</div></div></div></div>`};
   const others=st.players.map((p,i)=>p.id===meId?'':spot(p,i)).join('');
   setH($('bjspots'),(others?`<div class="others">${others}</div>`:'')+spot(me,mi));
+  setH($('bjdeck'),backCard(gearMine().back));
+  flyDeal(BJSEEN.m,$('bjdeck'),$('bj'),Math.min(220,2200/Math.max(1,$('bj').querySelectorAll('[data-d]').length)),BJSEEN.land);BJSEEN.land=false;
+  $('bj').querySelectorAll('.cards').forEach(c=>{const ids=[...c.children].map(e=>BJSEEN.m.get(e.dataset.d)).filter(Boolean),v=c.parentElement.querySelector('.val');
+    if(v&&ids.length)holdBack([v],Math.max(...ids.map(r=>dealEnd(r)-performance.now())))});
+  const dLate=dealLeft(BJSEEN.m);holdBack($('bj').querySelectorAll('.res'),st.phase==='over'?dLate:0);
   if(st.phase==='over'&&!BJSEEN.fx){BJSEEN.fx=1;st.players.forEach(p=>{const k=p.gear&&p.gear.win;
     if(k&&!p.left&&p.hands.length&&BJ.roundStats(p).net>0)setTimeout(()=>winFx(document.querySelector(`#bjspots .spot[data-pid="${p.id}"] .splate`),k),dLate+300)})}
   lbUI($('bjlb'),on?st:null);
