@@ -31,7 +31,7 @@ Seven side-view chips drop into a stack with a small bounce, then the BlindSide 
 | `--wood` | #F2F2F2 | Table rail (Classic table) |
 | `--ivory` | #FFFFFF | Card faces |
 | `--lime` | #19D3C5 | Accent (turquoise): your turn, primary buttons, focus ring |
-| `--red` | #FE2F2F | Raises |
+| `--red` | #FE2F2F | Signal red (the raise tag uses a darker `#C4161C` for contrast) |
 
 The felt and rail tokens are overwritten by the table chosen in the shop (`tableApply()`), so change the Classic table in `shop.js`, in the `ITEM` fallback in `index.html` and in `:root`.
 
@@ -42,6 +42,7 @@ Chip denominations in stacks: 100 black `#25272B`, 25 green `#1F9A5C`, 5 red `#D
 ## 03 Typography
 - Helvetica Neue, falling back to Helvetica and Arial. No web fonts are loaded.
 - `--fd` for headings (weight 800), numbers on the table and the logo name; `--f` for everything else.
+- The smallest interface text is 11px (card faces scale with the card). Field edges are `#767676`. On touch screens, controls are at least 44px high, except on a phone held sideways.
 - Body text is tracked slightly tight (`-.011em`) and antialiased; headings `-.02em`.
 - Numbers that change use `font-variant-numeric: tabular-nums`.
 

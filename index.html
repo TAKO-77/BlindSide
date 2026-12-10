@@ -78,7 +78,7 @@ body.bare .bjdealer{--cw:74px}body.bare .spot{--cw:46px}body.bare .spot.me{--cw:
 .msep{border:0;border-top:1px solid var(--line);margin:4px 0}
 .cheat h2{font-size:24px;margin-bottom:14px}.cheat h2 span{color:#ffd60a}
 .cbox{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
-.cbox h4{margin:0 0 8px;font:700 12px var(--f);color:#30d158;letter-spacing:.06em}
+.cbox h3{margin:0 0 8px;font:700 12px/1.5 var(--f);color:#30d158;letter-spacing:.06em}
 .crk{list-style:none;margin:0;padding:0}
 .crk li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;grid-template-areas:"n t c" ". d d";gap:0 10px;align-items:center;padding:5px 0}
 .crk .n{grid-area:n;color:#30d158;font:700 12px var(--f)}
@@ -115,10 +115,10 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .felt::after{content:"";position:absolute;inset:7%;border-radius:999px;border:1.5px solid rgba(255,255,255,.12);pointer-events:none}
 .center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;z-index:1}
 .pot{display:flex;gap:8px;align-items:baseline;background:rgba(0,0,0,.32);padding:4px 14px;border-radius:8px}
-.pot span{font-size:12px;color:#cfe3d6}.pot b{font:800 22px var(--fd);white-space:nowrap}
+.pot span{font-size:12px;color:#d6d6da}.pot b{font:800 22px var(--fd);white-space:nowrap}
 .board{display:flex;gap:6px}
 .board .card{--cw:52px}
-.street{font-size:13px;font-weight:600;color:#cfe3d6}
+.street{font-size:13px;font-weight:600;color:#d6d6da}
 .seat{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;justify-items:center;z-index:2}
 .hc{display:flex;gap:3px;margin-bottom:-9px;position:relative;z-index:1;min-height:calc(var(--cw)*1.4)}
 .plate{width:104px;background:#1d1e21;border:1.5px solid var(--line);border-radius:6px;padding:15px 6px 4px;text-align:center;transition:border-color .2s}
@@ -131,7 +131,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .pos.d{display:inline-grid;place-items:center;width:19px;height:19px;border:0;border-radius:50%;background:#fff;color:#111;padding:0;font-size:11px}
 .tag{margin-top:4px;font:700 11px var(--f);background:#f3f3f4;color:#111;border-radius:4px;padding:1px 7px;white-space:nowrap;min-height:18px}
 .tag:empty{visibility:hidden}
-.tag.f{background:#3a3c42;color:#cfd0d4}.tag.r{background:var(--red);color:#fff}.tag.w{background:var(--lime);color:#111}
+.tag.f{background:#3a3c42;color:#cfd0d4}.tag.r{background:#c4161c;color:#fff}.tag.w{background:var(--lime);color:#111}
 .seat.me{--cw:60px}.seat.me .plate{width:150px;padding-top:18px}.seat.me .hc{margin-bottom:-12px}
 .many .plate{width:92px}
 .bt{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:1;display:flex;align-items:flex-end;gap:6px}
@@ -203,7 +203,7 @@ summary{cursor:pointer;min-height:30px}
 .sig i{width:4px;background:#4a4d55;border-radius:1px}.sig i.f{background:#fff}
 .code{color:var(--mute);font-size:14px;white-space:nowrap}
 .box{background:var(--pan2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:12px}
-.box h4{margin:0 0 6px;font:700 13px var(--f);color:var(--mute)}
+.box h3{margin:0 0 6px;font:700 13px/1.5 var(--f);letter-spacing:normal;color:var(--mute)}
 .box p{margin:4px 0}
 .verdict{font-weight:600;color:#fff}
 .log{list-style:none;margin:8px 0 0;padding:0;font-size:14px;max-height:260px;overflow-y:auto}
@@ -242,8 +242,8 @@ nav{padding:8px 12px}
 .plate,.many .plate{width:78px;padding:11px 3px 3px;border-radius:6px}
 .hc{margin-bottom:-8px}
 .nm{font-size:13px;gap:3px}.ch{font-size:12px}
-.pos{font-size:9px;padding:0 3px}.pos.d{width:16px;height:16px;font-size:9px}
-.tag{font-size:10px;padding:0 5px;min-height:15px;margin-top:3px}
+.pos{font-size:11px;padding:0 3px}.pos.d{width:17px;height:17px;font-size:11px}
+.tag{font-size:11px;padding:0 5px;min-height:15px;margin-top:3px}
 .seat.me{--cw:46px}.seat.me .plate{width:124px;padding-top:13px}.seat.me .hc{margin-bottom:-10px}
 .board .card{--cw:33px}.board{gap:3px}
 .pot{padding:2px 10px}.pot b{font-size:17px}.street{font-size:12px}.center{gap:6px}
@@ -287,7 +287,7 @@ nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-a
 .gcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,32%);grid-template-areas:"bar act" "tw act";column-gap:12px;align-items:start}
 .bar1{grid-area:bar;margin:4px 0 0;gap:2px 14px;flex-wrap:nowrap;align-items:center}
 .hand b{font-size:16px}.hand span{font-size:12px}.hand{flex-wrap:nowrap;white-space:nowrap}
-.stats{gap:2px 12px;flex-wrap:nowrap;overflow-x:auto}.stats span{font-size:10px}.stats b{font-size:13px}
+.stats{gap:2px 12px;flex-wrap:nowrap;overflow-x:auto}.stats span{font-size:11px}.stats b{font-size:13px}
 .stats div:nth-child(4),.stats div:nth-child(5){display:none}
 .tw,.tw.many{grid-area:tw;height:calc(100dvh - 78px);min-height:250px;margin:0;--cw:22px}
 .seat.me{transform:translate(-50%,-70%)}
@@ -295,13 +295,13 @@ nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-a
 .plate,.many .plate{width:74px;padding:10px 3px 2px}
 .hc{margin-bottom:-7px}
 .nm{font-size:12px;gap:3px}.ch{font-size:11px}
-.pos{font-size:9px;padding:0 3px}.pos.d{width:15px;height:15px;font-size:9px}
-.tag{font-size:10px;padding:0 5px;min-height:14px;margin-top:2px}
+.pos{font-size:11px;padding:0 3px}.pos.d{width:17px;height:17px;font-size:11px}
+.tag{font-size:11px;padding:0 5px;min-height:14px;margin-top:2px}
 .seat.me{--cw:40px}.seat.me .plate{width:112px;padding-top:12px}.seat.me .hc{margin-bottom:-9px}
 .board .card{--cw:30px}.board{gap:3px}
 .pot{padding:1px 8px}.pot b{font-size:15px}.pot span{font-size:11px}.street{font-size:11px}.center{gap:4px}
 .ck{width:16px;height:4px}.cap{width:16px;height:8px;margin-bottom:-5px;border-width:1.5px}
-.bt{gap:3px}.bt b{font-size:10px;padding:0 5px}
+.bt{gap:3px}.bt b{font-size:11px;padding:0 5px}
 #act{grid-area:act;position:sticky;top:6px;margin-top:6px;padding:10px 12px;max-height:calc(100dvh - 60px);overflow-y:auto}
 .pan{padding:12px;margin-top:10px}
 .status{min-height:40px;font-size:14px;gap:8px}
@@ -439,7 +439,7 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .shpv{position:relative;width:100%;min-height:0;height:112px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc,#555) 30%,#141416),#101012 75%);--cw:46px}
 .shpv .card:nth-child(1){transform:rotate(-8deg)}.shpv .card:nth-child(2){transform:rotate(6deg) translateY(4px)}
 .shpv>img{width:78px;height:78px}
-.shpv .on-tag{position:absolute;top:6px;right:6px;font-size:10px;font-weight:800;background:var(--lime);color:#111;border-radius:999px;padding:1px 7px}
+.shpv .on-tag{position:absolute;top:6px;right:6px;font-size:11px;font-weight:800;background:var(--lime);color:#111;border-radius:999px;padding:1px 7px}
 .r-mythic .shpv::after,.r-legendary .shpv::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%) 0 0/300% 100%;animation:sweep 3.4s linear infinite;pointer-events:none}
 @keyframes sweep{from{background-position:120% 0}to{background-position:-60% 0}}
 .shfelt{position:relative;width:150px;height:84px;border-radius:999px;border:7px solid var(--wd);box-shadow:inset 0 0 0 2px var(--tm);background:var(--img) center/cover,radial-gradient(ellipse at 50% 42%,var(--a),var(--b) 78%);display:flex;align-items:center;justify-content:center;gap:4px;--cw:22px}
@@ -505,7 +505,7 @@ body.offline:is([data-screen=auth],[data-screen=home],[data-screen=pokerhub],[da
 .bjhelp{grid-area:auto}
 .bjfelt{position:relative;margin-top:4px;min-height:440px;display:grid;grid-template-rows:auto auto 1fr;gap:12px;padding:18px 14px 40px;background:radial-gradient(ellipse at 50% 0%,var(--felt),var(--felt2) 82%);border:14px solid var(--wood);border-top-width:10px;border-radius:22px 22px 50% 50%/22px 22px 34% 34%;box-shadow:inset 0 0 0 3px var(--trim,#7a4a2e),inset 0 10px 40px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.5)}
 .bjdealer{display:grid;justify-items:center;gap:6px;--cw:54px}
-.bjlbl{font:700 12px var(--f);letter-spacing:.08em;text-transform:uppercase;color:#cfe3d6}
+.bjlbl{font:700 12px var(--f);letter-spacing:.08em;text-transform:uppercase;color:#d6d6da}
 .bjrule{justify-self:center;text-align:center;font:700 11px var(--f);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);border-top:1.5px solid rgba(255,255,255,.14);border-bottom:1.5px solid rgba(255,255,255,.14);padding:5px 14px}
 .bjspots{align-self:end;display:grid;gap:14px;justify-items:center}
 .others{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:12px 18px}
@@ -515,7 +515,7 @@ body.offline:is([data-screen=auth],[data-screen=home],[data-screen=pokerhub],[da
 .hands{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px}
 .bh{display:grid;justify-items:center;gap:4px;padding:6px;border-radius:10px;border:2px solid transparent;min-width:calc(var(--cw)*1.6)}
 .bh.on{border-color:var(--lime);box-shadow:0 0 0 3px rgba(25,211,197,.22)}
-.bh.empty{min-height:24px;font-size:12px;color:#cfe3d6}
+.bh.empty{min-height:24px;font-size:12px;color:#d6d6da}
 .cards{display:flex;min-height:calc(var(--cw)*1.4)}
 .cards .card+.card{margin-left:calc(var(--cw)*-.42)}
 .val{font:800 13px var(--fd);background:rgba(0,0,0,.45);border-radius:99px;padding:1px 9px;white-space:nowrap}
@@ -556,7 +556,7 @@ body.offline:is([data-screen=auth],[data-screen=home],[data-screen=pokerhub],[da
 .bjcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,34%);grid-template-areas:"bar act" "tw act";column-gap:12px;align-items:start}
 .bjcol .bar1{grid-area:bar}.bjcol .bjfelt{grid-area:tw;min-height:calc(100dvh - 80px);padding:8px 10px 20px;border-width:8px;gap:6px}
 #bjact{grid-area:act;position:sticky;top:6px;margin-top:6px;max-height:calc(100dvh - 60px);overflow-y:auto}
-.bjdealer{--cw:34px}.spot{--cw:22px}.spot.me{--cw:38px}.bjrule{font-size:9px;padding:3px 8px}
+.bjdealer{--cw:34px}.spot{--cw:22px}.spot.me{--cw:38px}.bjrule{font-size:11px;padding:3px 8px}
 .chipb{width:44px;height:44px;font-size:12px}.betamt{font-size:22px}
 .home,.prof{margin-top:12px}.gcard{min-height:0}
 }
@@ -625,6 +625,15 @@ button{border:2px solid var(--edge);border-radius:999px}
 .plate{background:rgba(14,14,14,.94)}
 .card{box-shadow:0 2px 0 #999,0 4px 10px rgba(0,0,0,.45)}
 .seat .hc .card:nth-child(1){rotate:-3deg}.seat .hc .card:nth-child(2){rotate:4deg}
+/* Field edges need 3:1 against the panel behind them. */
+.fld input,.sz input[type=number],.hg input.hgin{border-color:#767676}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Finger-sized controls. A phone held sideways keeps the compact ones so the table fits. */
+@media(pointer:coarse) and (min-height:521px){
+.q,.shfil button,.shx,.bjsub button,.view summary,nav .ghost,.tabs a,.wal,a.back,.authtabs button{min-height:44px}
+.colpick button{width:44px;height:44px}
+.shx{width:44px;height:44px}
+}
 /* The sideways phone keeps every pixel of height for the table. */
 @media(orientation:landscape) and (max-height:520px){nav{position:relative}}
 @media(max-width:560px){body[data-screen=game] nav,body[data-screen=bj] nav{position:relative}}
@@ -659,7 +668,8 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="navr"><a class="wal" id="wal" href="#profile" aria-label="Your profile and wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog" id="lodds"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog" id="lstudy"><input type="checkbox" id="study"> Show bot cards</label></div></details><button class="ghost" id="newt">Leave table</button></div>
 </nav>
 
-<div class="wrap">
+<main class="wrap">
+<h1 class="sr">BlindSide</h1>
 <p class="pan offnote" role="status">No internet connection. <span class="offin">Online rooms are unavailable; practice and solo games still work.</span><span class="offout">Connect to the internet to sign in.</span></p>
 <section class="setup pan" id="auth" hidden>
 <h2 id="authh">Welcome to BlindSide</h2>
@@ -793,12 +803,12 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </div>
 <aside class="cheat bjhelp" aria-label="How to play blackjack">
 <h2>Blackjack · <span>how to play</span></h2>
-<div class="cbox"><h4>THE GOAL</h4><p class="cnote" style="margin:0;color:#e3e4e6">Get closer to 21 than the dealer without going over. Number cards count their number, J Q K count 10, an ace counts 11 or 1.</p></div>
-<div class="cbox"><h4>ON YOUR TURN</h4>
+<div class="cbox"><h3>THE GOAL</h3><p class="cnote" style="margin:0;color:#e3e4e6">Get closer to 21 than the dealer without going over. Number cards count their number, J Q K count 10, an ace counts 11 or 1.</p></div>
+<div class="cbox"><h3>ON YOUR TURN</h3>
 <dl class="cturn"><dt style="color:#409cff">Hit</dt><dd>take another card</dd><dt style="color:#b7f23f">Stand</dt><dd>keep your total, end your turn</dd><dt style="color:#ffd60a">Double</dt><dd>double the bet, take exactly one card</dd><dt style="color:#e3e4e6">Split</dt><dd>two cards of the same value become two hands</dd><dt style="color:#f2a5a5">Surrender</dt><dd>give up your first two cards and get half the bet back</dd></dl></div>
-<div class="cbox"><h4>PAYOUTS</h4>
+<div class="cbox"><h3>PAYOUTS</h3>
 <dl class="cturn"><dt>3 : 2</dt><dd>blackjack: an ace and a 10-value card as your first two cards</dd><dt>1 : 1</dt><dd>beat the dealer, or the dealer busts</dd><dt>Push</dt><dd>same total: your bet comes back</dd><dt>2 : 1</dt><dd>insurance: when the dealer shows an ace, half your bet on the dealer having blackjack</dd></dl></div>
-<div class="cbox"><h4>BASIC STRATEGY · SHORT VERSION</h4>
+<div class="cbox"><h3>BASIC STRATEGY · SHORT VERSION</h3>
 <table class="bjs"><tr><th>Hard 17+</th><td>Stand</td></tr><tr><th>Hard 13–16</th><td>Stand against 2–6, hit against 7–A</td></tr><tr><th>Hard 12</th><td>Stand against 4–6, otherwise hit</td></tr><tr><th>11</th><td>Double against 2–10</td></tr><tr><th>10</th><td>Double against 2–9</td></tr><tr><th>Soft 18</th><td>Double against 2–6, stand on 7–8, hit on 9–A</td></tr><tr><th>Pairs</th><td>Always split aces and 8s. Never split 10s or 5s.</td></tr><tr><th>Surrender</th><td>Hard 16 against 9–A, hard 15 against 10</td></tr><tr><th>Insurance</th><td>Never: it loses money in the long run</td></tr></table>
 <p class="cnote">The coach on your turn uses the full table for these rules.</p></div>
 </aside>
@@ -839,16 +849,16 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </div>
 <aside class="cheat" aria-label="Cheat sheet">
 <h2>Texas Hold'em Poker · <span>cheat sheet</span></h2>
-<div class="cbox"><h4>HAND RANKINGS · BEST AT THE TOP</h4><ol class="crk" id="crk"></ol></div>
-<div class="cbox"><h4>ON YOUR TURN</h4>
+<div class="cbox"><h3>HAND RANKINGS · BEST AT THE TOP</h3><ol class="crk" id="crk"></ol></div>
+<div class="cbox"><h3>ON YOUR TURN</h3>
 <dl class="cturn"><dt style="color:#ff453a">Fold</dt><dd>give up the hand</dd><dt style="color:#409cff">Call</dt><dd>match what's been put in</dd><dt style="color:#ffd60a">Raise</dt><dd>put in more; others must match</dd><dt style="color:#30d158">Check</dt><dd>pass for free, if nothing's in yet</dd></dl>
 <p class="cnote">Action moves to the left, one player at a time.</p></div>
-<div class="cbox"><h4>ORDER OF A HAND</h4><ol class="corder" id="cord"></ol></div>
+<div class="cbox"><h3>ORDER OF A HAND</h3><ol class="corder" id="cord"></ol></div>
 <p class="cnote">Ace plays high or low (A-2-3-4-5 is a straight; Q-K-A-2-3 is not). Suits never break a tie.</p>
 </aside>
 </div>
 
-</div>
+</main>
 <script src="shop.js?v=21"></script>
 <script>
 {
@@ -1207,7 +1217,7 @@ function coach(){
     <div class="hr"></div>
     <div class="str"><h3><span class="sig">${[1,2,3,4,5].map(k=>`<i class="${k<=st.bars?'f':''}" style="height:${k*3}px"></i>`).join('')}</span>${st.label}</h3><span class="code">${st.side}</span></div>
     <p style="margin:6px 0 0;color:#d6d7db">${st.desc}</p>
-    ${ad?`<div class="box"><h4>${ad.title}</h4><p>${ad.head}</p>${V.rec?`<p class="verdict">${ad.verdict}</p>`:''}</div>`:''}`;
+    ${ad?`<div class="box"><h3>${ad.title}</h3><p>${ad.head}</p>${V.rec?`<p class="verdict">${ad.verdict}</p>`:''}</div>`:''}`;
 }
 const RK=[['Royal flush','10-J-Q-K-A, one suit','10♥ J♥ Q♥ K♥ A♥'],['Straight flush','5 in a row, one suit','5♣ 6♣ 7♣ 8♣ 9♣'],['Four of a kind','all four of one card','9♠ 9♥ 9♦ 9♣ K♠'],['Full house','three + a pair','10♣ 10♥ 10♦ 4♠ 4♣'],['Flush','5 of one suit, any order','K♥ J♥ 8♥ 4♥ 2♥'],['Straight','5 in a row, any suits','5♣ 6♦ 7♠ 8♥ 9♣'],['Three of a kind','three of one card','Q♣ Q♥ Q♦ 3♣ 7♠'],['Two pair','two different pairs','7♣ 7♥ J♠ J♦ 2♠'],['One pair','two of one card','7♣ 7♥ K♠ 9♦ 4♠'],['High card','nothing matches','A♠ J♦ 8♣ 5♥ 2♣']];
 const pc=t=>({r:{J:11,Q:12,K:13,A:14}[t.slice(0,-1)]||+t.slice(0,-1),s:SU.indexOf(t.slice(-1))});
@@ -1933,6 +1943,14 @@ async function joinFlow(code){
   };
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('jd').hidden)$('jdno').click()});
+// Tab stays inside an open dialog.
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  const turn=document.querySelector('.rot'),m=turn&&getComputedStyle(turn).display!=='none'?turn:$('jd').hidden?$('pvm'):$('jd');if(m.hidden)return;
+  const f=[...m.querySelectorAll('button,input,a[href]')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
+  const i=f.indexOf(document.activeElement),last=f.length-1;
+  e.preventDefault();f[e.shiftKey?(i>0?i-1:last):(i<0||i===last?0:i+1)].focus();
+});
 
 // ---------- blackjack ----------
 // The rules live in one module shared with the server (supabase/functions/poker/blackjack.js).
