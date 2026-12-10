@@ -26,7 +26,7 @@ A free table where a beginner learns the maths of each decision while playing, a
 - **Blackjack:** solo against the dealer or online with up to 7 friends. 6 decks, the dealer stands on soft 17 and peeks for blackjack, blackjack pays 3 to 2, double on any first two cards, split up to 4 hands (split aces take one card), insurance when the dealer shows an ace (half the bet, pays 2 to 1), late surrender on the first two cards (half the bet back). Bets 10 to 1,000. A basic-strategy coach shows the recommended move and why. Above the table, session stats show the net result, hands, hands won and biggest win since you sat down; they reset when you leave.
 - **Practice table:** 1 to 8 bots, three difficulties (Easy, Medium, Hard), buy-in of 1,000, 2,000 or 5,000 chips, blinds 10/20.
 - **Offline and online:** each game first asks which one. Offline is practice poker or solo blackjack; online is a room.
-- **Room leaderboard:** each online room ranks its players by profit or loss since it was created, including those who left.
+- **Room leaderboard:** each online room ranks the players now at the table by profit or loss since the room was created.
 - **Skip to result:** in practice poker, after folding, the rest of the hand plays at once.
 - **Offline:** without a connection the online-room options are hidden and a notice says why; practice and solo games still work.
 - **Odds assistant:** win, tie and lose from Monte Carlo run-outs, hand strength, price to call and a live recommended action.

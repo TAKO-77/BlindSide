@@ -473,7 +473,7 @@ body[data-screen=profile] .wal{border-color:var(--lime)}
 #skip{width:100%;margin-top:10px}
 .lb{grid-column:1/-1}.lb ol{list-style:none;margin:10px 0 0;padding:0}
 .lb li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
-.lb li>span{width:20px;color:var(--mute)}.lb b{flex:1}.lb small{color:var(--mute);font-weight:500}.lb .gone{opacity:.6}
+.lb li>span{width:20px;color:var(--mute)}.lb b{flex:1}
 .lb em{font:700 15px var(--fd);font-style:normal;font-variant-numeric:tabular-nums}
 /* Offline: hide what needs the server and say why. */
 .offnote{display:none;max-width:640px;margin:16px auto 0;color:var(--mute);font-weight:600}
@@ -1339,17 +1339,16 @@ function show(prev,anim){
     later(()=>{if(ON&&ON.st.handNo===h&&ON.st.phase==='over'){ON.flown=h;flyOut(ws)}},st.show?600:300);
   }
 }
-// Profit and loss per account since the room was created, including people who have left.
+// Profit and loss of the people at the table. Someone who left and came back keeps their earlier result.
 function lbUI(el,st){
   el.hidden=!st;if(!st)return;
-  const bj=st.game==='blackjack',rows=new Map((st.past||[]).map(x=>[x.name,{...x,gone:true}]));
+  const bj=st.game==='blackjack',past=new Map((st.past||[]).map(x=>[x.name,x.net])),rows=[];
   for(const p of st.players){
     if(p.bot||p.left)continue;
     const held=p.chips+(bj?p.bet+(st.phase==='playing'||st.phase==='insurance'?p.hands.reduce((a,h)=>a+h.bet,0)+(st.phase==='insurance'?p.ins||0:0):0):st.phase==='playing'&&!p.folded?p.total||0:0);
-    const old=rows.get(p.name);
-    rows.set(p.name,{name:p.name,av:p.av,col:p.col,net:(old?old.net:0)+held-st.settings.stack*(1+(p.rebuys||0))});
+    rows.push({name:p.name,av:p.av,col:p.col,net:(past.get(p.name)||0)+held-st.settings.stack*(1+(p.rebuys||0))});
   }
-  el.innerHTML='<h3>Room leaderboard</h3><ol>'+[...rows.values()].sort((a,b)=>b.net-a.net).map((r,i)=>`<li${r.gone?' class="gone"':''}><span>${i+1}</span>${avh(r.av,r.col,'s')}<b>${r.name}${r.gone?' <small>left</small>':''}</b><em>${signed(r.net)}</em></li>`).join('')+'</ol>';
+  el.innerHTML='<h3>Room leaderboard</h3><ol>'+rows.sort((a,b)=>b.net-a.net).map((r,i)=>`<li><span>${i+1}</span>${avh(r.av,r.col,'s')}<b>${r.name}</b><em>${signed(r.net)}</em></li>`).join('')+'</ol>';
 }
 function onlineUI(){
   const st=ON.st,meP=st.players.find(p=>p.id===ON.pid),host=st.hostId===ON.pid,humans=st.players.filter(p=>!p.bot).length,bots=st.players.length-humans;
