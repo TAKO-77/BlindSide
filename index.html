@@ -161,7 +161,8 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .card.slot{background:rgba(0,0,0,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
 /* The deck the cards are dealt from, and the face-down side a card shows while it flies. */
 .deck{--cw:26px;position:absolute;pointer-events:none}.deck .card{box-shadow:2px 2px 0 #cfc8b8,4px 4px 0 #8e1f1c,5px 5px 0 #cfc8b8,6px 8px 12px rgba(0,0,0,.45)}
-.potrow{position:relative}.potrow .deck{left:calc(100% + 14px);top:50%;translate:0 -50%}
+.potrow{position:relative}.potrow .deck{--cw:36px;left:calc(100% + 14px);bottom:-3px}
+@media(max-width:560px),(orientation:landscape) and (max-height:520px){.potrow .deck{--cw:30px}}
 .bjfelt .deck{--cw:34px;right:18px;top:14px;rotate:8deg}
 .card.fb{position:absolute;inset:0;width:auto;height:auto;margin:0!important;box-shadow:none}
 @keyframes dl{from{transform:translateY(-14px) rotate(-6deg);opacity:0}}
@@ -180,6 +181,8 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .sz input[type=range]{flex:1;accent-color:var(--lime);height:40px}
 .sz input[type=number]{width:96px;font:600 16px var(--f);background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
+/* Anchors Skip and Next hand where Fold was; any other position rule on the panel still wins. */
+:where(#act){position:relative}
 button{font:600 16px var(--f);min-height:48px;padding:0 20px;border-radius:8px;border:1px solid transparent;cursor:pointer;color:var(--ink);background:#3a3a3c}
 @media(hover:hover){button:hover:not(:disabled){filter:brightness(1.15)}}
 button:focus-visible,input:focus-visible,summary:focus-visible,.opt:focus-within{outline:3px solid var(--lime);outline-offset:2px}
@@ -1309,6 +1312,21 @@ function render(anim){
   if(G.over)holdBack($('game').querySelectorAll('.tag,#stat'),dealLeft(G.deals));
   if(G.fx){const f=[].concat(G.fx.in);G.fx=null;f.forEach(flyIn)}
 }
+// With a mouse, Skip and Next hand sit where Fold was, so a hand ends without moving the pointer.
+const FINE=matchMedia('(hover:hover) and (pointer:fine)');
+let FOLD=null;
+function aim(){
+  const a=$('act'),els=[$('skip'),$('nx')].filter(e=>e&&!e.hidden),box=e=>{const r=e.getBoundingClientRect(),p=a.getBoundingClientRect();return{x:r.left-p.left-a.clientLeft,y:r.top-p.top-a.clientTop+a.scrollTop,w:r.width,h:r.height}};
+  els.forEach(e=>e.removeAttribute('style'));a.style.minHeight='';
+  if(!FINE.matches)return;
+  if(!$('turn').hidden){FOLD={...box($('bf')),panel:a.offsetHeight};return}
+  if(!FOLD||(!G.wait&&G.over&&!els.length))return;
+  a.style.minHeight=FOLD.panel+'px';
+  const w=Math.max(180,FOLD.w),left=Math.max(8,Math.min(FOLD.x+FOLD.w/2-w/2,a.clientWidth-w-8)),said=$('stat').firstElementChild;
+  // The result text moves out of the button's way. A panel too narrow for both keeps the button in the flow.
+  if(G.over&&said&&said.tagName==='SPAN'){if(left<200)return;said.style.cssText=`flex:0 1 ${left-30}px`}
+  els.forEach(e=>e.style.cssText=`position:absolute;left:${left}px;top:${FOLD.y}px;width:${w}px;height:${FOLD.h}px;min-height:0;margin:0`);
+}
 function controls(){
   const me=P[0],my=G.wait&&!G.over,toCall=Math.max(0,G.curBet-me.bet);
   $('turn').hidden=!my;
@@ -1318,7 +1336,7 @@ function controls(){
   $('stat').innerHTML=G.over?`<span style="flex:1 1 220px">${G.res}</span><button id="nx">${G.bust?`Rebuy ${nf(CFG.stack)}`:'Next hand'}</button>`
     :`<span class="dots"><i></i><i></i><i></i></span>${P[G.cur].name} is thinking…`;
   if(G.over)$('nx').onclick=next;
-  if(!my)return;
+  if(!my){aim();return}
   $('bf').disabled=toCall===0;
   $('bc').textContent=toCall===0?'Check':toCall>=me.chips?`All-in ${nf(me.chips)}`:`Call ${nf(toCall)}`;
   const maxTo=me.bet+me.chips,minTo=Math.min(maxTo,G.curBet+G.minR),a=$('amt'),an=$('amtn');
@@ -1335,6 +1353,7 @@ function controls(){
   $('mycards').innerHTML=me.hole.map(c=>card(c)).join('');
   if(CO){const pt=Math.max(0,G.curBet-me.bet),pp=potSize();$('mini').textContent=`Win ${p1(CO.w)}`+(pt?` · need ${p0(pt/(pp+pt))}`:'')}
   $('rhint').innerHTML=rc?`Recommended: <b style="color:${rc.col}">${rc.label}</b>. ${rc.verdict}`:'';
+  aim();
 }
 
 function chen(h){
@@ -1456,7 +1475,8 @@ $('newt').onclick=async()=>{
 function next(){if(ON){if(ON.st&&ON.st.phase==='over')send('next');return}if(!G.over)return;if(G.bust){if(bal()<CFG.stack){toast(`You need ${nf(CFG.stack)} in your wallet to rebuy. Refill it from your profile.`);return}wMove('poker',-CFG.stack);P[0].chips=CFG.stack;S.buy++;G.bust=false;log(`You rebuy for ${nf(CFG.stack)} chips.`)}startHand()}
 // Drops the pending bot delay and plays the rest of the hand at once.
 $('skip').onclick=()=>{if(!G||G.online||G.over)return;G.fast=true;G.hid++;$('skip').hidden=true;step()};
-$('bf').onclick=()=>ON?onAct('fold'):act(0,'fold');
+// A double click on Next hand must not fold the new hand, which has Fold under the pointer.
+$('bf').onclick=e=>{if(e.detail>1)return;ON?onAct('fold'):act(0,'fold')};
 $('bc').onclick=()=>ON?onAct('call'):act(0,'call');
 $('br').onclick=()=>ON?onAct('raise',+$('amt').value):act(0,'raise',+$('amt').value);
 $('amt').oninput=()=>{G.sel='x';$('amtn').value=$('amt').value;controls()};
@@ -1610,7 +1630,7 @@ function onlineUI(){
   const b=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   lbUI($('lb'),st);
   b('oshare',shareRoom);b('obot',()=>send('add_bot'));b('onobot',()=>send('remove_bot'));b('ostart',()=>send('start'));b('orebuy',()=>send('rebuy'));b('nx',()=>send('next'));
-  clockTick();
+  aim();clockTick();
 }
 function clockTick(){
   if(!ON||!ON.st)return;const st=ON.st,dl=st.deadline,left=dl?Math.max(0,Math.ceil((dl-Date.now())/1000)):null;
