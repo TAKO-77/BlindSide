@@ -638,7 +638,7 @@ button{border:2px solid var(--edge);border-radius:999px}
 /* French Bank: the app's felt (and bought tables) with curved betting zones and a panel of the last results. */
 #bank .bjfelt{display:flex;flex-direction:column;gap:6px;min-height:0;padding:12px 10px 28px}
 .bftop{display:grid;gap:12px}
-#bank .dice{position:relative;gap:20px;padding:18px 0 14px}
+#bank .dice{--die:44px;position:relative;gap:20px;padding:18px 0 14px}
 .dice{display:flex;justify-content:center;gap:10px;min-height:var(--die,54px)}
 .die{width:var(--die,54px);height:var(--die,54px);box-sizing:border-box;padding:7px;border-radius:22%;background:#fff;box-shadow:0 3px 0 #999,0 4px 10px rgba(0,0,0,.45);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center}
 .die i{width:78%;aspect-ratio:1;border-radius:50%;background:#111}
@@ -681,8 +681,8 @@ button{border:2px solid var(--edge);border-radius:999px}
 #bank .bjspots{align-self:stretch;margin-top:auto}
 .chipb[aria-pressed=true]{outline:3px solid var(--lime);outline-offset:3px}
 .bfbets{font-size:11px;color:#d6d6da;text-align:center}
-@media(max-width:560px){.die{padding:5px}.dice{--die:42px}#bank .bjfelt{padding:8px 4px 20px}.face{padding:5px}}
-@media(orientation:landscape) and (max-height:520px){.dice{--die:30px}.die,.face{padding:4px}#bank .bjfelt{min-height:0;padding:6px 6px 14px;gap:2px}.bflay{max-width:430px}}
+@media(max-width:560px){.die{padding:5px}.dice{--die:42px}#bank .bjfelt{padding:8px 4px 20px}.face{padding:5px}#bank .dice{--die:34px}}
+@media(orientation:landscape) and (max-height:520px){.dice{--die:30px}.die,.face{padding:4px}#bank .bjfelt{min-height:0;padding:6px 6px 14px;gap:2px}.bflay{max-width:430px}#bank .dice{--die:26px}}
 @media(hover:hover){.gcard:hover{transform:none}.gcard:hover h3{color:var(--lime)}}
 .games{gap:0 32px}
 body:not([data-screen=game],:is([data-screen=bj],[data-screen=bank]),[data-screen=profile]) .pan{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0}
@@ -2318,7 +2318,7 @@ const CUP=`<svg class="bfcup" viewBox="0 0 60 70" aria-hidden="true"><path d="M5
 function throwDice(box,dice,old){
   const row=box.querySelector('.dice'),els=[...box.querySelectorAll('.die3')],cup=box.querySelector('.bfcup');
   if(!els.length)return;
-  const D=els[0].offsetWidth,ms=800,px=-(row.offsetWidth>D*7?D*3.2:D*2.4),py=-D*.15,at=(x,y,more='')=>`translate(${x}px,${y}px) ${more}`;
+  const D=els[0].offsetWidth,ms=1400,px=-(row.offsetWidth>D*7?D*3.2:D*2.4),py=-D*.15,at=(x,y,more='')=>`translate(${x}px,${y}px) ${more}`;
   cup.animate([
     {transform:at(px,-D*.4,'rotate(0deg)'),opacity:0},{transform:at(0,-D*.3,'rotate(180deg)'),opacity:1,offset:.12},
     {transform:at(0,0,'rotate(180deg)'),offset:.22},{transform:at(0,-D*.7,'rotate(20deg)'),offset:.31},
@@ -2386,7 +2386,7 @@ $('bfjoin').onclick=()=>joinFlow($('bfcode').value);
 $('bfcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('bfjoin').click()});
 function bfSpin(){
   clearTimeout(bfTimer);
-  bfTimer=setTimeout(()=>{if(!BFA)return;if(++BFA.i>=BFA.n){BFA=null;wUI()}else bfSpin();bfDraw()},900);
+  bfTimer=setTimeout(()=>{if(!BFA)return;if(++BFA.i>=BFA.n){BFA=null;wUI()}else bfSpin();bfDraw()},1500);
 }
 // Money on the table that can still be arranged: the draft, until it is sent to the bank.
 // Solo bets while betting is open. A running room takes a new bet whenever none is already waiting.
