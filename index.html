@@ -465,6 +465,16 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .modal{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);animation:fade .2s ease}
 .dlg{width:min(400px,100%);background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:pop .25s cubic-bezier(.2,.75,.25,1)}
 .dlg p{color:var(--mute);margin:8px 0 0}.dlg .go{justify-content:flex-end;margin-top:18px}
+/* Game hubs: choose offline or online first. */
+.hub+.games{max-width:640px;margin:28px auto 0}.modes .gcard{min-height:0}body.offline .modes{grid-template-columns:1fr}
+[data-mode] :is(.modes,.m-off,.m-on),[data-mode=online] #resume{display:none}
+[data-mode=""] .modes{display:grid}[data-mode=offline] .m-off,[data-mode=online] .m-on{display:block}
+body[data-screen=profile] .wal{border-color:var(--lime)}
+#skip{width:100%;margin-top:10px}
+.lb{grid-column:1/-1}.lb ol{list-style:none;margin:10px 0 0;padding:0}
+.lb li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.lb li>span{width:20px;color:var(--mute)}.lb b{flex:1}.lb small{color:var(--mute);font-weight:500}.lb .gone{opacity:.6}
+.lb em{font:700 15px var(--fd);font-style:normal;font-variant-numeric:tabular-nums}
 /* Offline: hide what needs the server and say why. */
 .offnote{display:none;max-width:640px;margin:16px auto 0;color:var(--mute);font-weight:600}
 body.offline .netonly{display:none!important}
@@ -611,8 +621,8 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </div>
 <nav>
 <a class="brand" href="#play" aria-label="BlindSide home"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#d8323a"/><circle cx="15" cy="15" r="11.5" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/><circle cx="15" cy="15" r="7" fill="#fbf9f4"/><path d="M15 10.5c2 2.2 4 3.3 4 5.1a2 2 0 0 1-3.4 1.4l.6 2.3h-2.4l.6-2.3A2 2 0 0 1 11 15.6c0-1.8 2-2.9 4-5.1z" fill="#16181c"/></svg><span>BlindSide</span></a>
-<div class="tabs" id="tabs"><a href="#play" data-tab="play">Play</a><a href="#shop" data-tab="shop">Shop</a><a href="#profile" data-tab="profile">Profile</a></div>
-<div class="navr"><a class="wal" id="wal" href="#profile" aria-label="Your wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog" id="lodds"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog" id="lstudy"><input type="checkbox" id="study"> Show bot cards</label></div></details><button class="ghost" id="newt">Leave table</button></div>
+<div class="tabs" id="tabs"><a href="#play" data-tab="play">Play</a><a href="#shop" data-tab="shop">Shop</a></div>
+<div class="navr"><a class="wal" id="wal" href="#profile" aria-label="Your profile and wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog" id="lodds"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog" id="lstudy"><input type="checkbox" id="study"> Show bot cards</label></div></details><button class="ghost" id="newt">Leave table</button></div>
 </nav>
 
 <div class="wrap">
@@ -658,10 +668,14 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <p class="small" id="shnone" hidden>Nothing matches these filters.</p>
 </section>
 
-<div id="pokerhub" hidden>
+<div id="pokerhub" data-mode="" hidden>
 <div class="hub"><a class="back" href="#play">‹ All games</a></div>
+<div class="games modes">
+<a class="gcard" href="#poker/offline"><h3>Offline</h3><p>Practice against bots with a live odds assistant. Works without internet.</p><span class="go2">Play offline</span></a>
+<a class="gcard bjc netonly" href="#poker/online"><h3>Online</h3><p>Open a room for friends, or join one with a code.</p><span class="go2">Play online</span></a>
+</div>
 <div class="setup pan resume" id="resume" hidden></div>
-<form class="setup pan" id="setup">
+<form class="setup pan m-off" id="setup">
 <h2>Practice against bots</h2>
 <p class="sub">No-limit Texas Hold'em, blinds 10/20. The buy-in comes from your wallet; your chips go back when you leave the table.</p>
 <fieldset><legend>Opponent difficulty</legend>
@@ -681,10 +695,18 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="go"><button id="take" type="submit">Take a seat</button><button type="button" id="rnd">Random start</button></div>
 </form>
 
-<section class="setup pan netonly" id="online" aria-labelledby="onh">
+<section class="setup pan netonly m-on" id="online" aria-labelledby="onh">
 <h2 id="onh">Play with friends</h2>
 <p class="sub">Create a room and share the link. Friends join from their own phones, and bots can fill empty seats.</p>
-<div class="go"><button type="button" id="ocreate" class="prim">Create room</button><span class="small">Uses the difficulty and buy-in chosen above.</span></div>
+<fieldset><legend>Bot difficulty</legend>
+<div class="nums wide">
+<label class="opt"><input type="radio" name="odif" value="easy" checked>Easy</label><label class="opt"><input type="radio" name="odif" value="medium">Medium</label><label class="opt"><input type="radio" name="odif" value="hard">Hard</label>
+</div></fieldset>
+<fieldset><legend>Buy-in</legend>
+<div class="nums wide">
+<label class="opt"><input type="radio" name="ostk" value="1000" checked>1,000</label><label class="opt"><input type="radio" name="ostk" value="2000">2,000</label><label class="opt"><input type="radio" name="ostk" value="5000">5,000</label>
+</div></fieldset>
+<div class="go"><button type="button" id="ocreate" class="prim">Create room</button></div>
 <div class="hr"></div>
 <label class="fld">Room code<input id="ocode" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCDE"></label>
 <div class="go"><button type="button" id="ojoin" class="ghost">Join room</button></div>
@@ -692,14 +714,18 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </section>
 </div>
 
-<div id="bjhub" hidden>
+<div id="bjhub" data-mode="" hidden>
 <div class="hub"><a class="back" href="#play">‹ All games</a></div>
-<section class="setup pan">
+<div class="games modes">
+<a class="gcard" href="#blackjack/offline"><h3>Offline</h3><p>Play solo against the dealer with a strategy coach. Works without internet.</p><span class="go2">Play offline</span></a>
+<a class="gcard bjc netonly" href="#blackjack/online"><h3>Online</h3><p>Open a room for friends, or join one with a code.</p><span class="go2">Play online</span></a>
+</div>
+<section class="setup pan m-off">
 <h2>Blackjack</h2>
 <p class="sub">You against the dealer. 6 decks, blackjack pays 3 to 2, the dealer stands on soft 17. Bets from 10 to 1,000.</p>
 <div class="go"><button type="button" class="prim" id="bjsolo">Play solo</button><span class="small">Bets come straight from your wallet.</span></div>
 </section>
-<section class="setup pan netonly">
+<section class="setup pan netonly m-on">
 <h2>Play with friends</h2>
 <p class="sub">Up to 7 players at one table, each playing their own hands against the dealer.</p>
 <fieldset><legend>Buy-in</legend>
@@ -725,6 +751,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="bjspots" id="bjspots"></div>
 </section>
 <div class="pan" id="bjact" aria-live="polite"></div>
+<div class="pan lb" id="bjlb" hidden></div>
 </div>
 <aside class="cheat bjhelp" aria-label="How to play blackjack">
 <h2>Blackjack · <span>how to play</span></h2>
@@ -758,6 +785,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </section>
 <div class="pan" id="act">
 <div class="status" id="stat"></div>
+<button type="button" id="skip" hidden>Skip to result</button>
 <div class="turn" id="turn" hidden>
 <div class="yt">Your turn <span class="clk" id="myclk"></span> <span id="mycards"></span><span id="mini"></span></div>
 <div class="sz">
@@ -769,6 +797,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="keys">Keys: F fold · C check/call · R bet/raise · N next hand</div>
 </div>
 </div>
+<div class="pan lb" id="lb" hidden></div>
 </div>
 <aside class="cheat" aria-label="Cheat sheet">
 <h2>Texas Hold'em Poker · <span>cheat sheet</span></h2>
@@ -861,7 +890,7 @@ function log(t,h){G.log.unshift({t,h});G.log.length=Math.min(G.log.length,80)}
 function put(p,a){a=Math.max(0,Math.min(a,p.chips));p.chips-=a;p.bet+=a;p.total+=a;if(p.chips===0)p.allin=true}
 function nextSeat(i){return(i+1)%N()}
 function nextAct(i){for(let k=1;k<=N();k++){const j=(i+k)%N(),p=P[j];if(!p.folded&&!p.allin)return j}return i}
-function later(f,ms){const h=G.hid;setTimeout(()=>{if(G.hid===h)f()},ms)}
+function later(f,ms){const h=G.hid;setTimeout(()=>{if(G.hid===h)f()},G.fast?0:ms)}
 
 function seatChanges(){
   for(let i=1;i<N();i++)if(P[i].chips<=0){const nb=newBot();log(`${P[i].name} is out of chips. ${nb.name} takes the seat.`);P[i]=nb}
@@ -874,7 +903,7 @@ function startHand(){
   seatChanges();
   P.forEach(p=>Object.assign(p,{hole:[],bet:0,total:0,folded:false,allin:false,acted:false,tag:'',tk:''}));
   const d=unseen([]);for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
-  Object.assign(G,{deck:d,board:[],street:0,show:false,over:false,res:'',wait:false,sel:'',potGone:false,lastMid:0});S.hands++;
+  Object.assign(G,{deck:d,board:[],street:0,show:false,over:false,res:'',wait:false,sel:'',potGone:false,lastMid:0,fast:false});S.hands++;
   ck='';CO=null;chg='';
   G.dealer=nextSeat(G.dealer);
   G.sb=N()===2?G.dealer:nextSeat(G.dealer);G.bb=nextSeat(G.sb);
@@ -991,7 +1020,7 @@ function flyIn(i){
 }
 function collect(cb){
   const els=[...document.querySelectorAll('#bets .bt')];
-  if(!els.length||RM.matches)return cb();
+  if(!els.length||RM.matches||G.fast)return cb();
   const[px,py]=ctr($('pot'));
   els.forEach(e=>{const[x,y]=ctr(e);e.animate([{transform:BT},{transform:`${BT}translate(${px-x}px,${py-y}px) scale(.7)`,opacity:.2}],{duration:380,easing:'ease-in',fill:'forwards'})});
   later(cb,400);
@@ -1038,6 +1067,8 @@ function render(anim){
 function controls(){
   const me=P[0],my=G.wait&&!G.over,toCall=Math.max(0,G.curBet-me.bet);
   $('turn').hidden=!my;
+  if(!G.online)$('lb').hidden=true;
+  $('skip').hidden=!(!G.online&&!G.over&&me.folded&&!G.fast);
   $('stat').hidden=my;
   $('stat').innerHTML=G.over?`<span style="flex:1 1 220px">${G.res}</span><button id="nx">${G.bust?`Rebuy ${nf(CFG.stack)}`:'Next hand'}</button>`
     :`<span class="dots"><i></i><i></i><i></i></span>${P[G.cur].name} is thinking…`;
@@ -1168,7 +1199,7 @@ async function practiceLeave(){
   if(!G.over&&!await ask('Leave the table?','You are in the middle of a hand. What you bet in it is lost.','Leave'))return;
   if(!G||!P)return;
   G.hid++;const v=P[0].chips;wMove('poker',v);try{localStorage.removeItem(tKey())}catch(e){}
-  G=null;P=null;CFG=null;go('pokerhub');toast(`${nf(v)} went back to your wallet.`);
+  G=null;P=null;CFG=null;history.replaceState(null,'',location.pathname+location.search+'#poker/offline');go('pokerhub');toast(`${nf(v)} went back to your wallet.`);
 }
 $('newt').onclick=async()=>{
   if(ON){if(!await ask('Leave the table?','Chips that are not in play go back to your wallet.','Leave'))return;if(!ON)return;api('leave').then(wRefresh,()=>{});leaveOnline();return}
@@ -1177,6 +1208,8 @@ $('newt').onclick=async()=>{
 };
 
 function next(){if(ON){if(ON.st&&ON.st.phase==='over')send('next');return}if(!G.over)return;if(G.bust){if(bal()<CFG.stack){toast(`You need ${nf(CFG.stack)} in your wallet to rebuy. Refill it from your profile.`);return}wMove('poker',-CFG.stack);P[0].chips=CFG.stack;S.buy++;G.bust=false;log(`You rebuy for ${nf(CFG.stack)} chips.`)}startHand()}
+// Drops the pending bot delay and plays the rest of the hand at once.
+$('skip').onclick=()=>{if(!G||G.online||G.over)return;G.fast=true;G.hid++;$('skip').hidden=true;step()};
 $('bf').onclick=()=>ON?onAct('fold'):act(0,'fold');
 $('bc').onclick=()=>ON?onAct('call'):act(0,'call');
 $('br').onclick=()=>ON?onAct('raise',+$('amt').value):act(0,'raise',+$('amt').value);
@@ -1255,7 +1288,7 @@ async function enterOnline(room,token,pid,game='poker'){
 function leaveOnline(msg){
   if(!ON)return;const game=ON.game;clearInterval(ON.poll);clearInterval(ON.clock);if(ON.ch&&SBC)SBC.removeChannel(ON.ch);ON=null;
   try{localStorage.removeItem('bs-online')}catch(e){}
-  history.replaceState(null,'',location.pathname);
+  history.replaceState(null,'',location.pathname+(game==='blackjack'?'#blackjack/online':'#poker/online'));
   if(G)G.hid++;G=null;P=null;BJSEL=0;if(game==='blackjack'){BJS={};bjsSave()}
   go(game==='blackjack'?'bjhub':'pokerhub');if(msg)toast(msg);wRefresh();
 }
@@ -1306,6 +1339,18 @@ function show(prev,anim){
     later(()=>{if(ON&&ON.st.handNo===h&&ON.st.phase==='over'){ON.flown=h;flyOut(ws)}},st.show?600:300);
   }
 }
+// Profit and loss per account since the room was created, including people who have left.
+function lbUI(el,st){
+  el.hidden=!st;if(!st)return;
+  const bj=st.game==='blackjack',rows=new Map((st.past||[]).map(x=>[x.name,{...x,gone:true}]));
+  for(const p of st.players){
+    if(p.bot||p.left)continue;
+    const held=p.chips+(bj?p.bet+(st.phase==='playing'||st.phase==='insurance'?p.hands.reduce((a,h)=>a+h.bet,0)+(st.phase==='insurance'?p.ins||0:0):0):st.phase==='playing'&&!p.folded?p.total||0:0);
+    const old=rows.get(p.name);
+    rows.set(p.name,{name:p.name,av:p.av,col:p.col,net:(old?old.net:0)+held-st.settings.stack*(1+(p.rebuys||0))});
+  }
+  el.innerHTML='<h3>Room leaderboard</h3><ol>'+[...rows.values()].sort((a,b)=>b.net-a.net).map((r,i)=>`<li${r.gone?' class="gone"':''}><span>${i+1}</span>${avh(r.av,r.col,'s')}<b>${r.name}${r.gone?' <small>left</small>':''}</b><em>${signed(r.net)}</em></li>`).join('')+'</ol>';
+}
 function onlineUI(){
   const st=ON.st,meP=st.players.find(p=>p.id===ON.pid),host=st.hostId===ON.pid,humans=st.players.filter(p=>!p.bot).length,bots=st.players.length-humans;
   $('cfg').innerHTML=`Room <b class="code">${st.code}</b> · ${humans} player${humans>1?'s':''}${bots?` · ${bots} bot${bots>1?'s':''}`:''}`;
@@ -1317,6 +1362,7 @@ function onlineUI(){
     s.innerHTML=`<span style="flex:1 1 220px">${G.res}</span>${rebuy}<button id="nx">Next hand <span class="clk" id="clk"></span></button>`;
   }else if(!G.wait)s.insertAdjacentHTML('beforeend',' <span class="clk" id="clk"></span>');
   const b=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  lbUI($('lb'),st);
   b('oshare',shareRoom);b('obot',()=>send('add_bot'));b('onobot',()=>send('remove_bot'));b('ostart',()=>send('start'));b('orebuy',()=>send('rebuy'));b('nx',()=>send('next'));
   clockTick();
 }
@@ -1337,8 +1383,8 @@ async function shareRoom(){
   try{await navigator.clipboard.writeText(url);toast('Link copied.')}catch(e){toast(url)}
 }
 async function oRun(btn,f){oerr('');btn.disabled=true;try{await f()}catch(e){oerr(e.message)}finally{btn.disabled=false}}
-$('ocreate').onclick=e=>{const f=new FormData($('setup'));
-  oRun(e.currentTarget,async()=>{const r=await api('create',{game:'poker',dif:f.get('dif'),stack:+f.get('stk'),bots:0});wRefresh();await enterOnline(r.room,r.token,r.playerId,'poker')})};
+$('ocreate').onclick=e=>{const pick=n=>document.querySelector(`input[name=${n}]:checked`).value;
+  oRun(e.currentTarget,async()=>{const r=await api('create',{game:'poker',dif:pick('odif'),stack:+pick('ostk'),bots:0});wRefresh();await enterOnline(r.room,r.token,r.playerId,'poker')})};
 $('ojoin').onclick=()=>joinFlow($('ocode').value);
 $('ocode').addEventListener('keydown',e=>{if(e.key==='Enter')$('ojoin').click()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ON)pull()});
@@ -1603,7 +1649,7 @@ addEventListener('hashchange',pvClose);
 
 // ---------- screens ----------
 const SCREENS=['auth','home','pokerhub','game','bjhub','bj','profile','shop'];
-const ROUTE={'#play':'home','#poker':'pokerhub','#blackjack':'bjhub','#profile':'profile','#shop':'shop'};
+const ROUTE={'#play':'home','#poker':'pokerhub','#poker/offline':'pokerhub','#poker/online':'pokerhub','#blackjack':'bjhub','#blackjack/offline':'bjhub','#blackjack/online':'bjhub','#profile':'profile','#shop':'shop'};
 const seated=()=>!!(ON||(G&&P&&!G.online&&document.body.dataset.screen==='game')||document.body.dataset.screen==='bj');
 function go(sc){
   if(!W.p)sc='auth';
@@ -1611,7 +1657,9 @@ function go(sc){
   document.body.dataset.screen=sc;
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===(sc==='profile'||sc==='shop'?sc:'play')));
   const h=Object.keys(ROUTE).find(k=>ROUTE[k]===sc);
-  if(h&&location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h);
+  if(h&&ROUTE[location.hash]!==sc)history.replaceState(null,'',location.pathname+location.search+h);
+  if(sc==='pokerhub'||sc==='bjhub'){const mode=location.hash.split('/')[1]||'',back=$(sc).querySelector('.back');$(sc).dataset.mode=mode;
+    back.href=mode?h:'#play';back.textContent=mode?'‹ Offline or online':'‹ All games'}
   $('vbare').checked=bareOn();document.body.classList.toggle('bare',bareOn());
   if(sc==='home')homeUI();else if(sc==='profile')profileUI();else if(sc==='shop')shopUI();else if(sc==='pokerhub')pokerHubUI();else if(sc==='bjhub')$('bjerr').textContent='';
   window.scrollTo(0,0);
@@ -1774,7 +1822,7 @@ async function soloLeave(){
     if(!await ask('Leave the table?','You are in the middle of a hand. Your bet on it is lost.','Leave'))return;
     SOLO=null;try{localStorage.removeItem(soloKey())}catch(e){}
   }else SOLO=null;
-  BJS={};bjsSave();go('bjhub');
+  BJS={};bjsSave();history.replaceState(null,'',location.pathname+location.search+'#blackjack/offline');go('bjhub');
 }
 $('bjcreate').onclick=async e=>{
   const btn=e.currentTarget,buyin=+document.querySelector('input[name=bjstk]:checked').value;
@@ -1840,6 +1888,7 @@ function bjDraw(){
   setH($('bjspots'),(others?`<div class="others">${others}</div>`:'')+spot(me,mi));
   if(st.phase==='over'&&!BJSEEN.fx){BJSEEN.fx=1;st.players.forEach(p=>{const k=p.gear&&p.gear.win;
     if(k&&!p.left&&p.hands.length&&BJ.roundStats(p).net>0)setTimeout(()=>winFx(document.querySelector(`#bjspots .spot[data-pid="${p.id}"] .splate`),k),dLate+300)})}
+  lbUI($('bjlb'),on?st:null);
   bjControls(st,on,me,mi);
 }
 function bjControls(st,on,me,mi){

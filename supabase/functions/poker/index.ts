@@ -116,7 +116,7 @@ async function signup(b) {
 }
 // Chips a player has at the table, including what is in play, for when a room closes.
 function chipsHeld(st, p) {
-  if (st.game === "blackjack") return p.chips + p.bet + (st.phase === "playing" || st.phase === "insurance" ? p.hands.reduce((a, h) => a + h.bet, 0) + (p.ins || 0) : 0);
+  if (st.game === "blackjack") return p.chips + p.bet + (st.phase === "playing" || st.phase === "insurance" ? p.hands.reduce((a, h) => a + h.bet, 0) + (st.phase === "insurance" ? p.ins || 0 : 0) : 0);
   return p.chips + (st.phase === "playing" ? p.total || 0 : 0);
 }
 // Rooms idle for 2 days close; everyone's chips go back to their wallets.
@@ -130,6 +130,15 @@ async function cleanup() {
     const uids = d.secret.uids || {};
     for (const p of d.state.players || []) if (uids[p.id] && !p.left) { const v = chipsHeld(d.state, p); if (v > 0) await give(uids[p.id], v); }
   }
+}
+
+// Profit or loss of people who left, kept in the room so its leaderboard still counts them.
+function keepResult(st, p, cashed) {
+  const net = cashed - st.settings.stack * (1 + (p.rebuys || 0));
+  st.past = st.past || [];
+  const old = st.past.find((x) => x.name === p.name);
+  if (old) Object.assign(old, { av: p.av, col: p.col, net: old.net + net });
+  else st.past.push({ name: p.name, av: p.av, col: p.col, net });
 }
 
 // ---------- actions ----------
@@ -230,7 +239,11 @@ async function handle(b, req) {
     const i = await who(st, sec, b.token), me = st.players[i], uid = sec.uids[me.id];
     if (a === "leave") {
       delete sec.tokens[me.id];
-      if (st.game === "blackjack") { fx.pay.push({ uid, amount: BJ.leave(st, sec, i) }); return null; }
+      if (st.game === "blackjack") {
+        const amount = BJ.leave(st, sec, i);
+        keepResult(st, me, amount); fx.pay.push({ uid, amount }); return null;
+      }
+      keepResult(st, me, me.chips);
       if (st.phase === "playing") {
         // Keep the seat until the hand ends so indices (dealer, blinds, turn) stay valid.
         if (inPlay(me)) { if (st.cur === i) act(st, i, "fold"); else { me.folded = true; me.tag = "Fold"; me.tk = "f"; } }

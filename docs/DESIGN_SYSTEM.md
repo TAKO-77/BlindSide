@@ -52,7 +52,7 @@ Chip denominations in stacks: 100 black `#25272B`, 25 green `#1F9A5C`, 5 red `#D
 | Landscape, height ≤ 520px | Phone sideways: table on the left, action panel on the right |
 | ≥ 1100px wide and ≥ 600px high, **Just the table** on | The table fills the window height, with bigger cards and seats; the action panel sits in a sticky column on the right. |
 
-Screens: sign-in, home (two game cards and a room-code box), the poker and blackjack lobbies, the tables, the shop and the profile. The shop shows the spendable winnings, a segmented control of categories and a grid of item cards (two columns on a phone). The top bar has the Play/Shop/Profile tabs and the wallet pill (avatar and balance). The blackjack table is a half-moon felt with the dealer at the top and each player's hands in a row below.
+Screens: sign-in, home (two game cards and a room-code box), the poker and blackjack lobbies (each opens on two cards, Offline and Online; the profile opens from the wallet pill), the tables, the shop and the profile. The shop shows the spendable winnings, a segmented control of categories and a grid of item cards (two columns on a phone). The top bar has the Play/Shop tabs and the wallet pill (avatar and balance). The blackjack table is a half-moon felt with the dealer at the top and each player's hands in a row below.
 
 On a portrait phone at the poker table, a dialog asks to turn the phone, with **Play upright instead**. Fixed UI respects `env(safe-area-inset-*)`.
 
@@ -71,7 +71,7 @@ On a portrait phone at the poker table, a dialog asks to turn the phone, with **
 
 ## 06 Components
 - **Buttons:** 48px high (52px in the phone bar), 12px corners. Fold is outlined, Call is white, Raise is lime, `.prim` is lime, `.ghost` is a lime outline. In the top bar, View and `.ghost` are capsules, and so are the bet-size chips (`.q`).
-- **Segmented controls:** the Play/Profile tabs and Sign in/Create account sit on `--fill`, with the selected segment in `#636366`.
+- **Segmented controls:** the Play/Shop tabs and Sign in/Create account sit on `--fill`, with the selected segment in `#636366`.
 - **Recommended action:** a coloured ring around the matching button and a coloured card in the odds assistant.
 - **Shop art:** SVG files in `assets/shop/` (avatars 200×200, card backs 100×140, chip faces 100×100, table overlays 400×240, effect icons 100×100), replaceable file by file. Rarity colours: grey, blue, purple, gold, red; legendary and mythic get a light sweep in the shop, and legendary and mythic avatars glow.
 - **Avatar:** an emoji on a round coloured background (`.av`, small `.s`, large `.xl`). 16 emoji and 8 colours.
