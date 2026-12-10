@@ -661,7 +661,7 @@ button{border:2px solid var(--edge);border-radius:999px}
 @media(max-width:700px){.bfhist{position:static;justify-self:end;width:170px}}
 @media(orientation:landscape) and (max-height:520px) and (min-width:701px){.bfhist{width:160px}}
 .die3{position:relative}
-.die3::after{content:'';position:absolute;z-index:-1;left:-4%;right:-22%;bottom:-24%;height:55%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.35) 55%,transparent);border-radius:50%}
+.die3::after{content:'';position:absolute;z-index:-1;inset:0;border-radius:12%;transform:rotate(var(--yaw));box-shadow:2px 3px 9px 1px rgba(0,0,0,.8),0 0 14px 4px rgba(255,255,255,.07)}
 .bfcup{position:absolute;left:50%;top:50%;width:calc(var(--die,54px)*1.5);margin:calc(var(--die,54px)*-.87) 0 0 calc(var(--die,54px)*-.75);opacity:0;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}
 .bflay{display:block;width:100%;max-width:640px;margin:0 auto;fill:#fff;text-align:center;font-family:var(--f)}
 .bflay text{text-anchor:middle;pointer-events:none}
@@ -2301,8 +2301,7 @@ const HOUSE={
 let BFSOLO=null,BFD=null,BFCHIP=10,BFLAST=null,BFA=null,BFSEEN={table:'',round:-1},bfTimer=0;
 const bfSum=b=>b.small+b.aces+b.big;
 const chipColor=v=>v>=500?'#8b5cf6':v>=100?'#25272b':v>=25?'#1f9a5c':'#2f6fdb';
-// A die on the table is a cube; REST tilts it so the top and one side show, FACE turns a value to the front.
-const REST='rotateX(-12deg) rotateY(-9deg)';
+// A die is a cube seen from straight above, like the table: only the top face shows at rest. FACE turns a value up.
 const FACE={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
 const turn=n=>`rotateX(${FACE[n][0]}deg) rotateY(${FACE[n][1]}deg)`;
 const PIPS=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
@@ -2312,7 +2311,7 @@ function spot(key,i){
   h=Math.imul(h^h>>>15,2246822519)>>>0;
   return{x:h%17-8,y:(h>>>8)%23-11,yaw:(h>>>16)%51-25};
 }
-const cube=(n,{x,y,yaw})=>`<div class="die3" role="img" aria-label="${n}" data-yaw="${yaw}" style="translate:${x}px ${y}px"><div class="cube" style="transform:${REST} rotateX(0deg) rotateY(0deg) rotateZ(${yaw}deg) ${turn(n)}">${[1,2,3,4,5,6].map(f=>`<div class="face f${f}${f===1?' one':''}">${PIPS[f].map(p=>`<i style="grid-area:${(p/3|0)+1}/${p%3+1}"></i>`).join('')}</div>`).join('')}</div></div>`;
+const cube=(n,{x,y,yaw})=>`<div class="die3" role="img" aria-label="${n}" data-yaw="${yaw}" style="translate:${x}px ${y}px;--yaw:${yaw}deg"><div class="cube" style="transform:rotateX(0deg) rotateY(0deg) rotateZ(${yaw}deg) ${turn(n)}">${[1,2,3,4,5,6].map(f=>`<div class="face f${f}${f===1?' one':''}">${PIPS[f].map(p=>`<i style="grid-area:${(p/3|0)+1}/${p%3+1}"></i>`).join('')}</div>`).join('')}</div></div>`;
 const CUP=`<svg class="bfcup" viewBox="0 0 60 70" aria-hidden="true"><path d="M5 10L13 64Q30 72 47 64L55 10Z" fill="#7a3f1d"/><path d="M9 22Q30 30 51 22L50 30Q30 38 10 30Z" fill="#d9a441"/><path d="M12 54Q30 62 48 54L47 60Q30 68 13 60Z" fill="#d9a441"/><ellipse cx="30" cy="10" rx="25" ry="8" fill="#2b1408" stroke="#d9a441" stroke-width="3"/></svg>`;
 // A cup picks up the dice on the table, shakes them and throws them out again; they settle on the new values.
 function throwDice(box,dice,old){
@@ -2327,7 +2326,7 @@ function throwDice(box,dice,old){
     {transform:at(px,py,'rotate(120deg)'),opacity:1,offset:.78},{transform:at(px,py,'rotate(60deg)'),opacity:0}],{duration:ms,easing:'ease-in-out'});
   els.forEach((el,i)=>{
     const [ox,oy=0]=el.style.translate.split(' ').map(parseFloat),yaw=+el.dataset.yaw;
-    const home=el.offsetLeft+D/2+ox-row.offsetWidth/2,x=px+D*.7-home,had=old?1:0,spin=(a,b,c,n)=>`${REST} rotateX(${a}deg) rotateY(${b}deg) rotateZ(${c+yaw}deg) ${turn(n)}`,was=old?old[i]:dice[i];
+    const home=el.offsetLeft+D/2+ox-row.offsetWidth/2,x=px+D*.7-home,had=old?1:0,spin=(a,b,c,n)=>`rotateX(${a}deg) rotateY(${b}deg) rotateZ(${c+yaw}deg) ${turn(n)}`,was=old?old[i]:dice[i];
     el.animate([
       {transform:at(0,0,'scale(1)'),opacity:had},{transform:at(0,0,'scale(1)'),opacity:had,offset:.16},
       {transform:at(-home,-D*.15-oy,'scale(.25)'),opacity:0,offset:.27},{transform:at(x,py-oy,'scale(.4)'),opacity:0,offset:.55},
