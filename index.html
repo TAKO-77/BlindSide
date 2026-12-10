@@ -28,10 +28,10 @@
 /* VOICE everyday practice, the hush of a card room at night
    IDEA a real felt table with a quiet odds coach under it
    PICTURE the oval table with seats on the rail, live cards and chip stacks
-   COLOUR black room, black felt with a white rail, white cards, turquoise for your turn, signal red and violet card edges
+   COLOUR black room, black felt with a white rail, white cards, lime for your turn, signal red and violet card edges
    TYPE Helvetica (Arial where missing), heavy for headings
    LAYOUT one column: status strip, table, turn bar, odds, history; setup card before the first hand */
-:root{color-scheme:dark;--bg:#000;--pan:#0e0e0e;--pan2:#181818;--line:#3d3d3d;--edge:#fff;--ink:#fff;--mute:#b4b4b4;--fill:rgba(255,255,255,.12);--glass:rgba(14,14,14,.82);--hair:rgba(255,255,255,.16);--f:"Helvetica Neue",Helvetica,Arial,sans-serif;--fd:"Helvetica Neue",Helvetica,Arial,sans-serif;--spring:cubic-bezier(.2,.8,.2,1);--navh:76px;--felt:#151515;--felt2:#000;--wood:#f2f2f2;--trim:#000;--ivory:#fff;--lime:#19d3c5;--red:#fe2f2f;--cw:34px}
+:root{color-scheme:dark;--bg:#000;--pan:#0e0e0e;--pan2:#181818;--line:#3d3d3d;--edge:#fff;--ink:#fff;--mute:#b4b4b4;--fill:rgba(255,255,255,.12);--glass:rgba(14,14,14,.82);--hair:rgba(255,255,255,.16);--f:"Helvetica Neue",Helvetica,Arial,sans-serif;--fd:"Helvetica Neue",Helvetica,Arial,sans-serif;--spring:cubic-bezier(.2,.8,.2,1);--navh:76px;--felt:#151515;--felt2:#000;--wood:#f2f2f2;--trim:#000;--ivory:#fff;--lime:#b7f23f;--onlime:#111;--red:#fe2f2f;--cw:34px}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}
 [hidden]{display:none!important}
@@ -122,8 +122,8 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .seat{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;justify-items:center;z-index:2}
 .hc{display:flex;gap:3px;margin-bottom:-9px;position:relative;z-index:1;min-height:calc(var(--cw)*1.4)}
 .plate{width:104px;background:#1d1e21;border:1.5px solid var(--line);border-radius:6px;padding:15px 6px 4px;text-align:center;transition:border-color .2s}
-.seat.on .plate{border-color:var(--lime);box-shadow:0 0 0 3px rgba(25,211,197,.22)}
-.seat.win .plate{border-color:var(--lime);background:#0b2a28}
+.seat.on .plate{border-color:var(--lime);box-shadow:0 0 0 3px rgba(183,242,63,.22)}
+.seat.win .plate{border-color:#b7f23f;background:#22301a}
 .seat.fold{opacity:.45}
 .nm{font:700 15px var(--fd);display:flex;justify-content:center;gap:6px;align-items:center;white-space:nowrap}
 .ch{font-size:14px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -131,7 +131,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .pos.d{display:inline-grid;place-items:center;width:19px;height:19px;border:0;border-radius:50%;background:#fff;color:#111;padding:0;font-size:11px}
 .tag{margin-top:4px;font:700 11px var(--f);background:#f3f3f4;color:#111;border-radius:4px;padding:1px 7px;white-space:nowrap;min-height:18px}
 .tag:empty{visibility:hidden}
-.tag.f{background:#3a3c42;color:#cfd0d4}.tag.r{background:#c4161c;color:#fff}.tag.w{background:var(--lime);color:#111}
+.tag.f{background:#3a3c42;color:#cfd0d4}.tag.r{background:#c4161c;color:#fff}.tag.w{background:#b7f23f;color:#111}
 .seat.me{--cw:60px}.seat.me .plate{width:150px;padding-top:18px}.seat.me .hc{margin-bottom:-12px}
 .many .plate{width:92px}
 .bt{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:1;display:flex;align-items:flex-end;gap:6px}
@@ -182,8 +182,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible,.opt:focus-within
 button:disabled{opacity:.35;cursor:not-allowed}
 .q{min-height:34px;padding:0 10px;font-size:13px;background:var(--pan2);border-color:var(--line)}
 .q.sel{border-color:var(--lime);color:var(--lime)}
-#bf{background:transparent;border-color:#4a4d55}#bc{background:#fff;color:#111}#br{background:var(--lime);color:#111}
-#nx{background:var(--lime);color:#111}
+#bf{background:transparent;border-color:#4a4d55}#bc{background:#fff;color:#111}#br{background:var(--lime);color:var(--onlime)}
+#nx{background:var(--lime);color:var(--onlime)}
 .keys{grid-column:1/-1;font-size:13px;color:var(--mute)}
 .sub{color:var(--mute);margin:2px 0 14px;font-size:14px}
 .wtl{display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:end;gap:10px}
@@ -223,7 +223,7 @@ legend span{font-weight:500;color:var(--mute)}
 .nums .opt{padding:0;min-width:46px;min-height:46px;display:grid;place-items:center;font-weight:700}
 .nums.wide .opt{min-width:90px}
 .go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
-#take{background:var(--lime);color:#111}
+#take{background:var(--lime);color:var(--onlime)}
 dl{margin:10px 0 0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0;color:var(--mute)}
 @media(max-width:760px){.turn{grid-template-columns:minmax(0,1fr)}.stats div{justify-items:start}}
 #mini,#mycards{display:none}
@@ -277,7 +277,7 @@ nav{padding-top:max(14px,env(safe-area-inset-top,0px));padding-left:max(16px,env
 .code{color:var(--lime);letter-spacing:.08em}
 .clk{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px;font-weight:600}
 .lobby{flex:1}.lobby p{margin:0}.lobby .go{margin-top:12px}
-.prim{background:var(--lime);color:#111214}
+.prim{background:var(--lime);color:var(--onlime)}
 /* Phone held sideways: table on the left, controls on the right. */
 @media(orientation:landscape) and (max-height:520px){
 nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-area-inset-left,0px))}
@@ -376,7 +376,7 @@ body[data-screen=bj] #lodds,body[data-screen=bj] #lstudy{display:none}
 #bj.no-cheat .bjhelp{display:none}
 @media(min-width:1200px){#bj.no-cheat{grid-template-columns:minmax(0,900px)}}
 body:not([data-screen=game]):not([data-screen=bj]) #newt{display:none}
-body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .tabs,body[data-screen=auth] .wal{display:none}
+body[data-screen=game] .tabs,body[data-screen=bj] .tabs,body[data-screen=auth] .tabs,body[data-screen=auth] .wal,body[data-screen=game] .shopbtn,body[data-screen=bj] .shopbtn,body[data-screen=auth] .shopbtn{display:none}
 /* Narrow phones at a table: logo only, so the wallet, View and Leave table fit on one line. */
 @media(max-width:420px){body[data-screen=game] .brand span,body[data-screen=bj] .brand span{display:none}#newt{white-space:nowrap}}
 a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12px;color:var(--mute);text-decoration:none;font-weight:600}
@@ -394,7 +394,7 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .gart{display:flex;align-items:center;gap:6px;--cw:56px;height:100px}
 .gart .card:nth-child(1){transform:rotate(-8deg)}.gart .card:nth-child(2){transform:rotate(6deg) translateY(4px)}
 .gart .stk{margin-left:14px}
-.go2{margin-top:6px;justify-self:start;background:var(--lime);color:#111;font-weight:700;border-radius:8px;padding:10px 16px}
+.go2{margin-top:6px;justify-self:start;background:var(--lime);color:var(--onlime);font-weight:700;border-radius:8px;padding:10px 16px}
 .joinrow{display:flex;flex-wrap:wrap;align-items:end;gap:10px}.joinrow .fld{margin:0}
 /* sign in */
 .authtabs{display:flex;gap:6px;margin:16px 0 4px}.authtabs button{flex:1;min-height:42px;background:var(--pan2);border:1px solid var(--line)}
@@ -423,7 +423,6 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .shsum{display:flex;align-items:center;gap:14px;margin-left:auto}
 .shsum div{text-align:right}.shsum span{font-size:12px;color:var(--mute);font-weight:600}
 .shsum b{display:block;font:800 30px var(--fd);line-height:1.05;font-variant-numeric:tabular-nums}
-.shx{width:40px;min-height:40px;height:40px;padding:0;border-radius:50%;font-size:20px}
 .shtabs{margin:0;overflow-x:auto;scrollbar-width:none}.shtabs::-webkit-scrollbar{display:none}
 .shtabs button{flex:1 0 auto;white-space:nowrap;padding:0 14px}
 .shfil{display:flex;flex-wrap:wrap;gap:6px}
@@ -432,14 +431,12 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .r-common{--rc:#9a9aa2}.r-rare{--rc:#409cff}.r-epic{--rc:#bf5af2}.r-legendary{--rc:#f2bf4a}.r-mythic{--rc:#ff453a}
 .shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
 .shopit{display:grid;gap:6px;align-content:start;text-align:center;background:var(--pan);border:1px solid color-mix(in srgb,var(--rc,#555) 45%,transparent);border-radius:18px;padding:12px}
-.shopit.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
 .shopit b{font-size:15px}.shopit .small{margin:0}
 .shopit button.act{min-height:40px;margin-top:4px}
 .shbadge{justify-self:center;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rc);border:1px solid var(--rc);border-radius:999px;padding:1px 9px}
 .shpv{position:relative;width:100%;min-height:0;height:112px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc,#555) 30%,#141416),#101012 75%);--cw:46px}
 .shpv .card:nth-child(1){transform:rotate(-8deg)}.shpv .card:nth-child(2){transform:rotate(6deg) translateY(4px)}
 .shpv>img{width:78px;height:78px}
-.shpv .on-tag{position:absolute;top:6px;right:6px;font-size:11px;font-weight:800;background:var(--lime);color:#111;border-radius:999px;padding:1px 7px}
 .r-mythic .shpv::after,.r-legendary .shpv::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%) 0 0/300% 100%;animation:sweep 3.4s linear infinite;pointer-events:none}
 @keyframes sweep{from{background-position:120% 0}to{background-position:-60% 0}}
 .shfelt{position:relative;width:150px;height:84px;border-radius:999px;border:7px solid var(--wd);box-shadow:inset 0 0 0 2px var(--tm);background:var(--img) center/cover,radial-gradient(ellipse at 50% 42%,var(--a),var(--b) 78%);display:flex;align-items:center;justify-content:center;gap:4px;--cw:22px}
@@ -514,13 +511,13 @@ body.offline:is([data-screen=auth],[data-screen=home],[data-screen=pokerhub],[da
 .spot.gone{opacity:.45}
 .hands{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px}
 .bh{display:grid;justify-items:center;gap:4px;padding:6px;border-radius:10px;border:2px solid transparent;min-width:calc(var(--cw)*1.6)}
-.bh.on{border-color:var(--lime);box-shadow:0 0 0 3px rgba(25,211,197,.22)}
+.bh.on{border-color:var(--lime);box-shadow:0 0 0 3px rgba(183,242,63,.22)}
 .bh.empty{min-height:24px;font-size:12px;color:#d6d6da}
 .cards{display:flex;min-height:calc(var(--cw)*1.4)}
 .cards .card+.card{margin-left:calc(var(--cw)*-.42)}
 .val{font:800 13px var(--fd);background:rgba(0,0,0,.45);border-radius:99px;padding:1px 9px;white-space:nowrap}
 .res{font:700 11px var(--f);border-radius:4px;padding:1px 7px;background:#3a3c42;color:#e3e4e6;white-space:nowrap}
-.res.win{background:var(--lime);color:#111}.res.bj{background:#ffd60a;color:#111}.res.push{background:#f3f3f4;color:#111}.res.lose,.res.bust,.res.surrender{background:#3a3c42;color:#cfd0d4}
+.res.win{background:#b7f23f;color:#111}.res.bj{background:#ffd60a;color:#111}.res.push{background:#f3f3f4;color:#111}.res.lose,.res.bust,.res.surrender{background:#3a3c42;color:#cfd0d4}
 .bjsub{display:flex;gap:8px;margin-top:8px}.bjsub button{flex:1 1 0;min-height:40px;font-size:14px}
 #bjsur{background:transparent;border-color:#e57373;color:#f2a5a5}#bjins{background:#ffd60a;color:#111}#bjnoins{background:#3a3a3c;border-color:#4a4d55}
 .betstk{display:flex;align-items:flex-end;gap:4px}
@@ -618,9 +615,36 @@ button{border:2px solid var(--edge);border-radius:999px}
 .prim,.go2,:where(#br,#bc,#nx,#take,#bjhit,#bjstand){box-shadow:0 3px 0 #666}
 .go2{border:2px solid var(--edge);border-radius:999px}
 .pan,.cheat{background:var(--pan);border:2px solid var(--edge);border-radius:16px}
-.gcard,.gcard.bjc{background:var(--pan);border:2px solid #fe2f2f;border-radius:16px}
-.gcard.bjc{border-color:#7333f1}
-@media(hover:hover){.gcard.bjc:hover{border-color:var(--lime)}}
+/* Menus are flat: choices are rows split by a hairline, not boxes. */
+.gcard,.gcard.bjc{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-content:center;align-items:center;min-height:0;padding:18px 0;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
+.gcard:has(.gart){grid-template-columns:auto minmax(0,1fr) auto}
+.gcard .gart{grid-column:1;grid-row:1/span 2;height:auto;--cw:36px}.gart .stk{margin-left:4px}
+.gcard h3,.gcard p{grid-column:1}.gcard:has(.gart) :is(h3,p){grid-column:2}
+.gcard h3{font-size:20px}.gcard p{font-size:14px;line-height:1.4}
+.gcard .go2{display:none}
+.gcard::after{content:"›";content:"›"/"";grid-column:-2;grid-row:1/span 2;font-size:32px;line-height:1;color:#fe2f2f}
+.gcard.bjc::after{color:#a77bff}
+@media(hover:hover){.gcard:hover{transform:none}.gcard:hover h3{color:var(--lime)}}
+.games{gap:0 32px}
+body:not([data-screen=game],[data-screen=bj]) .pan{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0}
+body:not([data-screen=game],[data-screen=bj]) :is(.prof,.hg,#hgbody){gap:0}
+.kv{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px 16px}.kv div{background:none;border:0;padding:0}
+.opt{padding:10px 12px}.nums .opt{padding:0}
+.joinrow{flex-wrap:nowrap}.joinrow .fld{flex:1;min-width:0}.joinrow .fld input{width:100%;max-width:none}
+/* Top bar: plain text sections, the current one underlined. */
+.tabs{background:none;border:0;padding:0;gap:6px}
+.tabs a{border-bottom:3px solid transparent;border-top:3px solid transparent;border-radius:0;white-space:nowrap}
+.tabs a.on{background:none;border-bottom-color:var(--lime);color:var(--ink);box-shadow:none}
+@media(max-width:440px){nav .tabs{gap:4px}nav .tabs a{padding:0 9px}}
+.shopbtn{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;color:var(--ink)}.shopbtn[hidden]{display:none}
+.shopbtn.on{color:var(--lime)}
+@media(pointer:coarse) and (min-height:521px){.shopbtn{width:44px;height:44px}}
+/* Looks owned, picked on the profile. */
+.looks h4{margin:14px 0 8px;font-size:13px;color:var(--mute)}
+.lookrow{display:flex;flex-wrap:wrap;gap:8px}
+.lookrow button{display:grid;justify-items:center;align-content:start;gap:6px;width:132px;padding:8px;border:1.5px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:13px}
+.lookrow button[aria-pressed=true]{border-color:var(--lime)}
+.lookrow .shpv{height:84px;--cw:34px;cursor:inherit}.lookrow .shpv .shfelt{width:100px;height:60px;border-width:6px;--cw:18px}
 .dlg{background:rgba(14,14,14,.95);border:2px solid var(--edge)}
 .plate{background:rgba(14,14,14,.94)}
 .card{box-shadow:0 2px 0 #999,0 4px 10px rgba(0,0,0,.45)}
@@ -630,9 +654,8 @@ button{border:2px solid var(--edge);border-radius:999px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Finger-sized controls. A phone held sideways keeps the compact ones so the table fits. */
 @media(pointer:coarse) and (min-height:521px){
-.q,.shfil button,.shx,.bjsub button,.view summary,nav .ghost,.tabs a,.wal,a.back,.authtabs button{min-height:44px}
+.q,.shfil button,.bjsub button,.view summary,nav .ghost,.tabs a,.wal,a.back,.authtabs button{min-height:44px}
 .colpick button{width:44px;height:44px}
-.shx{width:44px;height:44px}
 }
 /* The sideways phone keeps every pixel of height for the table. */
 @media(orientation:landscape) and (max-height:520px){nav{position:relative}}
@@ -664,8 +687,8 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </div>
 <nav>
 <a class="brand" href="#play" aria-label="BlindSide home"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#d8323a"/><circle cx="15" cy="15" r="11.5" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/><circle cx="15" cy="15" r="7" fill="#fbf9f4"/><path d="M15 10.5c2 2.2 4 3.3 4 5.1a2 2 0 0 1-3.4 1.4l.6 2.3h-2.4l.6-2.3A2 2 0 0 1 11 15.6c0-1.8 2-2.9 4-5.1z" fill="#16181c"/></svg><span>BlindSide</span></a>
-<div class="tabs" id="tabs"><a href="#play" data-tab="play">Play</a><a href="#shop" data-tab="shop">Shop</a><a href="#homegame" data-tab="homegame">Home game</a></div>
-<div class="navr"><a class="wal" id="wal" href="#profile" aria-label="Your profile and wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog" id="lodds"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog" id="lstudy"><input type="checkbox" id="study"> Show bot cards</label></div></details><button class="ghost" id="newt">Leave table</button></div>
+<div class="tabs" id="tabs"><a href="#play" data-tab="play">Play</a><a href="#homegame" data-tab="homegame">Home game</a></div>
+<div class="navr"><a class="shopbtn" id="shopbtn" href="#shop" aria-label="Shop" title="Shop" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></a><a class="wal" id="wal" href="#profile" aria-label="Your profile and wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog" id="lodds"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog" id="lstudy"><input type="checkbox" id="study"> Show bot cards</label></div></details><button class="ghost" id="newt">Leave table</button></div>
 </nav>
 
 <main class="wrap">
@@ -700,7 +723,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="pan profhead" id="pfhead"></div>
 <div class="pan balbox" id="pfbal"></div>
 <div class="pgrid"><div class="pan"><h3>Texas Hold'em Poker</h3><dl class="kv" id="pfpk"></dl></div><div class="pan"><h3>Blackjack</h3><dl class="kv" id="pfbj"></dl></div></div>
-<div class="pan"><h3>Avatar</h3><div class="avpick" id="pfav"></div><div class="colpick" id="pfcol"></div><p class="small"><a href="#shop">More avatars, card backs, chips, tables and win effects in the shop.</a></p><label class="tog"><input type="checkbox" id="fxon"> Show win effects at the table</label></div>
+<div class="pan"><h3>Your looks</h3><div class="avpick" id="pfav"></div><div class="colpick" id="pfcol"></div><div class="looks" id="pflooks"></div><p class="small"><a href="#shop">Get more looks in the shop.</a></p><label class="tog"><input type="checkbox" id="fxon"> Show win effects at the table</label></div>
 <div class="pan"><div class="go" style="margin:0"><button type="button" class="ghost" id="signout">Sign out</button><span class="small" id="pfsync"></span></div></div>
 </section>
 
@@ -1492,7 +1515,7 @@ const avFace=av=>{if(av[0]!=='*')return av;const x=avItem(av);return x?`<img src
 const avName=av=>av[0]==='*'?(avItem(av)||{name:'Shop avatar'}).name:av;
 const avh=(av,col,c='')=>av?`<span class="av ${c}${avItem(av)?' r-'+avItem(av).rarity:''}" style="--c:${col||'#3a3a3c'}" aria-hidden="true">${avFace(av)}</span>`:'';
 function wUI(){
-  $('wal').hidden=!W.p;
+  $('wal').hidden=$('shopbtn').hidden=!W.p;
   if(W.p)$('wal').innerHTML=avh(W.p.avatar,W.p.color)+`<b>${nf(bal())}</b>`;
   const sc=document.body.dataset.screen;
   tableApply();
@@ -1593,26 +1616,17 @@ function itemArt(x,big){
 }
 const setArt=b=>`<span class="shset">${setItems(b).map(x=>`<img src="${x.art}" alt="${x.name}" class="${x.cat==='av'?'av-i':x.cat==='table'?'tb-i':''}">`).join('')}</span>`;
 const price=v=>v?`${nf(v)} chips`:'Free';
-// The one button that fits the item's state: buy, equip, unequip, or not enough winnings.
-function itemBtn(x){
-  if(inUse(x))return x.price?`<button type="button" class="act ghost" data-off="${x.id}">Unequip</button>`:'<button type="button" class="act ghost" disabled>Equipped</button>';
-  if(owns(x))return`<button type="button" class="act ghost" data-use="${x.id}">Equip</button>`;
-  const need=x.price-spendable();
-  return need<=0?`<button type="button" class="act prim" data-buy="${x.id}">Buy · ${nf(x.price)}</button>`:`<button type="button" class="act" disabled>${nf(need)} more needed</button>`;
-}
-function setBtn(b){
-  const left=setItems(b).filter(x=>!owns(x));
-  if(!left.length)return setItems(b).every(inUse)?'<button type="button" class="act ghost" disabled>Equipped</button>':`<button type="button" class="act ghost" data-use="${b.id}">Equip all</button>`;
-  const cost=setPrice(b),need=cost-spendable();
-  return need<=0?`<button type="button" class="act prim" data-buy="${b.id}">Buy · ${nf(cost)}</button>`:`<button type="button" class="act" disabled>${nf(need)} more needed</button>`;
-}
+// The one button that fits the item's state: buy, owned, or not enough winnings. Looks are picked on the profile.
+const OWNED='<button type="button" class="act ghost" disabled>Owned</button>';
+const buyBtn=(id,cost)=>cost<=spendable()?`<button type="button" class="act prim" data-buy="${id}">Buy · ${nf(cost)}</button>`:`<button type="button" class="act" disabled>${nf(cost-spendable())} more needed</button>`;
+const itemBtn=x=>owns(x)?OWNED:buyBtn(x.id,x.price);
+const setBtn=b=>setItems(b).every(owns)?OWNED:buyBtn(b.id,setPrice(b));
 function itemCard(x){
-  const use=inUse(x);
-  return`<div class="shopit r-${x.rarity}${use?' on':''}"><button type="button" class="shpv" data-see="${x.id}" aria-label="Preview ${x.name}">${itemArt(x)}${use?'<span class="on-tag">EQUIPPED</span>':''}</button><b>${x.name}</b><span class="shbadge">${rarityName(x.rarity)}</span><span class="small">${price(x.price)}${x.price&&owns(x)?' · owned':''}</span>${itemBtn(x)}</div>`;
+  return`<div class="shopit r-${x.rarity}"><button type="button" class="shpv" data-see="${x.id}" aria-label="Preview ${x.name}">${itemArt(x)}</button><b>${x.name}</b><span class="shbadge">${rarityName(x.rarity)}</span><span class="small">${price(x.price)}${x.price&&owns(x)?' · owned':''}</span>${itemBtn(x)}</div>`;
 }
 function setCard(b){
   const left=setItems(b).filter(x=>!owns(x)),full=setItems(b).reduce((a,x)=>a+x.price,0);
-  return`<div class="shopit r-legendary${setItems(b).every(inUse)?' on':''}"><button type="button" class="shpv" data-see="${b.id}" aria-label="Preview ${b.name}">${setArt(b)}</button><b>${b.name}</b><span class="shbadge">Collection</span><span class="small">${left.length?`${nf(setPrice(b))} chips · <s>${nf(full)}</s>`:'Owned'}</span>${setBtn(b)}</div>`;
+  return`<div class="shopit r-legendary"><button type="button" class="shpv" data-see="${b.id}" aria-label="Preview ${b.name}">${setArt(b)}</button><b>${b.name}</b><span class="shbadge">Collection</span><span class="small">${left.length?`${nf(setPrice(b))} chips · <s>${nf(full)}</s>`:'Owned'}</span>${setBtn(b)}</div>`;
 }
 function shopList(){
   const mine=b=>setItems(b).every(owns);
@@ -1621,8 +1635,7 @@ function shopList(){
 }
 function shopUI(){
   if(!W.p)return;
-  $('shsum').innerHTML=`<div><span>Wallet ${nf(bal())} · you can spend</span><b>${nf(spendable())}</b></div><button type="button" class="shx" id="shx" aria-label="Close the shop">✕</button>`;
-  $('shx').onclick=()=>{location.hash='#play'};
+  $('shsum').innerHTML=`<div><span>Wallet ${nf(bal())} · you can spend</span><b>${nf(spendable())}</b></div>`;
   $('shtabs').innerHTML=SHOP_CATS.map(([k,t])=>`<button type="button" role="tab" aria-selected="${k===SHTAB}" class="${k===SHTAB?'on':''}" data-k="${k}">${t}</button>`).join('');
   $('shfil').innerHTML=(SHTAB==='set'?'':RARITY.map(([k,t])=>`<button type="button" class="r-${k}" data-r="${k}" aria-pressed="${SHRAR.has(k)}">${t}</button>`).join(''))
     +`<button type="button" data-owned="1" aria-pressed="${SHOWNED}">Owned only</button>`;
@@ -1651,14 +1664,12 @@ function pvClose(){if(!PVID)return;PVID=null;$('pvm').hidden=true;document.query
 
 // ----- buying and equipping -----
 const netMsg=(m,fallback)=>/fetch|network/i.test(m)?fallback:m;
-// Avatars are a profile field, the other slots go through shop_equip. off puts the free default back.
-async function shopEquip(x,off){
+// Avatars are a profile field, the other slots go through shop_equip. A free default clears the slot.
+async function shopEquip(x){
   const c=await sbc();let r;
   if(x.cat==='av'){
-    let free=null;try{free=localStorage.getItem('bs-av-free')}catch(e){}
-    if(!off&&W.p.avatar[0]!=='*')try{localStorage.setItem('bs-av-free',W.p.avatar)}catch(e){}
-    r=await c.from('profiles').update({avatar:off?(AVS.includes(free)?free:AVS[0]):itemName(x)}).eq('id',W.p.id).select().single();
-  }else r=await c.rpc('shop_equip',{p_kind:x.cat,p_name:off||!x.price?null:itemName(x)});
+    r=await c.from('profiles').update({avatar:itemName(x)}).eq('id',W.p.id).select().single();
+  }else r=await c.rpc('shop_equip',{p_kind:x.cat,p_name:!x.price?null:itemName(x)});
   if(r.error)throw new Error(netMsg(r.error.message,'Could not save. Check your connection.'));
   W.p=r.data;wSave();wUI();
 }
@@ -1674,17 +1685,14 @@ async function shopBuy(id,btn){
     const c=await sbc(),{data,error}=set?await c.rpc('shop_buy_bundle',{p_bundle:id}):await c.rpc('shop_buy',{p_item:id});
     if(error)throw new Error(netMsg(error.message,'Could not buy. Check your connection.'));
     W.p=data;wSave();wUI();
-    try{await shopEquipAll(set?setItems(set):[x]);toast(`${x.name} is yours and equipped.`)}catch(e){toast(`${x.name} is yours. Tap Equip to put it on.`)}
+    try{await shopEquipAll(set?setItems(set):[x]);toast(`${x.name} is yours and equipped.`)}catch(e){toast(`${x.name} is yours. Pick it on your profile.`)}
   }catch(e){toast(e.message||'Could not buy. Check your connection.')}
   finally{shopUI()}
 }
 function shopClick(e){
   const see=e.target.closest('[data-see]');if(see){pvOpen(see.dataset.see);return}
   const b=e.target.closest('button.act');if(!b||b.disabled)return;
-  const{buy,use,off}=b.dataset;
-  if(buy){shopBuy(buy,b);return}
-  b.disabled=true;
-  (off?shopEquip(ITEM[off],true):SET[use]?shopEquipAll(setItems(SET[use])):shopEquip(ITEM[use])).catch(x=>toast(x.message)).finally(shopUI);
+  shopBuy(b.dataset.buy,b);
 }
 $('shgrid').onclick=shopClick;
 $('pvm').onclick=e=>{if(e.target===$('pvm'))pvClose();else shopClick(e)};
@@ -1829,6 +1837,7 @@ function go(sc){
   SCREENS.forEach(id=>{$(id).hidden=id!==sc});
   document.body.dataset.screen=sc;
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===(['profile','shop','homegame'].includes(sc)?sc:'play')));
+  $('shopbtn').classList.toggle('on',sc==='shop');
   const h=Object.keys(ROUTE).find(k=>ROUTE[k]===sc);
   if(h&&ROUTE[location.hash]!==sc)history.replaceState(null,'',location.pathname+location.search+h);
   if(sc==='pokerhub'||sc==='bjhub'){const mode=location.hash.split('/')[1]||'',back=$(sc).querySelector('.back');$(sc).dataset.mode=mode;
@@ -1903,6 +1912,10 @@ function profileUI(){
   $('pfpk').innerHTML=kv([['Hands played',nf(pk.hands||0)],['Hands won',nf(pk.won||0)],['Win rate',rate(pk.won,pk.hands)],['Net chips',signed(pk.net)],['Biggest win',nf(pk.best||0)]]);
   $('pfbj').innerHTML=kv([['Hands played',nf(bj.hands||0)],['Won',nf(bj.won||0)],['Lost',nf(bj.lost||0)],['Pushes',nf(bj.push||0)],['Blackjacks',nf(bj.blackjacks||0)],['Win rate',rate(bj.won,bj.hands)],['Net chips',signed(bj.net)],['Best round',nf(bj.best||0)]]);
   $('fxon').checked=fxOn();
+  $('pflooks').innerHTML=SHOP_CATS.filter(([k])=>SLOT_DEFAULT[k]).map(([k,t])=>{
+    const mine=ITEMS.filter(x=>x.cat===k&&owns(x));
+    return mine.length?`<h4>${t}</h4><div class="lookrow">${mine.map(x=>`<button type="button" class="r-${x.rarity}" data-use="${x.id}" aria-pressed="${inUse(x)}"><span class="shpv">${itemArt(x)}</span>${x.name}</button>`).join('')}</div>`:'';
+  }).join('');
   $('pfsync').textContent=Object.keys(W.pend).length?'Some results are waiting to sync.':'';
   PFP.av=p.avatar;PFP.col=p.color;
   pickers($('pfav'),$('pfcol'),PFP,async()=>{
@@ -1917,6 +1930,9 @@ function profileUI(){
     catch(e){toast(/online tables/.test(e.message)?e.message:'Could not refill. Check your connection.');profileUI()}
   };
 }
+$('pflooks').onclick=e=>{const b=e.target.closest('[data-use]');if(!b||b.getAttribute('aria-pressed')==='true')return;
+  const box=$('pflooks');if(box.inert)return;box.inert=true;
+  shopEquip(ITEM[b.dataset.use]).catch(x=>{toast(x.message);profileUI()}).finally(()=>{box.inert=false})};
 $('fxon').onchange=e=>{try{localStorage.setItem('bs-fx',e.target.checked?'on':'off')}catch(x){}};
 $('signout').onclick=async()=>{
   if(Object.keys(W.pend).length){await wFlush();if(Object.keys(W.pend).length&&!await ask('Sign out?','Some results have not synced yet because you are offline. They will sync next time you sign in on this device.','Sign out'))return}
