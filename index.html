@@ -820,10 +820,29 @@ body.bare #game .acts button{white-space:nowrap;font-size:15px;padding:0 4px}
 html.tv body{--z:1.2;zoom:var(--z)}
 html.tv body:is([data-screen=game],[data-screen=bj],[data-screen=bank]){--z:1.1}
 html.tv body[data-screen=pokerhub]{--z:1.1}
-html.tv .nm{font-size:16px}html.tv .ch{font-size:15px}html.tv body.bare #game .tw{height:calc(100dvh / var(--z) - 215px)}
-/* One row of bet sizes leaves the table that much taller. */
-html.tv body:not(.bare) #game.layout:not(.no-odds){grid-template-columns:270px minmax(0,1fr)}
+html.tv .nm{font-size:16px}html.tv .ch{font-size:15px}
+/* The poker table on a TV: it takes the whole screen height, with the actions and the odds in a column beside it. */
+html.tv body[data-screen=game] nav{padding-top:4px;padding-bottom:4px}
+html.tv body #game.layout.layout{max-width:none;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"tw act" "tw coach" "lb lb" "c c";grid-template-rows:auto minmax(0,1fr);align-items:start;column-gap:20px}
+html.tv #game .gcol{display:contents}
+html.tv #game .lcol{display:block;grid-area:coach;position:static;height:0;min-height:100%;overflow-y:auto}
+html.tv #game.layout.no-odds .lcol{display:none}
+html.tv #game .cheat{grid-area:c;position:static}
+html.tv #game #lb{grid-area:lb}
+/* Hand number and stats are dropped; an online room keeps its code in a corner of the table. */
+html.tv #game .bar1{grid-area:tw;justify-self:start;z-index:3;margin:6px 0 0}
+html.tv #game .bar1:not(:has(.code)),html.tv #game :is(#hno,.stats){display:none}
+html.tv body #game .tw{grid-area:tw;height:calc(100dvh / var(--z) - 82px);min-height:0;margin:14px 0 0;--cw:38px}
+html.tv #game .felt{inset:42px 24px 70px;border-width:14px}
+html.tv #game .seat.me{--cw:58px;top:auto;bottom:0;transform:translateX(-50%)}
+html.tv #game .seat.me .plate{width:176px;padding-top:16px}html.tv #game .seat.me .hc{margin-bottom:-12px}
+html.tv #game .plate{width:124px}
+html.tv #game .board{gap:6px}html.tv #game .board .card{--cw:58px}
+html.tv #game #act{grid-area:act;position:static;margin:4px 0 12px;padding:12px;max-height:none}
+html.tv #game .turn{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+html.tv #game .acts{flex-wrap:nowrap}html.tv #game .acts button{flex:1 1 0;padding:0 4px;white-space:nowrap;font-size:15px}
 html.tv #game .q{padding:0 7px;font-size:13px}html.tv #game .sz .row{gap:4px;flex-wrap:nowrap}
+html.tv #game :is(.keys,.rhint){display:none}
 </style>
 </head>
 <body>
