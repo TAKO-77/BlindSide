@@ -39,6 +39,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);lette
 h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 h2{font-size:22px}
 h3{font-size:17px}
+/* Large screens and TVs: the whole page grows. Heights given in viewport units divide by --z so they still fit. */
+:root{--z:1}
+@media(min-width:1800px) and (min-height:940px){:root{--z:1.2}}
+@media(min-width:2400px) and (min-height:1250px){:root{--z:1.5}}
+@media(min-width:3400px) and (min-height:1850px){:root{--z:2.2}}
+html{zoom:var(--z)}
+/* The poker table gives up some height there, so the betting buttons stay on screen. */
+@media(min-width:1800px) and (min-height:940px){body:not(.bare) #game .tw{height:max(380px,calc(100dvh / var(--z) - 450px))}}
 .wrap{max-width:1800px;margin:0 auto;padding:0 max(16px,3vw)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "l" "c";gap:0 24px;max-width:900px;margin:0 auto}
 .gcol{grid-area:g;min-width:0}.lcol{grid-area:l}
@@ -52,9 +60,9 @@ h3{font-size:17px}
 body.bare #game.layout,body.bare #bj.bjl,body.bare #bank.bjl{max-width:1800px;grid-template-columns:minmax(0,1fr)}
 body.bare .gcol,body.bare .bjcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,380px);grid-template-areas:"bar act" "tw act";column-gap:24px;align-items:start}
 body.bare .gcol .bar1,body.bare .bjcol .bar1{grid-area:bar}
-body.bare .tw,body.bare .tw.many{grid-area:tw;height:max(560px,calc(100dvh - var(--navh) - 130px));--cw:44px}
-body.bare .bjfelt{grid-area:tw;min-height:max(440px,calc(100dvh - var(--navh) - 130px))}
-body.bare #act,body.bare :is(#bjact,#bfact){grid-area:act;position:sticky;top:calc(var(--navh) + 16px);margin-top:20px;max-height:calc(100dvh - var(--navh) - 32px);overflow-y:auto}
+body.bare .tw,body.bare .tw.many{grid-area:tw;height:max(560px,calc(100dvh / var(--z) - var(--navh) - 130px));--cw:44px}
+body.bare .bjfelt{grid-area:tw;min-height:max(440px,calc(100dvh / var(--z) - var(--navh) - 130px))}
+body.bare #act,body.bare :is(#bjact,#bfact){grid-area:act;position:sticky;top:calc(var(--navh) + 16px);margin-top:20px;max-height:calc(100dvh / var(--z) - var(--navh) - 32px);overflow-y:auto}
 body.bare .turn{display:flex;flex-direction:column;align-items:stretch;gap:12px}
 body.bare .acts{flex-wrap:nowrap}body.bare .acts button{flex:1 1 0;padding:0 8px}
 body.bare .felt{inset:56px 40px 72px;border-width:18px}
@@ -418,7 +426,7 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .profhead{display:flex;gap:18px;align-items:center}
 .avedit{position:relative;flex:none;padding:0;min-height:0;border:0;border-radius:50%;background:none;box-shadow:none;display:flex}
 .avedit i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--onlime);font-style:normal;font-size:13px}
-.dlg.avd{max-height:92dvh;overflow:auto}
+.dlg.avd{max-height:calc(92dvh / var(--z));overflow:auto}
 .profhead h2{font-size:30px}.profhead p{margin:4px 0 0}
 .balbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .balbox span{font-size:13px;color:var(--mute);font-weight:600}
@@ -461,7 +469,7 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .shfelt{position:relative;width:150px;height:84px;border-radius:999px;border:7px solid var(--wd);box-shadow:inset 0 0 0 2px var(--tm);background:var(--img) center/cover,radial-gradient(ellipse at 50% 42%,var(--a),var(--b) 78%);display:flex;align-items:center;justify-content:center;gap:4px;--cw:22px}
 .shset{display:grid;grid-template-columns:repeat(5,auto);align-items:center;justify-content:center;gap:8px}
 .shset img{width:30px;height:30px;object-fit:contain}.shset img.av-i{border-radius:50%}.shset img.tb-i{width:40px;object-fit:cover;border-radius:999px;background:#17452f}
-.dlg.pvd{width:min(420px,100%);text-align:center;display:grid;gap:8px;justify-items:center;max-height:92dvh;overflow:auto}
+.dlg.pvd{width:min(420px,100%);text-align:center;display:grid;gap:8px;justify-items:center;max-height:calc(92dvh / var(--z));overflow:auto}
 .pvd h2,.pvd p{margin:0}
 .pvd .shpv{height:220px;--cw:84px;cursor:default}
 .pvd .shpv .av.xl{width:150px;height:150px;font-size:80px}.pvd .shpv>img{width:150px;height:150px}
@@ -1264,7 +1272,10 @@ $('rotok').onclick=()=>{document.body.classList.add('portraitOk');try{sessionSto
 try{if(sessionStorage.getItem('bs-portrait'))document.body.classList.add('portraitOk')}catch(e){}
 const LS=matchMedia('(orientation:landscape) and (max-height:520px)');
 const MQ=matchMedia('(max-width:560px)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
-const ctr=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+// An element's box in the page's own pixels: on a zoomed (TV sized) page the measured one is scaled up.
+const zoomF=()=>document.body.getBoundingClientRect().width/document.body.offsetWidth||1;
+const rectOf=el=>{const r=el.getBoundingClientRect(),z=zoomF();return{left:r.left/z,top:r.top/z,width:r.width/z,height:r.height/z}};
+const ctr=el=>{const r=rectOf(el);return[r.left+r.width/2,r.top+r.height/2]};
 const BT='translate(-50%,-50%) ';
 // Cards leave the deck and land in their place, flipping face up. Start times are kept in `m`,
 // so a table that redraws mid-deal picks each flight up where it was.
@@ -1368,7 +1379,7 @@ function render(anim){
 const FINE=matchMedia('(hover:hover) and (pointer:fine)');
 let FOLD=null;
 function aim(){
-  const a=$('act'),els=[$('skip'),$('nx')].filter(e=>e&&!e.hidden),box=e=>{const r=e.getBoundingClientRect(),p=a.getBoundingClientRect();return{x:r.left-p.left-a.clientLeft,y:r.top-p.top-a.clientTop+a.scrollTop,w:r.width,h:r.height}};
+  const a=$('act'),els=[$('skip'),$('nx')].filter(e=>e&&!e.hidden),box=e=>{const r=rectOf(e),p=rectOf(a);return{x:r.left-p.left-a.clientLeft,y:r.top-p.top-a.clientTop+a.scrollTop,w:r.width,h:r.height}};
   els.forEach(e=>e.removeAttribute('style'));a.style.minHeight='';
   if(!FINE.matches)return;
   if(!$('turn').hidden){FOLD={...box($('bf')),panel:a.offsetHeight};return}
@@ -1820,7 +1831,7 @@ const fxOn=()=>{try{return localStorage.getItem('bs-fx')!=='off'}catch(e){return
 // preview ignores the player's setting: they asked to see it.
 function winFx(el,k,preview){
   if(!el||!FXGLOW[k]||!(preview||fxOn()))return;
-  const r=el.getBoundingClientRect();if(!r.width)return;
+  const r=rectOf(el);if(!r.width)return;
   const box=document.createElement('div');box.className='wfx';box.setAttribute('aria-hidden','true');
   box.style.left=r.left+r.width/2+'px';box.style.top=r.top+r.height/2+'px';document.body.appendChild(box);
   setTimeout(()=>box.remove(),2800);
@@ -1884,10 +1895,10 @@ const emotesFor=g=>EMOTE_PACKS.classic.concat(g.emote&&g.emote!=='classic'&&EMOT
 // A callout over a seat. It lives outside the table, so a redraw doesn't wipe it.
 function emoteSay(el,k){
   const e=EMOTE[k];if(!el||!e)return;
-  const r=el.getBoundingClientRect();if(!r.width)return;
+  const r=rectOf(el);if(!r.width)return;
   const b=document.createElement('div');b.className='emsay';b.setAttribute('role','status');
   b.innerHTML=`<span aria-hidden="true">${e[0]}</span><b>${e[1]}</b>`;
-  b.style.left=Math.max(60,Math.min(innerWidth-60,r.left+r.width/2))+'px';b.style.top=Math.max(70,r.top)+'px';
+  b.style.left=Math.max(60,Math.min(innerWidth/zoomF()-60,r.left+r.width/2))+'px';b.style.top=Math.max(70,r.top)+'px';
   document.body.appendChild(b);setTimeout(()=>b.remove(),2600);
   if(k==='chips')betFx(el,'crown');
   sfx('emote');
@@ -1917,7 +1928,7 @@ const BIG_BET=500;
 function betFx(el,k,preview){
   const col={shock:'rgba(160,210,255,.9)',bolt:'rgba(47,139,255,.75)',burn:'rgba(255,90,0,.8)',crown:'rgba(255,211,77,.75)'}[k];
   if(!el||!col||!(preview||fxOn()))return;
-  const r=el.getBoundingClientRect();if(!r.width)return;
+  const r=rectOf(el);if(!r.width)return;
   const box=document.createElement('div');box.className='wfx';box.setAttribute('aria-hidden','true');
   box.style.left=r.left+r.width/2+'px';box.style.top=r.top+r.height/2+'px';document.body.appendChild(box);
   setTimeout(()=>box.remove(),2000);
@@ -2372,13 +2383,62 @@ $('avmok').onclick=avmClose;
 $('avm').onclick=e=>{if(e.target===$('avm'))avmClose()};
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;avmClose();if(['rfi','shi'].includes(document.activeElement.id))document.activeElement.blur()});
 addEventListener('hashchange',avmClose);
+const openDlg=()=>{const turn=document.querySelector('.rot'),m=turn&&getComputedStyle(turn).display!=='none'?turn:!$('jd').hidden?$('jd'):$('avm').hidden?$('pvm'):$('avm');return m.hidden?null:m};
 // Tab stays inside an open dialog.
 document.addEventListener('keydown',e=>{
   if(e.key!=='Tab')return;
-  const turn=document.querySelector('.rot'),m=turn&&getComputedStyle(turn).display!=='none'?turn:!$('jd').hidden?$('jd'):$('avm').hidden?$('pvm'):$('avm');if(m.hidden)return;
+  const m=openDlg();if(!m)return;
   const f=[...m.querySelectorAll('button,input,a[href]')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
   const i=f.indexOf(document.activeElement),last=f.length-1;
   e.preventDefault();f[e.shiftKey?(i>0?i-1:last):(i<0||i===last?0:i+1)].focus();
+});
+// Arrow keys jump to the nearest control in that direction, so a TV remote can drive the whole app.
+let NAVAT=null;// where the last jump landed, for when a redraw drops the focus
+const navList=()=>[...(openDlg()||document).querySelectorAll('button,input,select,textarea,a[href],summary,[tabindex]')].filter(x=>!x.disabled&&x.type!=='number'&&x.getAttribute('tabindex')!=='-1'&&x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'&&(!x.checkVisibility||x.checkVisibility()));// the last test drops what a closed menu hides
+const navNear=(f,at)=>{const d=x=>{const r=x.getBoundingClientRect();return Math.hypot(r.left+r.right-at.left-at.right,r.top+r.bottom-at.top-at.bottom)};return f.reduce((b,x)=>!b||d(x)<d(b)?x:b,null)};
+const navTo=x=>{if(!x)return;x.focus();x.scrollIntoView({block:'nearest',inline:'nearest'});NAVAT=x.getBoundingClientRect()};
+// A mouse user keeps the arrows for scrolling, until Tab or Enter says the keyboard is back.
+let MOUSE=false,NAVWAIT=0;
+document.addEventListener('pointerdown',()=>{MOUSE=true;clearInterval(NAVWAIT)});
+// A press often redraws the controls, in a room only once the server answers. Put the focus back in the same panel.
+function navKeep(a){
+  const panel=a.closest('#act,#bjact,#bfact,.dlg,nav'),at=a.getBoundingClientRect();let n=0;
+  clearInterval(NAVWAIT);
+  NAVWAIT=setInterval(()=>{
+    if(++n>50)clearInterval(NAVWAIT);
+    const on=document.activeElement;if(on!==document.body&&!on.disabled&&on.getClientRects().length)return;
+    const kept=panel&&panel.getClientRects().length;
+    const next=navNear(navList().filter(x=>kept?panel.contains(x):!x.closest('nav')),at);
+    if(next){navTo(next);clearInterval(NAVWAIT)}
+  },100);
+}
+document.addEventListener('keydown',e=>{
+  const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],a=document.activeElement,t=a.tagName==='INPUT'?a.type:'';
+  if(e.key==='Tab'||e.key==='Enter')MOUSE=false;
+  if(e.key==='Enter'&&(t==='checkbox'||t==='radio')){e.preventDefault();a.click();return}
+  if(e.key==='Enter'&&a!==document.body){navKeep(a);return}
+  if(!dir||MOUSE||t==='number'||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  clearInterval(NAVWAIT);
+  const[dx,dy]=dir;
+  // Sideways still moves the caret, the slider or the list choice.
+  if(dx&&(['text','password','email','search','range'].includes(t)||a.tagName==='SELECT'||a.tagName==='TEXTAREA'))return;
+  const f=navList(),here=f.includes(a),from=here?a.getBoundingClientRect():NAVAT;
+  let best=null,score=Infinity;
+  if(here){
+    const cx=(from.left+from.right)/2,cy=(from.top+from.bottom)/2;
+    for(const x of f){
+      if(x===a)continue;
+      const r=x.getBoundingClientRect(),ox=(r.left+r.right)/2-cx,oy=(r.top+r.bottom)/2-cy;
+      if(ox*dx+oy*dy<=1)continue;
+      const along=Math.max(0,dx>0?r.left-from.right:dx<0?from.left-r.right:dy>0?r.top-from.bottom:from.top-r.bottom);
+      const off=dx?Math.max(0,r.top-from.bottom,from.top-r.bottom):Math.max(0,r.left-from.right,from.left-r.right);
+      const s=along+off*3+Math.abs(dx?oy:ox)/10;
+      if(s<score){score=s;best=x}
+    }
+  }else best=from?navNear(f,from):f.find(x=>{const r=x.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});// rough on purpose: any control in view will do
+  if(!best)return;// nothing that way: the page scrolls as usual
+  e.preventDefault();navTo(best);
+  if(t==='radio'&&best.type==='radio'&&best.name===a.name)best.click();// arrows still pick within a group
 });
 
 // ---------- blackjack ----------
@@ -2557,6 +2617,7 @@ function bjControls(st,on,me,mi){
 }
 document.addEventListener('keydown',e=>{
   if(document.body.dataset.screen!=='bj'||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='Enter'&&e.target.closest('button,a,summary'))return;
   const ids={h:['bjhit'],s:['bjstand'],d:['bjdbl'],p:['bjsplit'],r:['bjsur'],i:['bjins'],n:['bjnext','bjnoins'],enter:['bjdeal']}[e.key.toLowerCase()]||[],el=ids.map($).find(Boolean);
   if(el&&!el.disabled){e.preventDefault();el.click()}
 });
