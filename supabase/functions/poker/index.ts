@@ -85,7 +85,7 @@ async function user(req) {
   if (!jwt) fail("Sign in first.", 401);
   const { data, error } = await db.auth.getUser(jwt);
   if (error || !data?.user) fail("Your session has expired. Sign in again.", 401);
-  const { data: prof } = await db.from("profiles").select("id, username, avatar, color, balance").eq("id", data.user.id).maybeSingle();
+  const { data: prof } = await db.from("profiles").select("id, username, avatar, color, balance, gear").eq("id", data.user.id).maybeSingle();
   if (!prof) fail("Profile not found. Sign in again.", 404);
   return prof;
 }
@@ -94,6 +94,9 @@ async function take(uid, amount) {
   if (error) fail(error.message, 500);
   if (!data) fail(`You need ${nf(amount)} in your wallet for this table. Refill it from your profile.`, 402);
 }
+// Shop items a player has in use, shown to the whole table. Only short names, only these keys.
+const GEAR_KEYS = ["back", "chips", "win"];
+const gearOf = (me) => Object.fromEntries(GEAR_KEYS.map((k) => [k, me.gear?.[k]]).filter(([, v]) => typeof v === "string" && /^[a-z]{1,12}$/.test(v)));
 const give = (uid, amount) => db.rpc("wallet_give", { p_uid: uid, p_amount: amount });
 // Takes a buy-in, runs fn, and gives the money back if fn fails.
 async function withBuyIn(uid, amount, fn) {
@@ -143,7 +146,7 @@ async function handle(b, req) {
     await cleanup();
     const game = b.game === "blackjack" ? "blackjack" : "poker", stack = STACKS.includes(+b.stack) ? +b.stack : 1000;
     return withBuyIn(me.id, stack, async () => {
-      const id = crypto.randomUUID(), token = crypto.randomUUID(), base = { id, name: me.username, av: me.avatar, col: me.color, bot: false, chips: stack };
+      const id = crypto.randomUUID(), token = crypto.randomUUID(), base = { id, name: me.username, av: me.avatar, col: me.color, gear: gearOf(me), bot: false, chips: stack };
       let st;
       if (game === "blackjack") { st = BJ.newState("", { stack }, id); st.players.push(BJ.seat(base)); }
       else {
@@ -172,7 +175,7 @@ async function handle(b, req) {
     if (mine(st0, sec0)) {
       const { st, out } = await mutate(b.room, (st, sec) => {
         const p = mine(st, sec); if (!p) fail("Try joining again.", 409);
-        sec.tokens[p.id] = h; return p.id;
+        sec.tokens[p.id] = h; Object.assign(p, { av: me.avatar, col: me.color, gear: gearOf(me) }); return p.id;
       });
       return { room: st.code, playerId: out, token, state: st };
     }
@@ -182,7 +185,7 @@ async function handle(b, req) {
         const bj = st.game === "blackjack";
         if (st.players.length >= (bj ? BJ.MAX_SEATS : MAX_SEATS)) fail("This table is full.");
         if (mine(st, sec)) fail("You are already at this table.", 409);
-        const base = { id, name: me.username, av: me.avatar, col: me.color, bot: false, chips: st.settings.stack };
+        const base = { id, name: me.username, av: me.avatar, col: me.color, gear: gearOf(me), bot: false, chips: st.settings.stack };
         st.players.push(bj ? BJ.seat(base) : seat(base));
         sec.tokens[id] = h; sec.uids[id] = me.id;
         if (!st.hostId) st.hostId = id;

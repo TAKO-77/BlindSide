@@ -27,7 +27,8 @@ Phone / browser ──► index.html (game, bots, odds, UI)        GitHub Pages
 
 ## 03 Accounts and wallet
 - **Sign-up** goes through the Edge Function (`signup`), which creates a Supabase Auth user with a hidden address `<username>@users.blindside.invalid` and its `profiles` row. Sign-in uses `signInWithPassword` with the same address. The session is kept in `localStorage` (`bs-auth`).
-- **`profiles`** holds username, avatar, colour, `balance` and `stats` (per game). RLS lets a user read their own row and change only avatar and colour.
+- **`profiles`** holds username, avatar, colour, `balance` and `stats` (per game). RLS lets a user read their own row and change only avatar and colour (a trigger refuses a shop avatar that isn't owned).
+- **Shop** items and prices live in `shop_items` and, for display, in the `SHOP` list in `index.html`. `shop_buy` and `shop_equip` are the only writers of `profiles.owned` and `profiles.gear`; `shop_buy` never takes the balance under 10,000. The Edge Function copies `gear` onto the seat when a player creates or joins a room.
 - **Games on the device** (practice poker, solo blackjack) change the wallet locally first. The changes queue in `localStorage` (`bs-pend-<user id>`) and sync through the `wallet_apply` RPC, so play works offline. `wallet_refill` refills to 10,000 below 100.
 - **Online rooms** move chips on the server only: `create`, `join` and `rebuy` take the buy-in (`wallet_take`), `leave` and the idle-room clean-up pay back (`wallet_give`), and stats are added once per finished hand (`stats_add`). These three functions are for the service role only.
 

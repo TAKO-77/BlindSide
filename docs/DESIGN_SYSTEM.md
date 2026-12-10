@@ -52,7 +52,7 @@ Chip denominations in stacks: 100 black `#25272B`, 25 green `#1F9A5C`, 5 red `#D
 | Landscape, height ≤ 520px | Phone sideways: table on the left, action panel on the right |
 | ≥ 1100px wide and ≥ 600px high, **Just the table** on | The table fills the window height, with bigger cards and seats; the action panel sits in a sticky column on the right. The outs panel and glossary are hidden |
 
-Screens: sign-in, home (two game cards and a room-code box), the poker and blackjack lobbies, the tables, and the profile. The top bar has the Play/Profile tabs and the wallet pill (avatar and balance). The blackjack table is a half-moon felt with the dealer at the top and each player's hands in a row below.
+Screens: sign-in, home (two game cards and a room-code box), the poker and blackjack lobbies, the tables, the shop and the profile. The shop shows the spendable winnings, a segmented control of categories and a grid of item cards (two columns on a phone). The top bar has the Play/Shop/Profile tabs and the wallet pill (avatar and balance). The blackjack table is a half-moon felt with the dealer at the top and each player's hands in a row below.
 
 On a portrait phone at the poker table, a dialog asks to turn the phone, with **Play upright instead**. Fixed UI respects `env(safe-area-inset-*)`.
 
@@ -61,6 +61,7 @@ On a portrait phone at the poker table, a dialog asks to turn the phone, with **
 - Cards deal in with a short drop.
 - Buttons, cards, tabs and choices shrink to 97% on press and spring back on release. `--spring` is a CSS `linear()` spring curve with a slight overshoot (a cubic-bezier where `linear()` is missing).
 - The View menu scales out from its button; toasts rise in; on phones, dialogs slide up as bottom sheets.
+- Win effects from the shop (golden glow, confetti, chip shower, fireworks) burst from the winner's seat.
 - Every animation has a `prefers-reduced-motion` fallback with no movement.
 
 ### Materials and accessibility
