@@ -450,6 +450,8 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .shopit{display:grid;gap:6px;align-content:start;text-align:center;background:var(--pan);border:1px solid color-mix(in srgb,var(--rc,#555) 45%,transparent);border-radius:18px;padding:12px}
 .shopit b{font-size:15px}.shopit .small{margin:0}
 .shopit button.act{min-height:40px;margin-top:4px}
+.shplay{min-height:40px}
+.vol{width:100%;min-height:28px;accent-color:var(--lime)}
 .shbadge{justify-self:center;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rc);border:1px solid var(--rc);border-radius:999px;padding:1px 9px}
 .shpv{position:relative;width:100%;min-height:0;height:112px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc,#555) 30%,#141416),#101012 75%);--cw:46px}
 .shpv .card:nth-child(1){transform:rotate(-8deg)}.shpv .card:nth-child(2){transform:rotate(6deg) translateY(4px)}
@@ -799,7 +801,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <nav>
 <a class="brand" href="#play" aria-label="BlindSide home"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#d8323a"/><circle cx="15" cy="15" r="11.5" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/><circle cx="15" cy="15" r="7" fill="#fbf9f4"/><path d="M15 10.5c2 2.2 4 3.3 4 5.1a2 2 0 0 1-3.4 1.4l.6 2.3h-2.4l.6-2.3A2 2 0 0 1 11 15.6c0-1.8 2-2.9 4-5.1z" fill="#16181c"/></svg><span>BlindSide</span></a>
 <div class="tabs" id="tabs"><a href="#play" data-tab="play">Play</a><a href="#homegame" data-tab="homegame">Home game</a></div>
-<div class="navr"><a class="shopbtn" id="shopbtn" href="#shop" aria-label="Shop" title="Shop" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></a><a class="wal" id="wal" href="#profile" aria-label="Your profile and wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog" id="lodds"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog" id="lrec"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog" id="lstudy"><input type="checkbox" id="study"> Show bot cards</label><hr class="msep"><label class="tog"><input type="checkbox" data-snd="sfx"> Table sounds</label><label class="tog"><input type="checkbox" data-snd="music"> Background music</label></div></details><button class="ghost" id="newt">Leave table</button></div>
+<div class="navr"><a class="shopbtn" id="shopbtn" href="#shop" aria-label="Shop" title="Shop" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></a><a class="wal" id="wal" href="#profile" aria-label="Your profile and wallet" hidden></a><details class="view" id="view"><summary>View</summary><div class="menu"><label class="tog"><input type="checkbox" id="vbare"> Just the table</label><hr class="msep"><label class="tog" id="lodds"><input type="checkbox" id="vodds" checked> Odds assistant</label><label class="tog"><input type="checkbox" id="vcheat" checked> Cheat sheet</label><label class="tog" id="lrec"><input type="checkbox" id="vrec" checked> Recommended actions</label><label class="tog" id="lstudy"><input type="checkbox" id="study"> Show bot cards</label><hr class="msep"><label class="tog"><input type="checkbox" data-snd="sfx"> Table sounds</label><input type="range" class="vol" data-vol="sfxVol" min="0" max="100" step="5" aria-label="Table sounds volume"><label class="tog"><input type="checkbox" data-snd="music"> Background music</label><input type="range" class="vol" data-vol="musicVol" min="0" max="100" step="5" aria-label="Music volume"></div></details><button class="ghost" id="newt">Leave table</button></div>
 </nav>
 
 <main class="wrap">
@@ -835,7 +837,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="pan profhead" id="pfhead"></div>
 <div class="pan balbox" id="pfbal"></div>
 <div class="pgrid"><div class="pan"><h3>Texas Hold'em Poker</h3><dl class="kv" id="pfpk"></dl></div><div class="pan"><h3>Blackjack</h3><dl class="kv" id="pfbj"></dl></div><div class="pan"><h3>French Bank</h3><dl class="kv" id="pfbf"></dl></div></div>
-<div class="pan"><h3>Your looks</h3><div class="looks" id="pflooks"></div><p class="small"><a href="#shop">Get more looks in the shop.</a></p><label class="tog"><input type="checkbox" id="fxon"> Show win and bet effects at the table</label><label class="tog"><input type="checkbox" data-snd="sfx"> Table sounds</label><label class="tog"><input type="checkbox" data-snd="music"> Background music</label></div>
+<div class="pan"><h3>Your looks</h3><div class="looks" id="pflooks"></div><p class="small"><a href="#shop">Get more looks in the shop.</a></p><label class="tog"><input type="checkbox" id="fxon"> Show win and bet effects at the table</label><label class="tog"><input type="checkbox" data-snd="sfx"> Table sounds</label><input type="range" class="vol" data-vol="sfxVol" min="0" max="100" step="5" aria-label="Table sounds volume"><label class="tog"><input type="checkbox" data-snd="music"> Background music</label><input type="range" class="vol" data-vol="musicVol" min="0" max="100" step="5" aria-label="Music volume"></div>
 <div class="pan"><div class="go" style="margin:0"><button type="button" class="ghost" id="signout">Sign out</button><span class="small" id="pfsync"></span></div></div>
 </section>
 
@@ -1058,7 +1060,8 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </div>
 
 </main>
-<script src="shop.js?v=23"></script>
+<script src="sound.js?v=1"></script>
+<script src="shop.js?v=24"></script>
 <script>
 {
 const SU=['♠','♥','♦','♣'],RN={10:'10',11:'J',12:'Q',13:'K',14:'A'},RC={10:'T',11:'J',12:'Q',13:'K',14:'A'};
@@ -1305,7 +1308,6 @@ const holdBack=(els,ms)=>{if(ms>0&&!RM.matches)els.forEach(e=>e.animate([{opacit
 function flyIn(i){
   if(RM.matches)return;
   const b=document.querySelector(`#bets .bt[data-i="${i}"]`),s=document.querySelector(`.seat[data-i="${i}"] .plate`);
-  sfx('chip');
   if(!b||!s)return;
   const[bx,by]=ctr(b),[sx,sy]=ctr(s);
   b.animate([{transform:`${BT}translate(${sx-bx}px,${sy-by}px) scale(.5)`,opacity:.3},{transform:`${BT}translate(0,-6px) scale(1.06)`,opacity:1,offset:.8},{transform:BT}],{duration:460,easing:'cubic-bezier(.2,.7,.3,1)'});
@@ -1357,7 +1359,7 @@ function render(anim){
   $('cfg').textContent=`${DIFF[CFG.dif].label} · ${n-1} opponent${n===2?'':'s'}`;
   const net=P[0].chips+(G.over?0:P[0].total)-CFG.stack*S.buy;
   $('stats').innerHTML=[['Hands',nf(S.hands)],['Won',nf(S.won)],['Session',(net>0?'+':net<0?'−':'')+nf(Math.abs(net))],['Buy-ins',nf(S.buy)],['Biggest pot',nf(S.big)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
-    coach();controls();
+    coach();controls();tagSfx();
   if(G.over)holdBack($('game').querySelectorAll('.tag,#stat'),dealLeft(G.deals));
   if(G.fx){const f=[].concat(G.fx.in);G.fx=null;f.forEach(i=>{flyIn(i);const p=P[i];
     if(p&&(p.allin||p.bet>=BIG_BET))betFx(document.querySelector(`.seat[data-i="${i}"] .plate`),gearAt(p,!i&&!G.online).bet)})}
@@ -1624,6 +1626,12 @@ function recv(st){
     ON.cards=[];ON.cardsHand=st.handNo;const h=st.handNo;
     api('cards').then(r=>{if(ON&&ON.st.handNo===h){ON.cards=r.cards;show(ON.st,true)}}).catch(()=>{if(ON)ON.cardsHand=-1});
   }
+  if(prev&&prev.handNo===st.handNo&&st.street>prev.street){
+    // The action that closed the street is not drawn on a seat, so it is heard here.
+    // A fold or an all-in stays on its seat and is heard from there.
+    const was=prev.players[prev.cur],now=was&&st.players.find(q=>q.id===was.id);
+    if(now&&!now.folded&&!now.allin)sfx(now.total>was.total?'bet':'check');
+  }
   if(prev&&prev.handNo===st.handNo&&st.street>prev.street&&document.querySelector('#bets .bt')){
     ON.busy=true;
     st.players.forEach(p=>{const o=prev.players.find(q=>q.id===p.id),add=o?p.total-o.total:0;
@@ -1785,7 +1793,7 @@ function pickers(avEl,colEl,cur,onPick,avs=()=>AVS){
 // for anything. The catalogue is in shop.js; the server checks prices and ownership again.
 const SHOP_FLOOR=10000;
 const SHOP_CATS=[['all','All'],['av','Avatars'],['frame','Avatar frames'],['title','Titles'],['face','Card faces'],['back','Card backs'],['chips','Chips'],['table','Tables'],['emote','Emotes'],['bet','Bet effects'],['win','Victory effects'],['sound','Sound packs'],['set','Collections']];
-const SLOT_DEFAULT={frame:'none',title:'none',face:'classic',back:'classic',chips:'classic',table:'classic',emote:'classic',bet:'none',win:'none',sound:'classic'};
+const SLOT_DEFAULT={frame:'none',title:'none',face:'classic',back:'classic',chips:'classic',table:'classic',emote:'classic',bet:'none',win:'none',sound:'velvet_lounge'};
 const RARITY=[['common','Common'],['rare','Rare'],['epic','Epic'],['legendary','Legendary'],['mythic','Mythic']];
 const rank=x=>RARITY.findIndex(r=>r[0]===x.rarity);
 const rarityName=k=>RARITY.find(r=>r[0]===k)[1];
@@ -1930,157 +1938,41 @@ function stakeFx(seen,id,stake,allin,el,kind){
   const had=seen[id];
   if(!el&&had!==undefined&&stake>had)return;
   seen[id]=stake;
+  if(had!==undefined&&stake>had)sfx(allin?'allin':'bet');
   if(had!==undefined&&stake>had&&(allin||stake>=BIG_BET))betFx(el,kind);
 }
 
 // ----- sound -----
-// Everything is synthesised, so packs work offline and add no files. Both switches start off.
-const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)==='on';localStorage.setItem(k,v?'on':'off')}catch(e){return false}};
-const SOUND={sfx:pref('bs-sfx'),music:pref('bs-music')};
-const PACK={classic:{wave:'triangle',tone:1},
-  jazz:{wave:'triangle',tone:1,bpm:80,swing:.66,bars:8,play:lounge},
-  lofi:{wave:'sine',tone:.75,bpm:88,swing:.5,bars:8,play:guitar},
-  synth:{wave:'sine',tone:1.1,bpm:126,swing:.5,bars:8,play:bossa},
-  crypt:{wave:'sine',tone:.6,bpm:66,swing:.5,bars:8,play:ballad}};
-const packNow=()=>PACK[gearMine().sound]||PACK.classic;
-let AC=null,BGT=0,BG=null,DEMO=null,NOISE=null,ROOM=null;
-const PLUCKS={};
-const hz=n=>440*Math.pow(2,(n-69)/12);
-const audio=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
-function sfx(kind){
-  if(!SOUND.sfx||!AC||AC.state!=='running'||document.hidden)return;
-  const p=packNow(),t=AC.currentTime,n=(f,d,len,v)=>note(f*p.tone,t+d,len,v,p.wave);
-  if(kind==='deal')n(320,0,.07,.05);
-  else if(kind==='chip'){n(1400,0,.05,.06);n(1900,.04,.06,.05)}
-  else if(kind==='win')[523,659,784,1047].forEach((f,i)=>n(f,i*.09,.3,.07));
-  else{n(660,0,.12,.06);n(880,.09,.14,.05)}
+// The engine is in sound.js. If it failed to load, the tables stay silent.
+const AUDIO=window.CasinoAudio;
+const sfx=kind=>{if(AUDIO)AUDIO.sfx(kind)};
+function soundSync(){if(AUDIO)AUDIO.sync(gearMine().sound,!!tableEl())}
+function soundUI(){
+  if(!AUDIO)return;
+  document.querySelectorAll('[data-snd]').forEach(e=>e.checked=AUDIO.settings[e.dataset.snd]);
+  document.querySelectorAll('[data-vol]').forEach(e=>e.value=Math.round(AUDIO.settings[e.dataset.vol]*100));
 }
-// One oscillator with its own envelope.
-function note(f,at,len,vol,wave,out=AC.destination,attack=.01){
-  const o=AC.createOscillator(),g=AC.createGain();o.type=wave;o.frequency.value=f;
-  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+attack);g.gain.exponentialRampToValueAtTime(.0001,at+len);
-  o.connect(g).connect(out);o.start(at);o.stop(at+len+.05);
-}
-
-// ----- instruments -----
-function source(buf,at,len,vol,out,type,freq){
-  const s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();
-  s.buffer=buf;f.type=type;f.frequency.value=freq;
-  g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.0001,at+len);
-  s.connect(f).connect(g).connect(out);s.start(at);s.stop(at+len+.05);
-}
-// A plucked string (Karplus-Strong): a burst of noise that loses its edge on every pass.
-function pluck(m,at,len,vol,out){
-  let b=PLUCKS[m];
-  if(!b){
-    const sr=AC.sampleRate,p=Math.round(sr/hz(m));b=PLUCKS[m]=AC.createBuffer(1,sr*2.4|0,sr);
-    const d=b.getChannelData(0);let last=0;
-    for(let i=0;i<=p;i++)d[i]=last=last*.45+(Math.random()*2-1)*.55;
-    for(let i=p+1;i<d.length;i++)d[i]=(d[i-p]+d[i-p-1])*.498;
-  }
-  source(b,at,len,vol,out,'lowpass',3600);
-}
-function piano(m,at,len,vol,out){
-  const f=hz(m);
-  note(f,at,len,vol,'sine',out,.006);note(f*1.003,at,len*.8,vol*.35,'triangle',out,.006);
-  note(f*2,at,len*.45,vol*.22,'sine',out,.004);note(f*3,at,len*.2,vol*.07,'sine',out,.003);
-}
-const upright=(m,at,len,vol,out)=>{pluck(m,at,len,vol*1.3,out);note(hz(m),at,len,vol*.8,'sine',out,.015)};
-const vibes=(m,at,len,vol,out)=>{note(hz(m),at,len,vol,'sine',out,.008);note(hz(m)*4,at,len*.25,vol*.12,'sine',out,.004)};
-const flute=(m,at,len,vol,out)=>{note(hz(m),at,len,vol,'sine',out,.09);note(hz(m)*2,at,len*.7,vol*.1,'triangle',out,.12)};
-const brush=(at,len,vol,out,freq=6000)=>source(NOISE,at,len,vol,out,'highpass',freq);
-
-// ----- tunes: each call writes one bar. t(x) is the time of beat x (0 to 4), b the beat length. -----
-// Hotel lounge: electric piano chords, walking bass, brushes and a vibraphone line.
-const LOUNGE={ch:[[58,62,65,69],[58,62,64,69],[57,60,64,67],[54,60,63,66]],
-  bass:[[43,46,50,47],[48,52,55,54],[53,57,60,51],[50,54,57,44]],
-  mel:[[[0,74,1.5],[2,72,.6],[2.5,69,1.5]],[[.5,70,.6],[1,72,1],[2.5,76,1.4]],[[0,76,2],[2.5,72,1.5]],[],
-    [[0,77,1],[1,74,.6],[2,70,2]],[[.5,69,.6],[1,70,.6],[1.5,74,2]],[[0,72,2.5],[3,67,1]],[[1,66,1],[2,69,2]]]};
-function lounge(t,n,b,out){
-  const i=n%4;
-  LOUNGE.ch[i].forEach((m,k)=>{piano(m,t(0)+k*.012,b*1.9,.028,out);piano(m,t(2.5),b*1.2,.017,out)});
-  LOUNGE.bass[i].forEach((m,k)=>upright(m,t(k),b*.95,.085,out));
-  [0,1,1.5,2,3,3.5].forEach(x=>brush(t(x),x%1?.05:.12,x%2===1?.03:.016,out));
-  LOUNGE.mel[n%8].forEach(([x,m,l])=>vibes(m,t(x),b*l*1.5,.035,out));
-}
-// Spanish guitar: fingerpicking over the Andalusian cadence with a melody on top.
-const SPANISH={ch:[[45,52,57,60,64],[43,50,55,59,62],[41,48,53,57,60],[40,47,52,56,59]],
-  mel:[[[0,69,1.5],[1.5,71,.5],[2,72,2]],[[0,71,1],[1,67,1],[2,62,2]],[[0,65,1.5],[1.5,67,.5],[2,69,2]],[[0,68,3]],
-    [[0,76,1],[1,74,.5],[1.5,72,.5],[2,71,2]],[[0,74,1.5],[1.5,72,.5],[2,71,2]],[[0,72,1],[1,69,1],[2,65,2]],[[0,64,1],[1,68,1],[2,71,2]]]};
-function guitar(t,n,b,out){
-  const c=SPANISH.ch[n%4];
-  [0,2,3,4,3,2,4,2].forEach((s,k)=>pluck(c[s],t(k/2),b*2,k?.11:.17,out));
-  SPANISH.mel[n%8].forEach(([x,m,l])=>pluck(m,t(x),b*l*1.3,.2,out));
-  if(n%4===3)c.forEach((m,k)=>pluck(m+12,t(3)+k*.018,b*1.5,.07,out));
-}
-// Bossa nova: syncopated nylon chords, bass on one and three, shaker and flute.
-const BOSSA={ch:[[53,57,60,64],[53,57,59,64],[52,55,59,62],[49,55,57,61]],root:[38,43,36,45],
-  mel:[[[0,76,1.5],[1.5,77,2]],[[1,74,.5],[1.5,71,2]],[[0,74,1],[1,72,.5],[1.5,71,2.5]],[],
-    [[0,81,1.5],[1.5,77,2]],[[1,76,.5],[1.5,74,2]],[[0,71,1],[1,72,1],[2,74,1.5]],[[.5,73,3]]]};
-function bossa(t,n,b,out){
-  const i=n%4,c=BOSSA.ch[i],r=BOSSA.root[i];
-  (n%2?[.5,1.5,3]:[0,1.5,2.5,3.5]).forEach(x=>c.forEach((m,k)=>pluck(m,t(x)+k*.008,b*1.1,.07,out)));
-  upright(r,t(0),b*1.8,.09,out);upright(r+7,t(2),b*1.8,.07,out);
-  for(let k=0;k<8;k++)brush(t(k/2),.05,k%2?.022:.01,out,7500);
-  BOSSA.mel[n%8].forEach(([x,m,l])=>flute(m,t(x),b*l*1.2,.032,out));
-}
-// Slow solo piano.
-const BALLAD={ch:[[45,52,57,60],[41,48,53,57],[38,45,50,53],[40,47,52,56]],
-  mel:[[[0,76,2],[2,72,2]],[[0,69,3],[3,72,1]],[[0,74,1.5],[1.5,72,.5],[2,69,2]],[[0,71,4]],
-    [[0,81,2],[2,76,2]],[[0,77,3],[3,76,1]],[[0,74,2],[2,77,2]],[[0,76,2],[2,68,2]]]};
-function ballad(t,n,b,out){
-  const c=BALLAD.ch[n%4];
-  [0,1,2,3,2,1].forEach((s,k)=>piano(c[s],t(k*2/3),b*2,k?.035:.055,out));
-  BALLAD.mel[n%8].forEach(([x,m,l])=>piano(m,t(x),b*l*1.4,.06,out));
-}
-
-// ----- playback -----
-// Everything a tune plays goes through one bus, with a little room reverb, so it can be faded as a whole.
-function makeBus(p,vol=.9){
-  if(!NOISE){
-    const sr=AC.sampleRate;NOISE=AC.createBuffer(1,sr/2,sr);ROOM=AC.createBuffer(2,sr*1.8|0,sr);
-    NOISE.getChannelData(0).forEach((_,i,d)=>d[i]=Math.random()*2-1);
-    for(let c=0;c<2;c++)ROOM.getChannelData(c).forEach((_,i,d)=>d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3));
-  }
-  const input=AC.createGain(),out=AC.createGain(),verb=AC.createConvolver(),wet=AC.createGain();
-  input.gain.value=vol;wet.gain.value=.18;verb.buffer=ROOM;
-  input.connect(out);input.connect(verb).connect(wet).connect(out);out.connect(AC.destination);
-  return{p,input,out,bar:0,at:AC.currentTime+.1};
-}
-function dropBus(bus){
-  if(!bus)return;
-  bus.out.gain.setTargetAtTime(0,AC.currentTime,.08);setTimeout(()=>bus.out.disconnect(),500);
-}
-function playBar(bus){
-  const p=bus.p,b=60/p.bpm,start=bus.at;
-  // Off-beats land late by the swing amount.
-  p.play(x=>start+(Math.floor(x)+(x%1===.5?p.swing:x%1))*b,bus.bar%p.bars,b,bus.input);
-  bus.bar++;bus.at+=b*4;
-}
-function bgTick(){
-  if(!BG||AC.state!=='running')return;
-  if(BG.p!==packNow()){soundSync();return}
-  if(BG.at<AC.currentTime)BG.at=AC.currentTime+.05;
-  while(BG.at<AC.currentTime+.6)playBar(BG);
-}
-// The music plays at a table only, and stops while the page is hidden.
-function soundSync(){
-  const p=packNow(),play=SOUND.music&&!document.hidden&&!!AC&&!!tableEl()&&!!p.play;
-  if(BG&&(!play||BG.p!==p)){clearInterval(BGT);BGT=0;dropBus(BG);BG=null}
-  if(play&&!BG){BG=makeBus(p);BGT=setInterval(bgTick,150);bgTick()}
-}
-// Browsers only start audio from a tap or a key.
-function soundWake(){
-  if(!(SOUND.sfx||SOUND.music))return;
-  try{const a=audio();if(a.state==='suspended')a.resume().then(soundSync);soundSync()}catch(e){}
-}
-function soundUI(){document.querySelectorAll('[data-snd]').forEach(e=>e.checked=SOUND[e.dataset.snd])}
-function soundSet(k,v){SOUND[k]=v;pref('bs-'+k,v);soundUI();soundWake();soundSync()}
+function soundSet(k,v){if(AUDIO){AUDIO.set(k,v);soundUI()}}
 document.querySelectorAll('[data-snd]').forEach(e=>e.onchange=()=>soundSet(e.dataset.snd,e.checked));
+document.querySelectorAll('[data-vol]').forEach(e=>e.oninput=()=>soundSet(e.dataset.vol,e.value/100));
 soundUI();
-document.addEventListener('pointerdown',soundWake);document.addEventListener('keydown',soundWake);
-document.addEventListener('visibilitychange',soundSync);
+if(!AUDIO)document.querySelectorAll('[data-snd],[data-vol]').forEach(e=>(e.closest('label')||e).hidden=true);
 new MutationObserver(soundSync).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
+
+// Poker sounds follow what each seat just did.
+const TAGSFX={Fold:'fold',Check:'check',Call:'bet',Bet:'bet',Raise:'bet',Blind:'bet','All-in':'allin'};
+function tagSfx(){
+  const joined=!G.heard&&G.online,seen=G.heard||(G.heard={});
+  P.forEach((p,i)=>{
+    const k=(p.tag||'').split(/[ <]/)[0];
+    // A fold or an all-in stays on the seat for the rest of the hand; the others belong to one street.
+    const key=[S.hands,k,k==='Fold'||k==='All-in'?'':G.street+':'+p.bet].join('|');
+    const who=p.id??i;
+    if(seen[who]===key)return;
+    seen[who]=key;
+    if(!joined&&TAGSFX[k])sfx(TAGSFX[k]);
+  });
+}
 
 // ----- catalogue screen -----
 let SHTAB='all',SHOWNED=false,PVID=null;
@@ -2109,8 +2001,17 @@ const OWNED='<button type="button" class="act ghost" disabled>Owned</button>';
 const buyBtn=(id,cost)=>cost<=spendable()?`<button type="button" class="act prim" data-buy="${id}">Buy · ${nf(cost)}</button>`:`<button type="button" class="act" disabled>${nf(cost-spendable())} more needed</button>`;
 const itemBtn=x=>owns(x)?OWNED:buyBtn(x.id,x.price);
 const setBtn=b=>setItems(b).every(owns)?OWNED:buyBtn(b.id,setPrice(b));
+// Sound packs are heard before they are bought.
+const playing=n=>!!AUDIO&&AUDIO.previewing()===n;
+const playBtn=x=>{const n=itemName(x);return`<button type="button" class="ghost shplay" data-play="${n}" aria-pressed="${playing(n)}" aria-label="Preview ${x.name}">${playing(n)?'■ Stop':'▶ Preview'}</button>`};
+function playUI(){document.querySelectorAll('[data-play]').forEach(b=>{const on=playing(b.dataset.play);b.textContent=on?'■ Stop':'▶ Preview';b.setAttribute('aria-pressed',on)})}
+function togglePreview(n){
+  if(playing(n))AUDIO.stopPreview();
+  else if(!AUDIO||!AUDIO.preview(n,playUI))toast('Sound is not available on this device.');
+  playUI();
+}
 function itemCard(x){
-  return`<div class="shopit r-${x.rarity}"><button type="button" class="shpv" data-see="${x.id}" aria-label="Preview ${x.name}">${itemArt(x)}</button><b>${x.name}</b><span class="shbadge">${rarityName(x.rarity)}</span><span class="small">${price(x.price)}${x.price&&owns(x)?' · owned':''}</span>${itemBtn(x)}</div>`;
+  return`<div class="shopit r-${x.rarity}"><button type="button" class="shpv" data-see="${x.id}" aria-label="Preview ${x.name}">${itemArt(x)}</button><b>${x.name}</b><span class="shbadge">${rarityName(x.rarity)}</span><span class="small">${price(x.price)}${x.price&&owns(x)?' · owned':''}</span>${x.cat==='sound'?playBtn(x):''}${itemBtn(x)}</div>`;
 }
 function setCard(b){
   const left=setItems(b).filter(x=>!owns(x)),full=setItems(b).reduce((a,x)=>a+x.price,0);
@@ -2139,33 +2040,23 @@ function pvDraw(){
     :`<div class="shpv">${itemArt(x,true)}</div><h2 id="pvh">${x.name}</h2><span class="shbadge">${rarityName(x.rarity)}</span><p>${x.desc}</p><p>${price(x.price)}${x.price&&owns(x)?' · owned':''}</p>`;
   $('pvbody').className='dlg pvd r-'+(set?'legendary':x.rarity);
   const fx=!set&&pvPlayable(x);
-  $('pvbody').innerHTML=body+`<div class="go"><button type="button" class="ghost" id="pvno">Close</button>${fx?`<button type="button" class="ghost" id="pvfx">${x.cat==='sound'?'Listen':'Play again'}</button>`:''}${set?setBtn(set):itemBtn(x)}</div>`;
+  $('pvbody').innerHTML=body+`<div class="go"><button type="button" class="ghost" id="pvno">Close</button>${fx?'<button type="button" class="ghost" id="pvfx">Play again</button>':''}${!set&&x.cat==='sound'?playBtn(x):''}${set?setBtn(set):itemBtn(x)}</div>`;
   $('pvno').onclick=pvClose;
   if(fx)$('pvfx').onclick=()=>pvPlay(x);
 }
 let PVFROM=null;
-const pvPlayable=x=>['win','bet','emote','sound'].includes(x.cat)&&itemName(x)!=='none';
+const pvPlayable=x=>['win','bet','emote'].includes(x.cat)&&itemName(x)!=='none';
 function pvPlay(x){
   const el=$('pvbody').querySelector('.shpv'),n=itemName(x);
   if(x.cat==='win')winFx(el,n,true);
   else if(x.cat==='bet')betFx(el,n,true);
   else if(x.cat==='emote'){const l=EMOTE_PACKS[n];emoteSay(el,l[Math.floor(Math.random()*l.length)])}
-  else if(x.cat==='sound')soundDemo(n);
-}
-// A few bars of a pack, whatever the switches say: the player asked to hear it.
-function soundDemo(name){
-  let a;try{a=audio()}catch(e){toast('Sound is not available on this device.');return}
-  a.resume().then(()=>{
-    const p=PACK[name],t=a.currentTime+.05;
-    if(!p.play){[320,1400,1900].forEach((f,i)=>note(f,t+i*.15,.1,.07,p.wave));return}
-    dropBus(DEMO);DEMO=makeBus(p);playBar(DEMO);playBar(DEMO);playBar(DEMO);
-  });
 }
 function pvOpen(id){
   PVFROM=id;PVID=id;$('pvm').hidden=false;pvDraw();$('pvno').focus();
   const x=ITEM[id];if(x&&x.cat!=='sound'&&pvPlayable(x))setTimeout(()=>{if(PVID===id)pvPlay(x)},RM.matches?250:550);
 }
-function pvClose(){dropBus(DEMO);DEMO=null;if(!PVID)return;PVID=null;$('pvm').hidden=true;document.querySelector(`#shgrid [data-see="${PVFROM}"]`)?.focus()}
+function pvClose(){if(AUDIO)AUDIO.stopPreview();if(!PVID)return;PVID=null;$('pvm').hidden=true;document.querySelector(`#shgrid [data-see="${PVFROM}"]`)?.focus()}
 
 // ----- buying and equipping -----
 const netMsg=(m,fallback)=>/fetch|network/i.test(m)?fallback:m;
@@ -2196,6 +2087,7 @@ async function shopBuy(id,btn){
   finally{shopUI()}
 }
 function shopClick(e){
+  const play=e.target.closest('[data-play]');if(play){togglePreview(play.dataset.play);return}
   const see=e.target.closest('[data-see]');if(see){pvOpen(see.dataset.see);return}
   const b=e.target.closest('button.act');if(!b||b.disabled)return;
   shopBuy(b.dataset.buy,b);
@@ -2340,6 +2232,7 @@ const SCREENS=['auth','home','pokerhub','game','bjhub','bj','bfhub','bank','prof
 const ROUTE={'#play':'home','#poker':'pokerhub','#poker/offline':'pokerhub','#poker/online':'pokerhub','#blackjack':'bjhub','#blackjack/offline':'bjhub','#blackjack/online':'bjhub','#banca':'bfhub','#banca/offline':'bfhub','#banca/online':'bfhub','#profile':'profile','#shop':'shop','#homegame':'homegame'};
 const seated=()=>!!(ON||(G&&P&&!G.online&&document.body.dataset.screen==='game')||['bj','bank'].includes(document.body.dataset.screen));
 function go(sc){
+  if(AUDIO&&sc!=='shop')AUDIO.stopPreview();
   avmClose();
   if(!W.p)sc='auth';
   SCREENS.forEach(id=>{$(id).hidden=id!==sc});
@@ -2603,7 +2496,7 @@ function bjDraw(){
   $('bj').querySelectorAll('.cards').forEach(c=>{const ids=[...c.children].map(e=>BJSEEN.m.get(e.dataset.d)).filter(Boolean),v=c.parentElement.querySelector('.val');
     if(v&&ids.length)holdBack([v],Math.max(...ids.map(r=>dealEnd(r)-performance.now())))});
   const dLate=dealLeft(BJSEEN.m);holdBack($('bj').querySelectorAll('.res'),st.phase==='over'?dLate:0);
-  if(st.phase==='over'&&!BJSEEN.fx){BJSEEN.fx=1;st.players.forEach(p=>{const k=p.gear&&p.gear.win;
+  if(st.phase==='over'&&!BJSEEN.fx){BJSEEN.fx=1;if(me.hands.length&&BJ.roundStats(me).net>0)setTimeout(()=>sfx('win'),dLate+300);st.players.forEach(p=>{const k=p.gear&&p.gear.win;
     if(k&&!p.left&&p.hands.length&&BJ.roundStats(p).net>0)setTimeout(()=>winFx(document.querySelector(`#bjspots .spot[data-pid="${p.id}"] .splate`),k),dLate+300)})}
   st.players.forEach(p=>stakeFx(BJSEEN.stake||(BJSEEN.stake={}),p.id,p.bet+p.hands.reduce((a,h)=>a+h.bet,0),!p.chips,seatEl(p.id),p.gear&&p.gear.bet));
   lbUI($('bjlb'),on?st:null);
@@ -2653,7 +2546,7 @@ function bjControls(st,on,me,mi){
         ${rec?`<div class="rhint" style="margin-top:10px">Recommended: <b style="color:${ACOL[rec]}">${rec[0].toUpperCase()+rec.slice(1)}</b>. ${bjWhy(rec,h.cards,st.dealer.cards[0])}</div>`:''}
         <div class="keys" style="margin-top:6px">Keys: H hit · S stand · D double · P split${cs?' · R surrender':''}</div>`;
       const ids={hit:'bjhit',stand:'bjstand',double:'bjdbl',split:'bjsplit',surrender:'bjsur'};
-      Object.entries(ids).forEach(([t,id])=>{const e=$(id);if(!e)return;e.onclick=()=>{a.querySelectorAll('button').forEach(x=>x.disabled=true);a._h=null;if(on)send('act',{type:t});else soloDo(()=>BJ.act(SOLO.st,SOLO.sec,0,t,0))};if(rec===t){e.classList.add('rec');e.style.setProperty('--rc',ACOL[t])}});
+      Object.entries(ids).forEach(([t,id])=>{const e=$(id);if(!e)return;e.onclick=()=>{a.querySelectorAll('button').forEach(x=>x.disabled=true);a._h=null;if(t==='stand')sfx('check');if(t==='surrender')sfx('fold');if(on)send('act',{type:t});else soloDo(()=>BJ.act(SOLO.st,SOLO.sec,0,t,0))};if(rec===t){e.classList.add('rec');e.style.setProperty('--rc',ACOL[t])}});
     }
   }else{
     A.innerHTML=`<div class="status"><span style="flex:1 1 220px">${st.res}</span>${rebuy}<button type="button" id="bjnext" class="prim">Next round${on?clk:''}</button></div>`;
@@ -2834,6 +2727,7 @@ function bfDraw(){
     const bets=BF.SPOTS.filter(k=>p.bets[k]).map(k=>`${BF.NAMES[k]} ${nf(p.bets[k])}`).join(' · ');
     const net=done&&bfSum(p.bets)?`<span class="res ${p.net>0?'win':p.net<0?'lose':'push'} reveal">${p.net>0?'+'+nf(p.net):p.net<0?'−'+nf(-p.net):'Even'}</span>`:'';
     return`<div class="spot${isMe?' me':''}" data-pid="${p.id}">${net}<div class="splate">${avh(p.av,p.col,frameCls(p.gear))}<div><div class="nm">${isMe&&on?'You':p.name}${on&&st.hostId===p.id?' <span class="pos">Host</span>':''}</div>${titleTag(p.gear)}<div class="ch">${rolling&&st.result?'…':nf(p.chips)}</div></div></div>${on&&!isMe?`<span class="bfbets">${bets||(p.out?'Needs chips':'')}${p.next&&bfSum(p.next)?`${bets?'<br>':''}Next: ${nf(bfSum(p.next))}`:''}</span>`:''}</div>`}).join('')}</div>`);
+  if(done&&BFSEEN.won!==st.round){BFSEEN.won=st.round;if(me.net>0)sfx('win')}
   if(done&&!BFSEEN.fx){BFSEEN.fx=1;st.players.forEach(p=>{const k=p.gear&&p.gear.win;
     if(k&&p.net>0)setTimeout(()=>winFx(document.querySelector(`#bfspots .spot[data-pid="${p.id}"] .splate`),k),100)})}
   st.players.forEach(p=>stakeFx(BFSEEN.stake||(BFSEEN.stake={}),p.id,bfSum(p.bets)+(p.next?bfSum(p.next):0),!p.chips,seatEl(p.id),p.gear&&p.gear.bet));
