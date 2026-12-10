@@ -796,6 +796,26 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 .lookrow .shpv .av.xl{width:60px;height:60px;font-size:32px}
 .shset img{width:24px;height:24px}.shset img.tb-i{width:32px}.shset .si{font-size:18px;line-height:24px;text-align:center}
 @media(prefers-reduced-motion:reduce){.av[class*=" fr-"]::after,.emsay,.emsay span{animation:none!important}}
+/* A wide but short screen (a TV box gives 1280 x 720): the table and the betting buttons share one screen. */
+@media(min-width:1100px) and (min-height:600px) and (max-height:820px){
+body:is([data-screen=game],[data-screen=bj],[data-screen=bank]) nav{padding-top:8px;padding-bottom:8px}
+body:not(.bare) #game.layout:not(.no-odds){grid-template-columns:300px minmax(0,1fr)}
+body:not(.bare) #game .bar1{margin:0}
+body:not(.bare) #game .tw{height:max(340px,calc(100dvh - 312px));margin:0 0 40px}
+body:not(.bare) #game #act{margin-top:0}
+body:not(.bare) #game .pan{margin-top:0;padding-top:10px;padding-bottom:10px}
+body:not(.bare) #game :is(.keys,.rhint){display:none}
+/* Blackjack and French Bank have taller controls: they go beside the table, the rules below. */
+body:not(.bare) :is(#bj,#bank).bjl{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "l" "c"}
+body:not(.bare) :is(#bj,#bank) .bjcol{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"bar act" "tw act";column-gap:20px;align-items:start}
+body:not(.bare) :is(#bj,#bank) .bar1{grid-area:bar;margin-top:0}
+body:not(.bare) :is(#bj,#bank) .bjfelt{grid-area:tw;min-height:calc(100dvh - 125px)}
+body:not(.bare) :is(#bjact,#bfact){grid-area:act;margin-top:8px;max-height:calc(100dvh - 85px);overflow-y:auto}
+body :is(#bj,#bank) :is(#bjact,#bfact) .acts{flex-wrap:wrap}body :is(#bj,#bank) :is(#bjact,#bfact) .acts button{flex:1 1 40%}
+/* Table only: the stock minimum height is taller than this screen. */
+body.bare #game .tw{height:calc(100dvh - 200px);min-height:360px;margin-bottom:40px}
+body.bare #game .acts button{white-space:nowrap;font-size:15px;padding:0 4px}
+}
 </style>
 </head>
 <body>
