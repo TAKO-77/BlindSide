@@ -29,8 +29,9 @@
 - **Learn while you play.** An odds assistant at the poker table and a basic-strategy coach at blackjack explain each decision.
 - **Play with friends.** Create a room and share the link or the 5-letter code. Bots can fill empty poker seats.
 - **Works offline.** Practice poker and solo blackjack run without a connection, and results sync later.
+- **Home games too.** A money counter for a real-life night works out who pays whom.
 - **One account.** A single wallet of practice chips and your stats for both games, with only a username and password.
-- **No real money.** The wallet starts at 10,000 chips and refills for free when it drops under 100.
+- **No real money.** The app never moves money. The play wallet starts at 10,000 chips and refills for free when it drops under 100.
 
 ## Features
 
@@ -42,7 +43,13 @@ No-limit Hold'em against 1 to 8 bots on three difficulties, or online with up to
 
 Solo against the dealer or online with up to 7 players. 6 decks, blackjack pays 3 to 2, the dealer stands on soft 17, with double, split, insurance and surrender.
 
-<p align="center"><img src="docs/images/blackjack.png" alt="A blackjack hand with the strategy coach recommending to hit" width="900"></p>
+<p align="center"><img src="docs/images/blackjack.png" alt="A blackjack hand with the strategy coach recommending a move" width="900"></p>
+
+### Home game
+
+A money counter for a real-life night, in euros. Set the buy-in and chips, add players and rebuys, then type each final stack to see who pays whom. Saved nights build up all-time results per player. After you have signed in once it works offline, and it never moves money.
+
+<p align="center"><img src="docs/images/homegame.png" alt="Home game with four players, their final chips and who pays whom" width="900"></p>
 
 <table>
   <tr>
@@ -65,6 +72,8 @@ Solo against the dealer or online with up to 7 players. 6 decks, blackjack pays 
   <img src="docs/images/phone-home.png" alt="Home screen on a phone" width="240">
   &nbsp;
   <img src="docs/images/phone-shop.png" alt="Shop on a phone" width="240">
+  &nbsp;
+  <img src="docs/images/phone-homegame.png" alt="Home game results on a phone" width="240">
 </p>
 
 <p align="center">
@@ -92,7 +101,7 @@ BlindSide is a web app (PWA), so it installs from [the browser](https://tako-77.
 
 ## Accounts and data
 
-Sign up with a username and password, no email, so a password can't be reset. Wallet and stats are stored in Supabase. Games on the device update the wallet at once and sync when there is a connection.
+Sign up with a username and password, no email, so a password can't be reset. Wallet and stats are stored in Supabase. Games on the device update the wallet at once and sync when there is a connection. Home game nights are kept only on the device where you record them, under your account.
 
 In online rooms the server deals the cards. Each player only receives their own, and other hands become visible at showdown.
 
