@@ -2318,7 +2318,7 @@ const CUP=`<svg class="bfcup" viewBox="0 0 60 70" aria-hidden="true"><path d="M5
 function throwDice(box,dice,old){
   const row=box.querySelector('.dice'),els=[...box.querySelectorAll('.die3')],cup=box.querySelector('.bfcup');
   if(!els.length)return;
-  const D=els[0].offsetWidth,ms=1400,px=-(row.offsetWidth>D*7?D*3.2:D*2.4),py=-D*.15,at=(x,y,more='')=>`translate(${x}px,${y}px) ${more}`;
+  const D=els[0].offsetWidth,ms=2200,px=-(row.offsetWidth>D*7?D*3.2:D*2.4),py=-D*.15,at=(x,y,more='')=>`translate(${x}px,${y}px) ${more}`;
   cup.animate([
     {transform:at(px,-D*.4,'rotate(0deg)'),opacity:0},{transform:at(0,-D*.3,'rotate(180deg)'),opacity:1,offset:.12},
     {transform:at(0,0,'rotate(180deg)'),offset:.22},{transform:at(0,-D*.7,'rotate(20deg)'),offset:.31},
@@ -2386,7 +2386,7 @@ $('bfjoin').onclick=()=>joinFlow($('bfcode').value);
 $('bfcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('bfjoin').click()});
 function bfSpin(){
   clearTimeout(bfTimer);
-  bfTimer=setTimeout(()=>{if(!BFA)return;if(++BFA.i>=BFA.n){BFA=null;wUI()}else bfSpin();bfDraw()},1500);
+  bfTimer=setTimeout(()=>{if(!BFA)return;if(++BFA.i>=BFA.n){BFA=null;wUI()}else bfSpin();bfDraw()},2300);
 }
 // Money on the table that can still be arranged: the draft, until it is sent to the bank.
 // Solo bets while betting is open. A running room takes a new bet whenever none is already waiting.
