@@ -635,7 +635,10 @@ button{border:2px solid var(--edge);border-radius:999px}
 .gcard.bfc::after{color:#ffd60a}
 /* French Bank: three dice, the last decisive throws and the three betting spots. */
 :is([data-screen=bank]) #lrec{display:none}
-#bank .bjfelt{grid-template-rows:auto auto auto 1fr}
+/* French Bank: the app's felt (and bought tables) with curved betting zones and a grid of the last results. */
+#bank .bjfelt{display:flex;flex-direction:column;gap:6px;min-height:0;padding:12px 10px 28px}
+.bftop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:start}
+.bftop #bfd{grid-column:2}
 .dice{display:flex;justify-content:center;gap:10px;min-height:var(--die,54px)}
 .die{width:var(--die,54px);height:var(--die,54px);box-sizing:border-box;padding:7px;border-radius:22%;background:#fff;box-shadow:0 3px 0 #999,0 4px 10px rgba(0,0,0,.45);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center}
 .die i{width:78%;aspect-ratio:1;border-radius:50%;background:#111}
@@ -643,21 +646,31 @@ button{border:2px solid var(--edge);border-radius:999px}
 .die.blank{opacity:.18}
 .die.roll{animation:tumble .45s ease-out backwards}
 @keyframes tumble{from{transform:translateY(-14px) rotate(-200deg) scale(.8)}}
-.bfhist{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;min-height:22px}
-.bfhist span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--f);background:#3a3c42;color:#fff}
-.bfhist .small{background:#409cff;color:#06121f}.bfhist .big{background:#fe2f2f;color:#180303}.bfhist .aces{background:#ffd60a;color:#111}
-.bfboard{display:grid;grid-template-columns:1fr .8fr 1fr;gap:8px;width:100%;max-width:560px;justify-self:center}
-.bfspot{display:grid;justify-items:center;align-content:start;gap:3px;min-height:112px;padding:10px 4px;border:2px solid rgba(255,255,255,.55);border-radius:14px;background:rgba(0,0,0,.25);color:#fff;min-width:0}
-.bfspot:disabled{opacity:1;cursor:default}
-.bfspot b{font:800 18px var(--fd);text-transform:uppercase}
-.bfspot small{font-size:11px;color:#d6d6da}
-.bfspot em{font:800 14px var(--fd);font-style:normal;background:var(--lime);color:var(--onlime);border-radius:99px;padding:1px 10px}
-.bfspot.won{border-color:var(--lime);box-shadow:0 0 0 3px rgba(183,242,63,.3)}
-.bfspot.lost{opacity:.45}
+.bfhist{justify-self:end;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(0,0,0,.28);padding:5px 8px;display:grid;gap:2px}
+.bfhist div{display:grid;grid-template-columns:12px repeat(10,9px) 18px;gap:2px;align-items:center;font:800 11px var(--f);color:#f6d54a}
+.bfhist i{height:2px;border-radius:2px;background:rgba(255,255,255,.3)}
+.bfhist i.hit{height:9px;width:9px;border-radius:50%;background:#f6d54a}
+.bfhist em{font-style:normal;text-align:right;color:#fff}
+.bflay{display:block;width:100%;max-width:640px;margin:0 auto;fill:#fff;text-align:center;font-family:var(--f)}
+.bflay text{text-anchor:middle;pointer-events:none}
+.bflay .ttl{font:700 21px Georgia,"Times New Roman",serif;letter-spacing:.12em;fill:#e9f2ea}
+.bflay .num{font:800 24px var(--fd);fill:#f6d54a;letter-spacing:.18em}
+.bflay .nm{font:italic 700 17px var(--f);letter-spacing:.04em}
+.bflay .pay{font:600 10px var(--f);fill:rgba(255,255,255,.7)}
+.bflay .zone{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.6);stroke-width:2;stroke-linejoin:round;cursor:pointer}
+@media(hover:hover){.bflay:not(.off) .zone:hover{fill:rgba(255,255,255,.13)}}
+.bflay .zone:focus-visible{outline:none;stroke:var(--lime);stroke-width:4}
+.bflay.off .zone{cursor:default}
+.bflay .zone.won{fill:rgba(183,242,63,.28);stroke:var(--lime);stroke-width:4}
+.bflay .zone.lost{fill:rgba(0,0,0,.28)}
+.bflay .slot{fill:rgba(0,0,0,.22);stroke:rgba(255,255,255,.12);pointer-events:none}
+.bflay .stake{pointer-events:none}.bflay .stake circle{fill:#d8323a;stroke:#fff;stroke-width:3;stroke-dasharray:6 5}
+.bflay .stake text{font:800 12px var(--fd);fill:#fff}
+#bank .bjspots{align-self:stretch;margin-top:auto}
 .chipb[aria-pressed=true]{outline:3px solid var(--lime);outline-offset:3px}
 .bfbets{font-size:11px;color:#d6d6da;text-align:center}
-@media(max-width:560px){.die{padding:5px}.dice{--die:44px}.bfspot{min-height:96px;padding:8px 2px}.bfspot b{font-size:15px}}
-@media(orientation:landscape) and (max-height:520px){.dice{--die:34px}.die{padding:4px}.bfspot{min-height:64px;padding:4px 2px;gap:1px}.bfspot b{font-size:14px}}
+@media(max-width:560px){.die{padding:5px}.dice{--die:42px}#bank .bjfelt{padding:8px 4px 20px}.bftop{grid-template-columns:1fr}.bftop #bfd,.bftop .bfhist{grid-column:1}.bftop .bfhist{grid-row:1}}
+@media(orientation:landscape) and (max-height:520px){.dice{--die:30px}.die{padding:4px}#bank .bjfelt{min-height:0;padding:6px 6px 14px;gap:2px}.bflay{max-width:430px}.bfhist{padding:2px 6px;gap:0}}
 @media(prefers-reduced-motion:reduce){.die.roll{animation:none}}
 @media(hover:hover){.gcard:hover{transform:none}.gcard:hover h3{color:var(--lime)}}
 .games{gap:0 32px}
@@ -883,9 +896,20 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="bjcol">
 <div class="bar1"><div class="hand"><b id="bfh">French Bank</b><span id="bfcfg"></span></div><div class="stats" id="bfstats"></div></div>
 <section class="bjfelt" aria-label="French Bank table">
+<div class="bftop">
 <div class="bjdealer" id="bfd" aria-live="polite"></div>
-<div class="bfhist" id="bfhist" aria-label="Last results"></div>
-<div class="bfboard" id="bfboard"></div>
+<div class="bfhist" id="bfhist" role="img" aria-label="Last results"></div>
+</div>
+<svg class="bflay" id="bfboard" viewBox="84 82 552 224">
+<text class="ttl" x="360" y="108">BANCA FRANCESA</text>
+<path class="zone" data-spot="big" role="button" d="M180 130H540A180 85 0 0 1 180 130Z"/>
+<path class="zone" data-spot="aces" role="button" d="M90 130H180A180 85 0 0 0 212.6 178.8L138.8 227.5A270 170 0 0 1 90 130Z"/>
+<path class="zone" data-spot="small" role="button" d="M212.6 178.8A180 85 0 0 0 540 130H630A270 170 0 0 1 138.8 227.5Z"/>
+<text class="num" x="362" y="159">14 15 16</text><text class="nm" x="360" y="181">BIG</text><text class="pay" x="360" y="196">pays 1 to 1</text>
+<text class="num" x="362" y="248">5 6 7</text><text class="nm" x="360" y="270">SMALL</text><text class="pay" x="360" y="285">pays 1 to 1</text>
+<text class="num" x="130" y="156">3</text><text class="nm" x="130" y="176">ACES</text><text class="pay" x="132" y="191">61 to 1</text>
+<g class="stake" data-stake="big" transform="translate(478 156)"></g><g class="stake" data-stake="small" transform="translate(505 230)"></g><g class="stake" data-stake="aces" transform="translate(146 211)"></g>
+</svg>
 <div class="bjspots" id="bfspots"></div>
 </section>
 <div class="pan" id="bfact" aria-live="polite"></div>
@@ -2325,6 +2349,7 @@ function bfAdd(spot){
   BFD[spot]+=add;bfDraw();
 }
 $('bfboard').onclick=e=>{const b=e.target.closest('[data-spot]');if(b)bfAdd(b.dataset.spot)};
+$('bfboard').onkeydown=e=>{const b=e.target.closest('[data-spot]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();bfAdd(b.dataset.spot)}};
 function bfDraw(){
   const on=!!(ON&&ON.game==='banca'),st=on?ON.st:BFSOLO&&BFSOLO.st;
   if(!st||!BF)return;
@@ -2349,10 +2374,18 @@ function bfDraw(){
   }
   const label=!dice?(st.phase==='betting'?'Place your bets':'French Bank'):done?`${total} · ${BF.NAMES[st.result]}`:BF.outcome(dice)?'Rolling…':`${total} · throw again`;
   setH($('bfd'),`<div class="dice" data-n="${rolling?BFA.i:''}">${dice?dice.map(n=>die(n,rolling)).join(''):die(0)+die(0)+die(0)}</div><span class="val">${label}</span>${done&&st.rolls.length>1?`<span class="bjlbl">Decided on throw ${st.rolls.length}</span>`:''}`);
-  const hist=rolling?st.history.slice(1):st.history;
-  setH($('bfhist'),hist.map(r=>`<span class="${r}" title="${BF.NAMES[r]}">${BF.NAMES[r][0]}<span class="sr">${BF.NAMES[r].slice(1)}</span></span>`).join(''));
-  const shown=open&&BFD?BFD:me.bets,totals={small:'5 · 6 · 7',aces:'1 · 1 · 1',big:'14 · 15 · 16'};
-  setH($('bfboard'),BF.SPOTS.map(k=>`<button type="button" class="bfspot${done?st.result===k?' won':' lost':''}" data-spot="${k}"${open?'':' disabled'}><b>${BF.NAMES[k]}</b><small>${totals[k]}</small><small>pays ${BF.PAYS[k]} to 1</small>${shown[k]?`${stack(shown[k],6,gearMine().chips)}<em>${nf(shown[k])}</em>`:''}</button>`).join(''));
+  const hist=(rolling?st.history.slice(1):st.history).slice(0,10).reverse();
+  setH($('bfhist'),['big','aces','small'].map(k=>`<div><span>${BF.NAMES[k][0]}</span>${Array.from({length:10},(_,i)=>`<i${hist[i]===k?' class="hit"':''}></i>`).join('')}<em>${hist.filter(r=>r===k).length}</em></div>`).join(''));
+  $('bfhist').setAttribute('aria-label',hist.length?`Last results: ${hist.map(r=>BF.NAMES[r]).join(', ')}`:'No results yet');
+  const shown=open&&BFD?BFD:me.bets;
+  $('bfboard').classList.toggle('off',!open);
+  for(const k of BF.SPOTS){
+    const z=document.querySelector(`#bfboard [data-spot="${k}"]`);
+    z.classList.toggle('won',done&&st.result===k);z.classList.toggle('lost',done&&st.result!==k);
+    z.setAttribute('tabindex',open?'0':'-1');z.setAttribute('aria-disabled',!open);
+    z.setAttribute('aria-label',`${BF.NAMES[k]}, pays ${BF.PAYS[k]} to 1${shown[k]?`, ${nf(shown[k])} on it`:''}`);
+    setH(document.querySelector(`#bfboard [data-stake="${k}"]`),shown[k]?`<circle r="17"/><text y="4">${nf(shown[k])}</text>`:'');
+  }
   setH($('bfspots'),`<div class="others">${st.players.map(p=>{
     const isMe=p.id===meId;if(isMe&&!on&&!done)return'';
     const bets=BF.SPOTS.filter(k=>p.bets[k]).map(k=>`${BF.NAMES[k]} ${nf(p.bets[k])}`).join(' · ');
