@@ -18,6 +18,8 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const STACKS = [1000, 2000, 5000];
+// Returned by an action that changed nothing, so the room is not written or broadcast again.
+const SKIP = Symbol("skip");
 // Games played against the house, each with its own engine. Anything else is poker.
 const HOUSE = { blackjack: BJ, banca: BF };
 const gameOf = (g) => (Object.hasOwn(HOUSE, g) ? g : "poker");
@@ -48,6 +50,7 @@ async function mutate(room, fn) {
     const { state: st, secret: sec, version } = await load(room);
     const fx = { pay: [], stats: [] };
     const out = await fn(st, sec, fx);
+    if (out === SKIP) return { st, sec, out: null };
     harvest(st, sec, fx);
     const { data: ok, error } = await db.rpc("save_room", { p_id: st.code, p_version: version, p_state: st, p_secret: sec });
     if (error) fail(error.message, 500);
@@ -61,7 +64,8 @@ async function effects(fx) {
 }
 // Once per finished hand or round, record each account's result for its profile stats.
 function harvest(st, sec, fx) {
-  if (st.phase !== "over") return;
+  // A running French Bank table has no "over" phase: a round is finished when it has a result.
+  if (st.phase !== "over" && !(st.game === "banca" && st.phase === "rolling" && st.result)) return;
   const house = HOUSE[st.game], key = house ? st.round : st.handNo;
   if ((sec.statsDone || 0) >= key) return;
   sec.statsDone = key;
@@ -120,7 +124,7 @@ async function signup(b) {
 }
 // Chips a player has at the table, including what is in play, for when a room closes.
 function chipsHeld(st, p) {
-  if (st.game === "banca") return p.chips + (st.phase === "betting" ? BF.staked(p) : 0);
+  if (st.game === "banca") return BF.held(st, p);
   if (st.game === "blackjack") return p.chips + p.bet + (st.phase === "playing" || st.phase === "insurance" ? p.hands.reduce((a, h) => a + h.bet, 0) + (st.phase === "insurance" ? p.ins || 0 : 0) : 0);
   return p.chips + (st.phase === "playing" ? p.total || 0 : 0);
 }
@@ -215,7 +219,9 @@ async function handle(b, req) {
   }
   if (a === "tick") {
     const { st } = await mutate(b.room, (st, sec) => {
-      if (HOUSE[st.game]) { HOUSE[st.game].tick(st, sec); return; }
+      // A French Bank room opened before tables ran continuously moves over to the running table.
+      if (st.game === "banca" && (st.phase === "betting" || st.phase === "over")) { BF.start(st, sec); return; }
+      if (HOUSE[st.game]) return HOUSE[st.game].tick(st, sec) ? undefined : SKIP;
       if (!st.deadline || Date.now() < st.deadline) return;
       if (st.phase === "playing") {
         const p = st.players[st.cur]; if (!p || p.bot) return;
@@ -265,12 +271,13 @@ async function handle(b, req) {
         case "start":
           if (!isHost(st, i)) fail("Only the host can start.");
           if (st.phase !== "lobby") fail("A round is already running.");
-          house.openBetting(st, sec); break;
+          if (st.game === "banca") BF.start(st, sec); else house.openBetting(st, sec); break;
         case "bet": house.placeBet(st, sec, i, st.game === "banca" ? b.bets : b.amount); break;
         case "act": if (st.game !== "blackjack") fail("Unknown action."); BJ.act(st, sec, i, b.type); break;
         case "insure": if (st.game !== "blackjack") fail("Unknown action."); BJ.insure(st, sec, i, b.take === true); break;
         case "next":
           if (st.phase !== "over") fail("The round is not over yet.");
+          if (st.game === "banca") fail("The table keeps running.");
           house.openBetting(st, sec); break;
         default: fail("Unknown action.");
       }

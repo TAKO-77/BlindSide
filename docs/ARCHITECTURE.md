@@ -45,7 +45,7 @@ Poker runs in `index.html`; solo blackjack uses `blackjack.js` in the page. The 
 - **Turn clock.** A human has 30 s. Any client calls `tick` once the deadline passes; the server checks or folds for that player. Six seconds after a hand ends, `tick` starts the next one.
 - **Bots** act inside the same request until a human must act, so several bot actions can arrive together.
 - **Blackjack rooms** have a 20 s betting window, 15 s to decide on insurance when the dealer shows an ace (silence means no), and 30 s per turn; the dealer's hole card stays in `room_secrets` until the dealer plays.
-- **French Bank rooms** have a 20 s betting window; the server throws the dice as soon as everyone has bet or when it closes, and the next round opens 9 s later. Every throw is public, so there are no secrets.
+- **French Bank rooms** never stop once the host starts them: each `tick` makes one throw (3.5 s apart, 4 s after a deciding one). A new bet waits in the seat's `next` and moves into play on the first throw of the following round. Every throw is public, so there are no secrets.
 - **Clean-up.** Rooms idle for more than 2 days are deleted when a new room is created, and the chips still on them go back to their owners.
 - **Reconnecting.** The client keeps `{ room, token, playerId, game }` in `localStorage` (`bs-online`) and rejoins on the next visit.
 

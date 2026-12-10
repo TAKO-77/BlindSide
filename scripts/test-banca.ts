@@ -94,4 +94,70 @@ test("leaving after the throw does not pay the bet twice", () => {
   assert.equal(B.leave(st, {}, 0, 0), 1100);
 });
 
+// A running online table with two players, 1,000 chips each.
+function live() {
+  const st = B.newState("TEST", { stack: 1000 }, "p0");
+  st.players = [0, 1].map((i) => B.seat({ id: "p" + i, name: "P" + i, chips: 1000 }));
+  B.start(st, {}, 0);
+  return st;
+}
+
+test("a running table throws once per tick", () => {
+  const st = live();
+  assert.equal(B.tick(st, {}, B.RESULT_MS - 1), false);
+  B.tick(st, {}, B.RESULT_MS, dice("445"));
+  assert.equal(st.phase, "rolling");
+  assert.equal(st.result, null);
+  assert.equal(st.deadline, B.RESULT_MS + B.THROW_MS);
+  B.throwOnce(st, 0, dice("223"));
+  assert.equal(st.result, "small");
+  assert.equal(st.round, 1);
+  B.throwOnce(st, 0, dice("445"));
+  assert.equal(st.round, 2);
+  assert.equal(st.rolls.length, 1);
+});
+
+test("a bet made during a round only counts in the next one", () => {
+  const st = live();
+  B.throwOnce(st, 0, dice("445"));
+  B.placeBet(st, {}, 0, bet({ small: 100 }), 0);
+  B.throwOnce(st, 0, dice("223"));
+  assert.equal(st.players[0].net, 0);
+  assert.equal(st.players[0].chips, 900);
+  assert.equal(B.held(st, st.players[0]), 1000);
+  B.throwOnce(st, 0, dice("223"));
+  assert.equal(st.players[0].net, 100);
+  assert.equal(st.players[0].chips, 1100);
+});
+
+test("the bet being thrown for is locked, the waiting one can change", () => {
+  const st = live();
+  B.placeBet(st, {}, 0, bet({ big: 100 }), 0);
+  B.throwOnce(st, 0, dice("445"));
+  B.placeBet(st, {}, 0, bet({ small: 50 }), 0);
+  B.placeBet(st, {}, 0, B.noBets(), 0);
+  assert.equal(st.players[0].bets.big, 100);
+  assert.equal(st.players[0].chips, 900);
+  assert.equal(B.held(st, st.players[0]), 1000);
+});
+
+test("leaving a running table returns undecided and waiting bets once", () => {
+  const st = live();
+  B.placeBet(st, {}, 0, bet({ big: 100 }), 0);
+  B.throwOnce(st, 0, dice("445"));
+  B.placeBet(st, {}, 0, bet({ small: 50 }), 0);
+  assert.equal(B.leave(st, {}, 0, 0), 1000);
+  const done = live();
+  B.placeBet(done, {}, 0, bet({ big: 100 }), 0);
+  B.throwOnce(done, 0, dice("556"));
+  assert.equal(B.leave(done, {}, 0, 0), 1100);
+});
+
+test("restarting a table keeps counting rounds, so stats are still recorded", () => {
+  const st = live();
+  st.round = 5;
+  B.start(st, {}, 0);
+  assert.equal(st.round, 6);
+});
+
 console.log(`${passed} French Bank tests passed`);
