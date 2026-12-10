@@ -635,10 +635,10 @@ button{border:2px solid var(--edge);border-radius:999px}
 .gcard.bfc::after{color:#ffd60a}
 /* French Bank: three dice, the last decisive throws and the three betting spots. */
 :is([data-screen=bank]) #lrec{display:none}
-/* French Bank: the app's felt (and bought tables) with curved betting zones and a grid of the last results. */
+/* French Bank: the app's felt (and bought tables) with curved betting zones and a panel of the last results. */
 #bank .bjfelt{display:flex;flex-direction:column;gap:6px;min-height:0;padding:12px 10px 28px}
 .bftop{display:grid;gap:12px}
-#bank .dice{gap:20px;padding-top:8px}
+#bank .dice{position:relative;gap:20px;padding:18px 0 14px}
 .dice{display:flex;justify-content:center;gap:10px;min-height:var(--die,54px)}
 .die{width:var(--die,54px);height:var(--die,54px);box-sizing:border-box;padding:7px;border-radius:22%;background:#fff;box-shadow:0 3px 0 #999,0 4px 10px rgba(0,0,0,.45);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center}
 .die i{width:78%;aspect-ratio:1;border-radius:50%;background:#111}
@@ -652,11 +652,17 @@ button{border:2px solid var(--edge);border-radius:999px}
 .f1{transform:translateZ(calc(var(--die,54px)/2))}.f6{transform:rotateY(180deg) translateZ(calc(var(--die,54px)/2))}
 .f2{transform:rotateY(90deg) translateZ(calc(var(--die,54px)/2))}.f5{transform:rotateY(-90deg) translateZ(calc(var(--die,54px)/2))}
 .f3{transform:rotateX(90deg) translateZ(calc(var(--die,54px)/2))}.f4{transform:rotateX(-90deg) translateZ(calc(var(--die,54px)/2))}
-.bfhist{border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(0,0,0,.28);padding:5px 8px;display:grid;gap:2px}
-.bfhist div{display:grid;grid-template-columns:12px repeat(50,minmax(0,1fr)) 18px;gap:1px;align-items:center;font:800 11px var(--f);color:#f6d54a}
-.bfhist i{height:2px;border-radius:2px;background:rgba(255,255,255,.3)}
-.bfhist i.hit{height:auto;aspect-ratio:1;max-height:9px;border-radius:50%;background:#f6d54a}
+.bfhist{position:absolute;top:10px;right:10px;width:190px;border:1px solid rgba(255,255,255,.3);border-radius:8px;background:rgba(0,0,0,.28);padding:3px 7px}
+.bfhist div{display:grid;grid-template-columns:10px minmax(0,1fr) 18px;gap:4px;align-items:center;height:12px;font:800 11px var(--f);color:#f6d54a}
+.bfhist u{display:flex;align-items:center;gap:.5px;text-decoration:none}
+.bfhist i{flex:1;height:1px;background:rgba(255,255,255,.28)}
+.bfhist i.hit{height:9px;background:#f6d54a}
 .bfhist em{font-style:normal;text-align:right;color:#fff}
+@media(max-width:700px){.bfhist{position:static;justify-self:end;width:170px}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:701px){.bfhist{width:160px}}
+.die3{position:relative}
+.die3::after{content:'';position:absolute;z-index:-1;left:-4%;right:-22%;bottom:-24%;height:55%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.35) 55%,transparent);border-radius:50%}
+.bfcup{position:absolute;left:50%;top:50%;width:calc(var(--die,54px)*1.5);margin:calc(var(--die,54px)*-.87) 0 0 calc(var(--die,54px)*-.75);opacity:0;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}
 .bflay{display:block;width:100%;max-width:640px;margin:0 auto;fill:#fff;text-align:center;font-family:var(--f)}
 .bflay text{text-anchor:middle;pointer-events:none}
 .bflay .ttl{font:700 21px Georgia,"Times New Roman",serif;letter-spacing:.12em;fill:#e9f2ea}
@@ -676,7 +682,7 @@ button{border:2px solid var(--edge);border-radius:999px}
 .chipb[aria-pressed=true]{outline:3px solid var(--lime);outline-offset:3px}
 .bfbets{font-size:11px;color:#d6d6da;text-align:center}
 @media(max-width:560px){.die{padding:5px}.dice{--die:42px}#bank .bjfelt{padding:8px 4px 20px}.face{padding:5px}}
-@media(orientation:landscape) and (max-height:520px){.dice{--die:30px}.die,.face{padding:4px}#bank .bjfelt{min-height:0;padding:6px 6px 14px;gap:2px}.bflay{max-width:430px}.bfhist{padding:2px 6px;gap:0}}
+@media(orientation:landscape) and (max-height:520px){.dice{--die:30px}.die,.face{padding:4px}#bank .bjfelt{min-height:0;padding:6px 6px 14px;gap:2px}.bflay{max-width:430px}}
 @media(hover:hover){.gcard:hover{transform:none}.gcard:hover h3{color:var(--lime)}}
 .games{gap:0 32px}
 body:not([data-screen=game],:is([data-screen=bj],[data-screen=bank]),[data-screen=profile]) .pan{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0}
@@ -2300,14 +2306,36 @@ const REST='rotateX(-12deg) rotateY(-9deg)';
 const FACE={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
 const turn=n=>`rotateX(${FACE[n][0]}deg) rotateY(${FACE[n][1]}deg)`;
 const PIPS=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
-const cube=n=>`<div class="die3" role="img" aria-label="${n}"><div class="cube" style="transform:${REST} rotateX(0deg) rotateY(0deg) rotateZ(0deg) ${turn(n)}">${[1,2,3,4,5,6].map(f=>`<div class="face f${f}${f===1?' one':''}">${PIPS[f].map(p=>`<i style="grid-area:${(p/3|0)+1}/${p%3+1}"></i>`).join('')}</div>`).join('')}</div></div>`;
-// The three dice fly in from the left, tumble, bounce and settle on the values thrown.
-function throwDice(box,dice){
-  box.querySelectorAll('.die3').forEach((el,i)=>{
-    const ms=850+i*90,x=-150-i*25,spin=(a,b,c)=>`${REST} rotateX(${a}deg) rotateY(${b}deg) rotateZ(${c}deg) ${turn(dice[i])}`;
-    el.animate([{transform:`translate(${x}px,-30px)`,opacity:0},{opacity:1,offset:.08},{transform:`translate(${x*.35}px,10px)`,offset:.4},
-      {transform:`translate(${x*.14}px,-24px)`,offset:.58},{transform:`translate(${x*.04}px,5px)`,offset:.76},{transform:'translate(0,-7px)',offset:.88},{transform:'translate(0,0)',opacity:1}],{duration:ms,easing:'linear'});
-    el.firstChild.animate([{transform:spin(720+i*90,-540,360)},{transform:spin(0,0,0)}],{duration:ms,easing:'cubic-bezier(.2,.65,.35,1)'});
+// Where a die comes to rest on the cloth: scattered, but the same for every redraw of one throw.
+function spot(key,i){
+  let h=0;for(const c of `${key}/${i}`)h=(h*31+c.charCodeAt(0))>>>0;
+  h=Math.imul(h^h>>>15,2246822519)>>>0;
+  return{x:h%17-8,y:(h>>>8)%23-11,yaw:(h>>>16)%51-25};
+}
+const cube=(n,{x,y,yaw})=>`<div class="die3" role="img" aria-label="${n}" data-yaw="${yaw}" style="translate:${x}px ${y}px"><div class="cube" style="transform:${REST} rotateX(0deg) rotateY(0deg) rotateZ(${yaw}deg) ${turn(n)}">${[1,2,3,4,5,6].map(f=>`<div class="face f${f}${f===1?' one':''}">${PIPS[f].map(p=>`<i style="grid-area:${(p/3|0)+1}/${p%3+1}"></i>`).join('')}</div>`).join('')}</div></div>`;
+const CUP=`<svg class="bfcup" viewBox="0 0 60 70" aria-hidden="true"><path d="M5 10L13 64Q30 72 47 64L55 10Z" fill="#7a3f1d"/><path d="M9 22Q30 30 51 22L50 30Q30 38 10 30Z" fill="#d9a441"/><path d="M12 54Q30 62 48 54L47 60Q30 68 13 60Z" fill="#d9a441"/><ellipse cx="30" cy="10" rx="25" ry="8" fill="#2b1408" stroke="#d9a441" stroke-width="3"/></svg>`;
+// A cup picks up the dice on the table, shakes them and throws them out again; they settle on the new values.
+function throwDice(box,dice,old){
+  const row=box.querySelector('.dice'),els=[...box.querySelectorAll('.die3')],cup=box.querySelector('.bfcup');
+  if(!els.length)return;
+  const D=els[0].offsetWidth,ms=800,px=-(row.offsetWidth>D*7?D*3.2:D*2.4),py=-D*.15,at=(x,y,more='')=>`translate(${x}px,${y}px) ${more}`;
+  cup.animate([
+    {transform:at(px,-D*.4,'rotate(0deg)'),opacity:0},{transform:at(0,-D*.3,'rotate(180deg)'),opacity:1,offset:.12},
+    {transform:at(0,0,'rotate(180deg)'),offset:.22},{transform:at(0,-D*.7,'rotate(20deg)'),offset:.31},
+    {transform:at(px*.6,-D*.6,'rotate(-22deg)'),offset:.37},{transform:at(px*.8,-D*.3,'rotate(24deg)'),offset:.43},
+    {transform:at(px,-D*.55,'rotate(-18deg)'),offset:.49},{transform:at(px,py,'rotate(105deg)'),offset:.57},
+    {transform:at(px,py,'rotate(120deg)'),opacity:1,offset:.78},{transform:at(px,py,'rotate(60deg)'),opacity:0}],{duration:ms,easing:'ease-in-out'});
+  els.forEach((el,i)=>{
+    const [ox,oy=0]=el.style.translate.split(' ').map(parseFloat),yaw=+el.dataset.yaw;
+    const home=el.offsetLeft+D/2+ox-row.offsetWidth/2,x=px+D*.7-home,had=old?1:0,spin=(a,b,c,n)=>`${REST} rotateX(${a}deg) rotateY(${b}deg) rotateZ(${c+yaw}deg) ${turn(n)}`,was=old?old[i]:dice[i];
+    el.animate([
+      {transform:at(0,0,'scale(1)'),opacity:had},{transform:at(0,0,'scale(1)'),opacity:had,offset:.16},
+      {transform:at(-home,-D*.15-oy,'scale(.25)'),opacity:0,offset:.27},{transform:at(x,py-oy,'scale(.4)'),opacity:0,offset:.55},
+      {transform:at(x,py-oy,'scale(1.5)'),opacity:1,offset:.58+i*.015},{transform:at(x*.35,D*.12,'scale(.96)'),opacity:1,offset:.72+i*.015},
+      {transform:at(x*.14,-D*.5,'scale(1.18)'),offset:.82+i*.015},{transform:at(x*.03,D*.05,'scale(.98)'),offset:.92+i*.01},{transform:at(0,0,'scale(1)'),opacity:1}],{duration:ms});
+    el.firstChild.animate([
+      {transform:spin(0,0,0,was)},{transform:spin(0,0,0,was),offset:.16},{transform:spin(180,140,0,was),offset:.27},
+      {transform:spin(720+i*90,-540,360,dice[i]),offset:.56},{transform:spin(0,0,0,dice[i]),offset:.93},{transform:spin(0,0,0,dice[i])}],{duration:ms});
   });
 }
 const die=(n,roll)=>`<div class="die${n===1?' one':''}${roll?' roll':''}${n?'':' blank'}">${[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n].map(p=>`<i style="grid-area:${(p/3|0)+1}/${p%3+1}"></i>`).join('')}</div>`;
@@ -2358,7 +2386,7 @@ $('bfjoin').onclick=()=>joinFlow($('bfcode').value);
 $('bfcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('bfjoin').click()});
 function bfSpin(){
   clearTimeout(bfTimer);
-  bfTimer=setTimeout(()=>{if(!BFA)return;if(++BFA.i>=BFA.n){BFA=null;wUI()}else bfSpin();bfDraw()},1050);
+  bfTimer=setTimeout(()=>{if(!BFA)return;if(++BFA.i>=BFA.n){BFA=null;wUI()}else bfSpin();bfDraw()},900);
 }
 // Money on the table that can still be arranged: the draft, until it is sent to the bank.
 // Solo bets while betting is open. A running room takes a new bet whenever none is already waiting.
@@ -2392,9 +2420,9 @@ function bfDraw(){
   }else if(st.phase!=='over')BFA=null;
   else if(BFSEEN.round!==st.round){
     BFSEEN.round=st.round;BFSEEN.fx=0;
-    if(!RM.matches){const n=st.rolls.length;BFA={i:Math.max(0,n-3),n};bfSpin()}else BFSEEN.fx=1;
+    if(!RM.matches){const n=st.rolls.length;BFA={i:Math.max(0,n-2),n};bfSpin()}else BFSEEN.fx=1;
   }
-  const rolling=!!BFA,live=st.phase==='rolling',done=(st.phase==='over'&&!rolling)||(live&&!!st.result),open=bfOpenBet(st,me,on);
+  const rolling=!!BFA,live=st.phase==='rolling',done=!rolling&&(st.phase==='over'||(live&&!!st.result)),open=bfOpenBet(st,me,on);
   const dice=st.phase==='over'||live?st.rolls[rolling?BFA.i:st.rolls.length-1]:null,total=dice&&dice[0]+dice[1]+dice[2];
   $('bfh').textContent=st.round?`Round #${st.round}`:'French Bank';
   $('bfcfg').innerHTML=on?`Room <b class="code">${st.code}</b> · ${st.players.length} player${st.players.length>1?'s':''}`:'Solo · 3 dice';
@@ -2405,11 +2433,11 @@ function bfDraw(){
   }
   const label=rolling?'Rolling…':!dice?(st.phase==='betting'||live?'Place your bets':'French Bank'):done?`${total} · ${BF.NAMES[st.result]}`:BF.outcome(dice)?'Rolling…':`${total} · throw again`;
   const throwKey=!dice?'':live?st.throws:`${st.round}.${rolling?BFA.i:st.rolls.length-1}`;
-  setH($('bfd'),`<div class="dice" data-n="${throwKey}">${dice?dice.map(cube).join(''):die(0)+die(0)+die(0)}</div><span class="val">${label}</span>${done&&st.rolls.length>1?`<span class="bjlbl">Decided on throw ${st.rolls.length}</span>`:''}`);
-  if(rolling&&dice&&BFSEEN.shown!==throwKey)throwDice($('bfd'),dice);
-  BFSEEN.shown=throwKey;
+  setH($('bfd'),`<div class="dice" data-n="${throwKey}">${dice?dice.map((n,i)=>cube(n,spot(throwKey,i))).join(''):die(0)+die(0)+die(0)}${CUP}</div><span class="val">${label}</span>${done&&st.rolls.length>1?`<span class="bjlbl">Decided on throw ${st.rolls.length}</span>`:''}`);
+  if(rolling&&dice&&BFSEEN.shown!==throwKey)throwDice($('bfd'),dice,BFSEEN.faces);
+  BFSEEN.shown=throwKey;BFSEEN.faces=dice;
   const hist=(rolling&&st.result?st.history.slice(1):st.history).slice(0,50).reverse();
-  setH($('bfhist'),['big','aces','small'].map(k=>`<div><span>${BF.NAMES[k][0]}</span>${Array.from({length:50},(_,i)=>`<i${hist[i]===k?' class="hit"':''}></i>`).join('')}<em>${hist.filter(r=>r===k).length}</em></div>`).join(''));
+  setH($('bfhist'),['big','aces','small'].map(k=>`<div><span>${BF.NAMES[k][0]}</span>${'<u>'+Array.from({length:50},(_,i)=>`<i${hist[i]===k?' class="hit"':''}></i>`).join('')+'</u>'}<em>${hist.filter(r=>r===k).length}</em></div>`).join(''));
   $('bfhist').setAttribute('aria-label',hist.length?`Last results: ${hist.map(r=>BF.NAMES[r]).join(', ')}`:'No results yet');
   // A second chip beside the first is a bet still to be sent, or waiting for the next round.
   const draft=open&&BFD&&bfSum(BFD)?BFD:null,wait=draft||(live&&bfWaiting(me)?me.next:null),inPlay=live?me.bets:draft?BF.noBets():me.bets;
