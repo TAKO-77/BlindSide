@@ -2,8 +2,8 @@
 
 ## 01 Product Overview
 - **Product name:** BlindSide
-- **Tagline:** Poker and blackjack with friends.
-- **Description:** BlindSide teaches no-limit Texas Hold'em and blackjack by playing. You practise against bots or the dealer with a coach that explains every decision, or open a room and play with friends from your phones. One account keeps a practice-chip wallet and your stats.
+- **Tagline:** Poker, blackjack and French Bank with friends.
+- **Description:** BlindSide teaches no-limit Texas Hold'em and blackjack by playing, and has the Portuguese dice game Banca Francesa. You practise against bots or the dealer with a coach that explains every decision, or open a room and play with friends from your phones. One account keeps a practice-chip wallet and your stats.
 - **Platforms:** one installable web app (PWA) for phones and computers, published at https://tako-77.github.io/BlindSide/.
 
 ## 02 Problem
@@ -19,11 +19,12 @@ A free table where a beginner learns the maths of each decision while playing, a
 
 ## 05 Core Features
 - **Account:** username (3 to 16 letters, numbers or _) and password, no email. There is no password reset.
-- **Home screen:** pick Texas Hold'em or blackjack, or join any room by its code.
-- **Wallet:** one balance of practice chips shared by both games. It starts at 10,000 and can be refilled to 10,000 for free when it drops under 100. Poker buy-ins and blackjack bets come out of it, and chips left at a table go back to it.
-- **Profile:** avatar (an emoji on a coloured background, picked from a set), wallet, refill, and stats per game (hands, wins, win rate, net chips, biggest win; blackjack also counts losses, pushes and blackjacks).
+- **Home screen:** pick Texas Hold'em, blackjack or French Bank, or join any room by its code.
+- **Wallet:** one balance of practice chips shared by all games. It starts at 10,000 and can be refilled to 10,000 for free when it drops under 100. Poker buy-ins and blackjack bets come out of it, and chips left at a table go back to it.
+- **Profile:** avatar (an emoji on a coloured background, picked from a set), wallet, refill, and stats per game (hands, wins, win rate, net chips, biggest win; blackjack also counts losses, pushes and blackjacks; French Bank counts rounds, wins, losses and even rounds).
 - **Shop:** cosmetics only, no advantage at the table. Avatars, card backs, chip sets, tables and win effects, each with a rarity (common, rare, epic, legendary, mythic; 1,800 to 12,000 chips), plus four collections at 80% of the items not yet owned. Items can be previewed, filtered by rarity or ownership, bought; owned looks are picked on the profile (buying also equips); win effects can be turned off in the profile. Only winnings can be spent (chips above 10,000), so the free refill pays for nothing (a refill is refused while chips are still on a table). In online rooms everyone sees your avatar, card back, chips and win effect; the table is yours only.
 - **Blackjack:** solo against the dealer or online with up to 7 friends. 6 decks, the dealer stands on soft 17 and peeks for blackjack, blackjack pays 3 to 2, double on any first two cards, split up to 4 hands (split aces take one card), insurance when the dealer shows an ace (half the bet, pays 2 to 1), late surrender on the first two cards (half the bet back). Bets 10 to 1,000. A basic-strategy coach shows the recommended move and why. Above the table, session stats show the net result, hands, hands won and biggest win since you sat down; they reset when you leave.
+- **French Bank (Banca Francesa):** solo against the bank or online with up to 6 friends. Three dice are thrown until the total decides: Small (5, 6, 7) and Big (14, 15, 16) pay 1 to 1, three aces pay 61 to 1 and beat both, other totals are thrown again. Bets on one spot or several, 10 to 1,000 on Small and Big, 10 to 100 on Aces. Shows the last results and session stats. There is no coach, since no choice changes the odds.
 - **Practice table:** 1 to 8 bots, three difficulties (Easy, Medium, Hard), buy-in of 1,000, 2,000 or 5,000 chips, blinds 10/20.
 - **Offline and online:** each game first asks which one. Offline is practice poker or solo blackjack; online is a room.
 - **Room leaderboard:** each online room ranks the players now at the table by profit or loss since the room was created.

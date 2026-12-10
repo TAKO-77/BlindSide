@@ -7,6 +7,7 @@ import {
   BB, DIFF, MAX_SEATS, HttpError, fail, rnd, inPlay, log, mkBot, seat, startHand, act, advance,
 } from "./engine.ts";
 import * as BJ from "./blackjack.js";
+import * as BF from "./banca.js";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
@@ -17,6 +18,9 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const STACKS = [1000, 2000, 5000];
+// Games played against the house, each with its own engine. Anything else is poker.
+const HOUSE = { blackjack: BJ, banca: BF };
+const gameOf = (g) => (Object.hasOwn(HOUSE, g) ? g : "poker");
 export const AVATARS = ["🦊", "🐼", "🐯", "🦁", "🐸", "🐙", "🦉", "🐺", "🐻", "🐨", "🐵", "🦄", "🐲", "🤠", "😎", "🃏"];
 export const COLORS = ["#d8323a", "#1f9a5c", "#2f6fdb", "#f2bf4a", "#8b5cf6", "#ec4899", "#14b8a6", "#f97316"];
 // Accounts have a username and a password only. Supabase Auth needs an email, so each username
@@ -58,13 +62,13 @@ async function effects(fx) {
 // Once per finished hand or round, record each account's result for its profile stats.
 function harvest(st, sec, fx) {
   if (st.phase !== "over") return;
-  const bj = st.game === "blackjack", key = bj ? st.round : st.handNo;
+  const house = HOUSE[st.game], key = house ? st.round : st.handNo;
   if ((sec.statsDone || 0) >= key) return;
   sec.statsDone = key;
   for (const p of st.players) {
     const uid = sec.uids[p.id];
     if (!uid || p.bot || p.left) continue;
-    if (bj) { if (p.hands.length) fx.stats.push({ uid, game: "blackjack", stats: BJ.roundStats(p) }); continue; }
+    if (house) { if (st.game === "banca" ? BF.staked(p) : p.hands.length) fx.stats.push({ uid, game: st.game, stats: house.roundStats(p) }); continue; }
     if (!p.inHand || p.start == null) continue;
     const net = p.chips - p.start;
     fx.stats.push({ uid, game: "poker", stats: { hands: 1, won: st.winners.includes(p.id) ? 1 : 0, net, best: Math.max(0, net) } });
@@ -116,6 +120,7 @@ async function signup(b) {
 }
 // Chips a player has at the table, including what is in play, for when a room closes.
 function chipsHeld(st, p) {
+  if (st.game === "banca") return p.chips + (st.phase === "betting" ? BF.staked(p) : 0);
   if (st.game === "blackjack") return p.chips + p.bet + (st.phase === "playing" || st.phase === "insurance" ? p.hands.reduce((a, h) => a + h.bet, 0) + (st.phase === "insurance" ? p.ins || 0 : 0) : 0);
   return p.chips + (st.phase === "playing" ? p.total || 0 : 0);
 }
@@ -146,18 +151,18 @@ async function handle(b, req) {
   const a = b.action;
   if (a === "signup") return signup(b);
   if (a === "peek") {
-    const { state: st } = await load(b.room), bj = st.game === "blackjack";
-    return { room: st.code, game: bj ? "blackjack" : "poker", stack: st.settings.stack,
-      players: st.players.filter((p) => !p.bot && !p.left).length, full: st.players.length >= (bj ? BJ.MAX_SEATS : MAX_SEATS) };
+    const { state: st } = await load(b.room);
+    return { room: st.code, game: gameOf(st.game), stack: st.settings.stack,
+      players: st.players.filter((p) => !p.bot && !p.left).length, full: st.players.length >= (HOUSE[st.game]?.MAX_SEATS ?? MAX_SEATS) };
   }
   if (a === "create") {
     const me = await user(req);
     await cleanup();
-    const game = b.game === "blackjack" ? "blackjack" : "poker", stack = STACKS.includes(+b.stack) ? +b.stack : 1000;
+    const game = gameOf(b.game), stack = STACKS.includes(+b.stack) ? +b.stack : 1000;
     return withBuyIn(me.id, stack, async () => {
       const id = crypto.randomUUID(), token = crypto.randomUUID(), base = { id, name: me.username, av: me.avatar, col: me.color, gear: gearOf(me), bot: false, chips: stack };
       let st;
-      if (game === "blackjack") { st = BJ.newState("", { stack }, id); st.players.push(BJ.seat(base)); }
+      if (HOUSE[game]) { st = HOUSE[game].newState("", { stack }, id); st.players.push(HOUSE[game].seat(base)); }
       else {
         const dif = DIFF[b.dif] ? b.dif : "easy", bots = Math.max(0, Math.min(MAX_SEATS - 1, +b.bots || 0));
         st = { game, code: "", settings: { dif, stack }, hostId: id, players: [seat(base)],
@@ -191,14 +196,14 @@ async function handle(b, req) {
     return withBuyIn(me.id, st0.settings.stack, async () => {
       const id = crypto.randomUUID();
       const { st } = await mutate(b.room, (st, sec) => {
-        const bj = st.game === "blackjack";
-        if (st.players.length >= (bj ? BJ.MAX_SEATS : MAX_SEATS)) fail("This table is full.");
+        const house = HOUSE[st.game];
+        if (st.players.length >= (house?.MAX_SEATS ?? MAX_SEATS)) fail("This table is full.");
         if (mine(st, sec)) fail("You are already at this table.", 409);
         const base = { id, name: me.username, av: me.avatar, col: me.color, gear: gearOf(me), bot: false, chips: st.settings.stack };
-        st.players.push(bj ? BJ.seat(base) : seat(base));
+        st.players.push(house ? house.seat(base) : seat(base));
         sec.tokens[id] = h; sec.uids[id] = me.id;
         if (!st.hostId) st.hostId = id;
-        log(st, `${me.username} sits down` + (st.phase === "playing" ? (bj ? " and plays from the next round" : " and plays from the next hand") : ""));
+        log(st, `${me.username} sits down` + (st.phase === "playing" ? (house ? " and plays from the next round" : " and plays from the next hand") : ""));
       });
       return { room: st.code, playerId: id, token, state: st };
     });
@@ -210,7 +215,7 @@ async function handle(b, req) {
   }
   if (a === "tick") {
     const { st } = await mutate(b.room, (st, sec) => {
-      if (st.game === "blackjack") { BJ.tick(st, sec); return; }
+      if (HOUSE[st.game]) { HOUSE[st.game].tick(st, sec); return; }
       if (!st.deadline || Date.now() < st.deadline) return;
       if (st.phase === "playing") {
         const p = st.players[st.cur]; if (!p || p.bot) return;
@@ -227,7 +232,8 @@ async function handle(b, req) {
     return withBuyIn(uid, st0.settings.stack, async () => {
       const { st } = await mutate(b.room, async (st, sec) => {
         const me = st.players[await who(st, sec, b.token)], stack = st.settings.stack;
-        if (st.game === "blackjack" ? me.chips + me.bet >= BJ.MIN_BET : me.chips > 0) fail("You still have chips.");
+        const house = HOUSE[st.game];
+        if (house ? (st.game === "banca" ? chipsHeld(st, me) : me.chips + me.bet) >= house.MIN_BET : me.chips > 0) fail("You still have chips.");
         me.chips += stack; me.out = false; me.rebuys = (me.rebuys || 0) + 1;
         log(st, `${me.name} rebuys for ${nf(stack)}`);
       });
@@ -239,8 +245,8 @@ async function handle(b, req) {
     const i = await who(st, sec, b.token), me = st.players[i], uid = sec.uids[me.id];
     if (a === "leave") {
       delete sec.tokens[me.id];
-      if (st.game === "blackjack") {
-        const amount = BJ.leave(st, sec, i);
+      if (HOUSE[st.game]) {
+        const amount = HOUSE[st.game].leave(st, sec, i);
         keepResult(st, me, amount); fx.pay.push({ uid, amount }); return null;
       }
       keepResult(st, me, me.chips);
@@ -253,18 +259,19 @@ async function handle(b, req) {
       if (me.id === st.hostId) st.hostId = (st.players.find((p) => !p.bot && !p.left) || {}).id || null;
       return null;
     }
-    if (st.game === "blackjack") {
+    const house = HOUSE[st.game];
+    if (house) {
       switch (a) {
         case "start":
           if (!isHost(st, i)) fail("Only the host can start.");
           if (st.phase !== "lobby") fail("A round is already running.");
-          BJ.openBetting(st, sec); break;
-        case "bet": BJ.placeBet(st, sec, i, b.amount); break;
-        case "act": BJ.act(st, sec, i, b.type); break;
-        case "insure": BJ.insure(st, sec, i, b.take === true); break;
+          house.openBetting(st, sec); break;
+        case "bet": house.placeBet(st, sec, i, st.game === "banca" ? b.bets : b.amount); break;
+        case "act": if (st.game !== "blackjack") fail("Unknown action."); BJ.act(st, sec, i, b.type); break;
+        case "insure": if (st.game !== "blackjack") fail("Unknown action."); BJ.insure(st, sec, i, b.take === true); break;
         case "next":
           if (st.phase !== "over") fail("The round is not over yet.");
-          BJ.openBetting(st, sec); break;
+          house.openBetting(st, sec); break;
         default: fail("Unknown action.");
       }
       return me.id;
@@ -300,7 +307,7 @@ async function handle(b, req) {
     }
     return me.id;
   });
-  if (res.st.game === "blackjack" || !res.out) return { state: res.st };
+  if (HOUSE[res.st.game] || !res.out) return { state: res.st };
   return { state: res.st, cards: (res.sec.holes || {})[res.out] || [] };
 }
 

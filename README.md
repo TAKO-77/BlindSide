@@ -5,7 +5,7 @@
 <h1 align="center">BlindSide</h1>
 
 <p align="center">
-  <strong>Learn and play Texas Hold'em and blackjack.</strong><br>
+  <strong>Learn and play Texas Hold'em and blackjack, plus French Bank.</strong><br>
   Against bots with a coach, or with friends from your phones. Practice chips only, never real money.
 </p>
 
@@ -28,7 +28,7 @@
 
 - **Learn while you play.** An odds assistant at the poker table and a basic-strategy coach at blackjack explain each decision.
 - **Play with friends.** Create a room and share the link or the 5-letter code. Bots can fill empty poker seats.
-- **Works offline.** Practice poker and solo blackjack run without a connection, and results sync later.
+- **Works offline.** Practice poker, solo blackjack and solo French Bank run without a connection, and results sync later.
 - **Home games too.** A money counter for a real-life night works out who pays whom.
 - **One account.** A single wallet of practice chips and your stats for both games, with only a username and password.
 - **No real money.** The app never moves money. The play wallet starts at 10,000 chips and refills for free when it drops under 100.
@@ -44,6 +44,10 @@ No-limit Hold'em against 1 to 8 bots on three difficulties, or online with up to
 Solo against the dealer or online with up to 7 players. 6 decks, blackjack pays 3 to 2, the dealer stands on soft 17, with double, split, insurance and surrender.
 
 <p align="center"><img src="docs/images/blackjack.png" alt="A blackjack hand with the strategy coach recommending a move" width="900"></p>
+
+### French Bank
+
+The Portuguese dice game Banca Francesa, solo or online with up to 7 players. Small (5, 6, 7) and Big (14, 15, 16) pay 1 to 1, three aces pay 61 to 1, and any other total is thrown again.
 
 ### Home game
 
@@ -124,6 +128,7 @@ Run the engine tests (Node 22.18 or later):
 ```sh
 node scripts/test-engine.ts
 node scripts/test-blackjack.ts
+node scripts/test-banca.ts
 ```
 
 To use your own Supabase project, link it and deploy, then set `SBURL` and `SBKEY` in `index.html`:
