@@ -76,8 +76,8 @@ On a portrait phone at the poker table, a dialog asks to turn the phone, with **
 ## 06 Components
 - **Buttons:** 48px high (52px in the phone bar), pills with a 2px white edge. Fold is outlined, Call is white, Raise and `.prim` are lime. The main actions (`.prim`, `.go2`, Call, Raise, Next hand, Take a seat, Hit, Stand) have a solid drop edge, `.ghost` is a lime outline, Stand in blackjack stays lime `#B7F23F`, its colour in the blackjack cheat sheet. Segmented controls have no edge.
 - **Top tabs:** Play and Home game are plain text; the current one is white with a lime underline. The shop is a bag icon next to the wallet.
-- **Looks:** the shop only sells; owned avatars, card backs, chips, tables and win effects are picked on the profile.
-- **Menus:** flat. Game choices are rows split by a hairline with an arrow, and panels outside the tables have no box.
+- **Looks:** the shop only sells; owned avatars, card backs, chips, tables and win effects are picked on the profile. Avatar and colour open in a dialog from the profile picture.
+- **Menus:** flat. Game choices are rows split by a hairline with an arrow, and panels outside the tables have no box, except on the profile, where each section has a thin one.
 - **Segmented controls:** Sign in/Create account and the shop categories sit on `--fill`, with the selected segment in `#636366`.
 - **Recommended action:** a coloured ring around the matching button and a coloured card in the odds assistant.
 - **Shop art:** SVG files in `assets/shop/` (avatars 200×200, card backs 100×140, chip faces 100×100, table overlays 400×240, effect icons 100×100), replaceable file by file. Rarity colours: grey, blue, purple, gold, red; legendary and mythic get a light sweep in the shop, and legendary and mythic avatars glow.

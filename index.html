@@ -385,7 +385,7 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .resume p{margin:0}
 /* home */
 .home{max-width:980px;margin:28px auto 40px}
-.hi{font-size:30px;margin-bottom:18px}.hi span{color:var(--lime)}
+
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .gcard{display:grid;gap:8px;align-content:start;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#1c2b22,#15171a 62%);border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .15s,border-color .15s;min-height:270px}
 .gcard.bjc{background:linear-gradient(160deg,#2c1c1e,#15171a 62%)}
@@ -409,11 +409,19 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .prof{max-width:880px;margin:28px auto 40px;display:grid;gap:16px}
 .prof .pan{margin:0}
 .profhead{display:flex;gap:18px;align-items:center}
+.avedit{position:relative;flex:none;padding:0;min-height:0;border:0;border-radius:50%;background:none;box-shadow:none;display:flex}
+.avedit i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--onlime);font-style:normal;font-size:13px}
+.dlg.avd{max-height:92dvh;overflow:auto}
 .profhead h2{font-size:30px}.profhead p{margin:4px 0 0}
 .balbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .balbox span{font-size:13px;color:var(--mute);font-weight:600}
 .balbox b{display:block;font:800 44px var(--fd);line-height:1.05;font-variant-numeric:tabular-nums}
 .balbox p{margin:4px 0 0}
+.refill{position:relative;margin-left:auto;display:flex;align-items:center;gap:8px}
+.refill .info{position:relative;flex:none;width:18px;height:18px;min-height:0;padding:0;border-radius:50%;border:1.5px solid var(--mute);background:none;box-shadow:none;color:var(--mute);font:italic 700 12px/1 Georgia,serif}
+.refill .info::after{content:"";position:absolute;inset:-13px -13px -13px -8px}/* the tap area stays finger sized */
+.refill .tip{position:absolute;right:0;bottom:calc(100% + 8px);width:220px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--pan2);font-size:13px;line-height:1.4;visibility:hidden;z-index:5}
+.refill .tip:hover,.refill .info:hover~.tip,.refill .info:focus~.tip{visibility:visible}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .shop{max-width:960px;margin:28px auto 40px;display:grid;gap:14px}
 .shop .pan{margin:0}
@@ -540,7 +548,7 @@ body.offline:is([data-screen=auth],[data-screen=home],[data-screen=pokerhub],[da
 @media(max-width:700px){.pgrid{grid-template-columns:1fr}}
 @media(max-width:560px){
 .tabs a{padding:0 10px;font-size:13px}.wal{padding-right:10px;min-height:36px}.wal .av{width:28px;height:28px;font-size:15px}.wal b{font-size:14px}
-.home{margin-top:14px}.hi{font-size:24px}.games{grid-template-columns:1fr}.gcard{min-height:0;padding:16px}.gart{--cw:42px;height:72px}
+.home{margin-top:14px}.games{grid-template-columns:1fr}.gcard{min-height:0;padding:16px}.gart{--cw:42px;height:72px}
 .prof{margin-top:14px;gap:12px}.profhead h2{font-size:24px}.av.xl{width:64px;height:64px;font-size:34px}.balbox b{font-size:36px}
 .bjfelt{min-height:360px;border-width:9px;border-top-width:7px;padding:12px 6px 30px;gap:8px}
 .bjdealer{--cw:40px}.spot{--cw:24px}.spot.me{--cw:44px}.others{gap:8px 10px}
@@ -626,8 +634,10 @@ button{border:2px solid var(--edge);border-radius:999px}
 .gcard.bjc::after{color:#a77bff}
 @media(hover:hover){.gcard:hover{transform:none}.gcard:hover h3{color:var(--lime)}}
 .games{gap:0 32px}
-body:not([data-screen=game],[data-screen=bj]) .pan{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0}
-body:not([data-screen=game],[data-screen=bj]) :is(.prof,.hg,#hgbody){gap:0}
+body:not([data-screen=game],[data-screen=bj],[data-screen=profile]) .pan{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0}
+body:not([data-screen=game],[data-screen=bj]) :is(.hg,#hgbody){gap:0}
+/* The profile has many sections, so each one is a quiet box. */
+.prof .pan{border:1px solid var(--line);border-radius:16px;padding:16px}
 .kv{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px 16px}.kv div{background:none;border:0;padding:0}
 .opt{padding:10px 12px}.nums .opt{padding:0}
 .joinrow{flex-wrap:nowrap}.joinrow .fld{flex:1;min-width:0}.joinrow .fld input{width:100%;max-width:none}
@@ -711,7 +721,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </section>
 
 <section class="home" id="home" hidden>
-<h2 class="hi">Hi <span id="hiname"></span>, what are we playing?</h2>
+<h2 class="sr">Choose a game</h2>
 <div class="games">
 <a class="gcard" href="#poker"><div class="gart" id="gpk" aria-hidden="true"></div><h3>Texas Hold'em Poker</h3><p>Play bots with a live odds assistant, or open a room for friends.</p><span class="go2">Play poker</span></a>
 <a class="gcard bjc" href="#blackjack"><div class="gart" id="gbj" aria-hidden="true"></div><h3>Blackjack</h3><p>Beat the dealer to 21. Play solo with a strategy coach, or sit at one table with friends.</p><span class="go2">Play blackjack</span></a>
@@ -723,7 +733,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 <div class="pan profhead" id="pfhead"></div>
 <div class="pan balbox" id="pfbal"></div>
 <div class="pgrid"><div class="pan"><h3>Texas Hold'em Poker</h3><dl class="kv" id="pfpk"></dl></div><div class="pan"><h3>Blackjack</h3><dl class="kv" id="pfbj"></dl></div></div>
-<div class="pan"><h3>Your looks</h3><div class="avpick" id="pfav"></div><div class="colpick" id="pfcol"></div><div class="looks" id="pflooks"></div><p class="small"><a href="#shop">Get more looks in the shop.</a></p><label class="tog"><input type="checkbox" id="fxon"> Show win effects at the table</label></div>
+<div class="pan"><h3>Your looks</h3><div class="looks" id="pflooks"></div><p class="small"><a href="#shop">Get more looks in the shop.</a></p><label class="tog"><input type="checkbox" id="fxon"> Show win effects at the table</label></div>
 <div class="pan"><div class="go" style="margin:0"><button type="button" class="ghost" id="signout">Sign out</button><span class="small" id="pfsync"></span></div></div>
 </section>
 
@@ -838,6 +848,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </div>
 
 <div class="modal" id="pvm" role="dialog" aria-modal="true" aria-labelledby="pvh" hidden><div class="dlg pvd" id="pvbody"></div></div>
+<div class="modal" id="avm" role="dialog" aria-modal="true" aria-labelledby="avmh" hidden><div class="dlg avd"><h2 id="avmh">Your avatar</h2><div class="avpick" id="pfav"></div><div class="colpick" id="pfcol"></div><div class="go"><button type="button" class="prim" id="avmok">Done</button></div></div></div>
 <div class="modal" id="jd" role="dialog" aria-modal="true" aria-labelledby="jdh" hidden><div class="dlg"><h2 id="jdh">Join room</h2><p id="jdp"></p><div class="go"><button type="button" class="ghost" id="jdno">Cancel</button><button type="button" class="prim" id="jdgo">Join</button></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="upd" id="upd" role="status" aria-live="polite" hidden></div>
@@ -1526,8 +1537,8 @@ function pickers(avEl,colEl,cur,onPick,avs=()=>AVS){
     avEl.innerHTML=avs().map(a=>`<button type="button" class="${a===cur.av?'on':''}" data-a="${a}" style="--c:${cur.col}" aria-label="Avatar ${avName(a)}" aria-pressed="${a===cur.av}">${avFace(a)}</button>`).join('');
     colEl.innerHTML=COLS.map(c=>`<button type="button" class="${c===cur.col?'on':''}" data-c="${c}" style="--c:${c}" aria-label="Colour ${c}" aria-pressed="${c===cur.col}"></button>`).join('');
   };
-  avEl.onclick=e=>{const b=e.target.closest('button');if(b){cur.av=b.dataset.a;draw();onPick&&onPick()}};
-  colEl.onclick=e=>{const b=e.target.closest('button');if(b){cur.col=b.dataset.c;draw();onPick&&onPick()}};
+  avEl.onclick=e=>{const b=e.target.closest('button');if(b){cur.av=b.dataset.a;draw();avEl.querySelector('.on')?.focus();onPick&&onPick()}};
+  colEl.onclick=e=>{const b=e.target.closest('button');if(b){cur.col=b.dataset.c;draw();colEl.querySelector('.on')?.focus();onPick&&onPick()}};
   draw();
 }
 
@@ -1833,6 +1844,7 @@ const SCREENS=['auth','home','pokerhub','game','bjhub','bj','profile','shop','ho
 const ROUTE={'#play':'home','#poker':'pokerhub','#poker/offline':'pokerhub','#poker/online':'pokerhub','#blackjack':'bjhub','#blackjack/offline':'bjhub','#blackjack/online':'bjhub','#profile':'profile','#shop':'shop','#homegame':'homegame'};
 const seated=()=>!!(ON||(G&&P&&!G.online&&document.body.dataset.screen==='game')||document.body.dataset.screen==='bj');
 function go(sc){
+  avmClose();
   if(!W.p)sc='auth';
   SCREENS.forEach(id=>{$(id).hidden=id!==sc});
   document.body.dataset.screen=sc;
@@ -1881,7 +1893,7 @@ $('authf').onsubmit=async e=>{
 // home
 $('gpk').innerHTML=card({r:14,s:0})+card({r:13,s:1})+stack(160,6);
 $('gbj').innerHTML=card({r:14,s:2})+card({r:12,s:3})+stack(55,6);
-function homeUI(){if(!W.p)return;$('hiname').textContent=W.p.username;
+function homeUI(){if(!W.p)return;
   $('gpk').innerHTML=card({r:14,s:0})+card({r:13,s:1})+stack(160,6,gearMine().chips);$('gbj').innerHTML=card({r:14,s:2})+card({r:12,s:3})+stack(55,6,gearMine().chips)}
 $('hjoin').onclick=()=>joinFlow($('hcode').value);
 $('hcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('hjoin').click()});
@@ -1907,8 +1919,9 @@ const PFP={av:'',col:''};
 function profileUI(){
   if(!W.p)return;
   const p=W.p,pk=statsOf('poker'),bj=statsOf('blackjack'),t=savedTable(),low=bal()<100;
-  $('pfhead').innerHTML=`${avh(p.avatar,p.color,'xl')}<div><h2>${p.username}</h2><p class="sub">Playing since ${new Date(p.created_at).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</p></div>`;
-  $('pfbal').innerHTML=`<div><span>Wallet</span><b>${nf(bal())}</b>${t?`<p class="small">Plus ${nf(t.me)} on your practice poker table.</p>`:''}<p class="small">${low?'Your wallet is under 100, so you can refill it for free.':'Free refills unlock when your wallet drops under 100.'}${(p.stats||{}).refills?` Refills so far: ${p.stats.refills}.`:''}</p></div><button type="button" class="${low?'prim':'ghost'}" id="refill"${low?'':' disabled'}>Refill to 10,000</button>`;
+  $('pfhead').innerHTML=`<button type="button" class="avedit" id="avedit" aria-label="Change avatar" aria-haspopup="dialog">${avh(p.avatar,p.color,'xl')}<i aria-hidden="true">✎</i></button><div><h2>${p.username}</h2><p class="sub">Playing since ${new Date(p.created_at).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</p></div>`;
+  $('pfbal').innerHTML=`<div><span>Wallet</span><b>${nf(bal())}</b>${t?`<p class="small">Plus ${nf(t.me)} on your practice poker table.</p>`:''}</div><div class="refill"><button type="button" class="${low?'prim':'ghost'}" id="refill"${low?'':' disabled'}>Refill to 10,000</button><button type="button" class="info" id="rfi" aria-label="About refills" aria-describedby="rftip">i</button><span class="tip" id="rftip" role="tooltip">${low?'Your wallet is under 100, so you can refill it for free.':'Free refills unlock when your wallet drops under 100.'}</span></div>`;
+  $('rfi').onclick=e=>e.currentTarget.focus();// Safari does not focus a tapped button
   $('pfpk').innerHTML=kv([['Hands played',nf(pk.hands||0)],['Hands won',nf(pk.won||0)],['Win rate',rate(pk.won,pk.hands)],['Net chips',signed(pk.net)],['Biggest win',nf(pk.best||0)]]);
   $('pfbj').innerHTML=kv([['Hands played',nf(bj.hands||0)],['Won',nf(bj.won||0)],['Lost',nf(bj.lost||0)],['Pushes',nf(bj.push||0)],['Blackjacks',nf(bj.blackjacks||0)],['Win rate',rate(bj.won,bj.hands)],['Net chips',signed(bj.net)],['Best round',nf(bj.best||0)]]);
   $('fxon').checked=fxOn();
@@ -1918,11 +1931,14 @@ function profileUI(){
   }).join('');
   $('pfsync').textContent=Object.keys(W.pend).length?'Some results are waiting to sync.':'';
   PFP.av=p.avatar;PFP.col=p.color;
+  // Redrawing the pickers must not drop keyboard focus out of the avatar dialog.
+  const{a:fa,c:fc}=document.activeElement.dataset;
   pickers($('pfav'),$('pfcol'),PFP,async()=>{
     const old={avatar:W.p.avatar,color:W.p.color};W.p={...W.p,avatar:PFP.av,color:PFP.col};wSave();wUI();
     try{const{data,error}=await (await sbc()).from('profiles').update({avatar:PFP.av,color:PFP.col}).eq('id',W.p.id).select().single();if(error)throw error;W.p=data;wSave();wUI()}
     catch(e){W.p={...W.p,...old};wSave();wUI();toast('Could not save your avatar. Check your connection.')}
   },()=>AVS.concat(avsOwned()));
+  if(fa)$('pfav').querySelector(`[data-a="${fa}"]`)?.focus();else if(fc)$('pfcol').querySelector(`[data-c="${fc}"]`)?.focus();
   $('refill').onclick=async()=>{
     if(savedTable()){toast('Cash out your practice table first.');return}
     $('refill').disabled=true;await wFlush();
@@ -1959,10 +1975,17 @@ async function joinFlow(code){
   };
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('jd').hidden)$('jdno').click()});
+// Avatar and colour are picked in a dialog opened from the profile picture.
+function avmClose(){if($('avm').hidden)return;$('avm').hidden=true;$('avedit')?.focus()}
+$('pfhead').onclick=e=>{if(e.target.closest('#avedit')){$('avm').hidden=false;$('avmok').focus()}};
+$('avmok').onclick=avmClose;
+$('avm').onclick=e=>{if(e.target===$('avm'))avmClose()};
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;avmClose();if(document.activeElement.id==='rfi')document.activeElement.blur()});
+addEventListener('hashchange',avmClose);
 // Tab stays inside an open dialog.
 document.addEventListener('keydown',e=>{
   if(e.key!=='Tab')return;
-  const turn=document.querySelector('.rot'),m=turn&&getComputedStyle(turn).display!=='none'?turn:$('jd').hidden?$('pvm'):$('jd');if(m.hidden)return;
+  const turn=document.querySelector('.rot'),m=turn&&getComputedStyle(turn).display!=='none'?turn:!$('jd').hidden?$('jd'):$('avm').hidden?$('pvm'):$('avm');if(m.hidden)return;
   const f=[...m.querySelectorAll('button,input,a[href]')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
   const i=f.indexOf(document.activeElement),last=f.length-1;
   e.preventDefault();f[e.shiftKey?(i>0?i-1:last):(i<0||i===last?0:i+1)].focus();
