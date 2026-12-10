@@ -1,9 +1,9 @@
 # Design System
 
 ## 01 Brand Identity
-A dark card room: near-black shell, green felt table, ivory cards and chips in red, green and black. One lime accent marks the player's turn and the primary actions. Dark theme only.
+A game-night card table: black room, black felt with a white rail, white cards and chips in red, green and black. A turquoise accent marks the player's turn and the primary actions; red and violet edge the two game cards. Dark theme only.
 
-The interface follows Apple's design language: the system font, translucent glass bars and sheets over the content, soft large corners, segmented controls, Apple's dark system colours for the actions, and buttons that shrink on press and spring back.
+The look is based on the Cards Against Humanity style (heavy Helvetica, white 2px edges, pill buttons, slightly tilted hole cards). Motion and materials stay: glass bars, segmented controls, Apple's dark system colours for the actions, and buttons that shrink on press and spring back. Items bought in the shop (tables, card backs, chips, avatars, effects) are drawn over this base look.
 
 ### Logo
 - A red poker chip with eight ivory edge marks and an ivory centre holding a black spade.
@@ -17,28 +17,31 @@ Seven side-view chips drop into a stack with a small bounce, then the BlindSide 
 ## 02 Colour Tokens (`:root` in `index.html`)
 | Token | Hex | Use |
 |---|---|---|
-| `--bg` | #0B0B0C | Page background |
-| `--pan` | #1C1C1E | Panels |
-| `--pan2` | #2C2C2E | Inputs, choice cards |
-| `--line` | #38383A | Borders, dividers |
-| `--hair` | rgba(255,255,255,.08) | Hairline edges of panels and glass |
-| `--fill` | rgba(118,118,128,.24) | Segmented controls, wallet pill |
-| `--glass` | rgba(28,28,30,.72) | Glass surfaces (with `backdrop-filter`) |
-| `--ink` | #F5F5F7 | Main text |
-| `--mute` | #98989F | Secondary text, labels |
-| `--felt` / `--felt2` | #1A7A4C / #0F5233 | Table felt gradient |
-| `--wood` | #5A3520 | Table rail |
-| `--ivory` | #FBF9F4 | Card faces |
-| `--lime` | #B7F23F | Accent: your turn, primary buttons, focus ring |
-| `--red` | #D8323A | Raises, the logo chip |
+| `--bg` | #000000 | Page background |
+| `--pan` | #0E0E0E | Panels |
+| `--pan2` | #181818 | Inputs, choice cards |
+| `--line` | #3D3D3D | Borders, dividers |
+| `--edge` | #FFFFFF | Edges of panels, dialogs and buttons |
+| `--hair` | rgba(255,255,255,.16) | Hairline edges of glass |
+| `--fill` | rgba(255,255,255,.12) | Segmented controls, wallet pill |
+| `--glass` | rgba(14,14,14,.82) | Glass surfaces (with `backdrop-filter`) |
+| `--ink` | #FFFFFF | Main text |
+| `--mute` | #B4B4B4 | Secondary text, labels |
+| `--felt` / `--felt2` | #151515 / #000000 | Table felt gradient (Classic table) |
+| `--wood` | #F2F2F2 | Table rail (Classic table) |
+| `--ivory` | #FFFFFF | Card faces |
+| `--lime` | #19D3C5 | Accent (turquoise): your turn, primary buttons, focus ring |
+| `--red` | #FE2F2F | Raises |
+
+The felt and rail tokens are overwritten by the table chosen in the shop (`tableApply()`), so change the Classic table in `shop.js`, in the `ITEM` fallback in `index.html` and in `:root`.
 
 Action colours (cheat sheet and recommended action), from Apple's dark system palette: fold `#FF453A`, call `#409CFF`, raise `#FFD60A`, check `#30D158`. Neutral buttons are `#3A3A3C`; the selected segment is `#636366`.
 
 Chip denominations in stacks: 100 black `#25272B`, 25 green `#1F9A5C`, 5 red `#D8323A`.
 
 ## 03 Typography
-- The system font: SF Pro on iPhone and Mac, Segoe UI on Windows, Roboto on Android. No web fonts are loaded.
-- `--fd` (SF Pro Display first) for headings, numbers on the table and the logo name; `--f` (SF Pro Text first) for everything else.
+- Helvetica Neue, falling back to Helvetica and Arial. No web fonts are loaded.
+- `--fd` for headings (weight 800), numbers on the table and the logo name; `--f` for everything else.
 - Body text is tracked slightly tight (`-.011em`) and antialiased; headings `-.02em`.
 - Numbers that change use `font-variant-numeric: tabular-nums`.
 
@@ -70,7 +73,7 @@ On a portrait phone at the poker table, a dialog asks to turn the phone, with **
 - `prefers-contrast: more`: borders and secondary text get brighter.
 
 ## 06 Components
-- **Buttons:** 48px high (52px in the phone bar), 12px corners. Fold is outlined, Call is white, Raise is lime, `.prim` is lime, `.ghost` is a lime outline. In the top bar, View and `.ghost` are capsules, and so are the bet-size chips (`.q`).
+- **Buttons:** 48px high (52px in the phone bar), pills with a 2px white edge. Fold is outlined, Call is white, Raise and `.prim` are turquoise. The main actions (`.prim`, `.go2`, Call, Raise, Next hand, Take a seat, Hit, Stand) have a solid drop edge, `.ghost` is a turquoise outline, Stand in blackjack stays lime `#B7F23F`, its colour in the blackjack cheat sheet. Segmented controls have no edge.
 - **Segmented controls:** the Play/Shop tabs and Sign in/Create account sit on `--fill`, with the selected segment in `#636366`.
 - **Recommended action:** a coloured ring around the matching button and a coloured card in the odds assistant.
 - **Shop art:** SVG files in `assets/shop/` (avatars 200×200, card backs 100×140, chip faces 100×100, table overlays 400×240, effect icons 100×100), replaceable file by file. Rarity colours: grey, blue, purple, gold, red; legendary and mythic get a light sweep in the shop, and legendary and mythic avatars glow.
@@ -78,4 +81,4 @@ On a portrait phone at the poker table, a dialog asks to turn the phone, with **
 - **Dialog:** `.modal` with a `.dlg` card (22px corners) over a blurred backdrop, used to join a room and to confirm leaving a table or signing out. On phones it is a bottom sheet.
 - **Blackjack chips:** round bet buttons for 10, 25, 100 and 500, with Clear, Last bet and ×2.
 - **Toast:** a glass capsule at the bottom centre, 3.5 s, for errors and confirmations.
-- **Update notice:** a lime-bordered pill at the top. A new version installs straight away; in an online room it says it will install once the room is back in the lobby, then reloads into the same seat.
+- **Update notice:** a turquoise-bordered pill at the top. A new version installs straight away; in an online room it says it will install once the room is back in the lobby, then reloads into the same seat.

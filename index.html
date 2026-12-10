@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -28,10 +28,10 @@
 /* VOICE everyday practice, the hush of a card room at night
    IDEA a real felt table with a quiet odds coach under it
    PICTURE the oval table with seats on the rail, live cards and chip stacks
-   COLOUR near-black room, felt green, walnut rail, ivory cards, lime for your turn, chip red; glass bars and sheets over it
-   TYPE the system font (SF Pro on Apple devices), display cut for figures and headings
+   COLOUR black room, black felt with a white rail, white cards, turquoise for your turn, signal red and violet card edges
+   TYPE Helvetica (Arial where missing), heavy for headings
    LAYOUT one column: status strip, table, turn bar, odds, history; setup card before the first hand */
-:root{color-scheme:dark;--bg:#0b0b0c;--pan:#1c1c1e;--pan2:#2c2c2e;--line:#38383a;--ink:#f5f5f7;--mute:#98989f;--fill:rgba(118,118,128,.24);--glass:rgba(28,28,30,.72);--hair:rgba(255,255,255,.08);--f:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--spring:cubic-bezier(.2,.8,.2,1);--navh:76px;--felt:#1a7a4c;--felt2:#0f5233;--wood:#5a3520;--ivory:#fbf9f4;--lime:#b7f23f;--red:#d8323a;--cw:34px}
+:root{color-scheme:dark;--bg:#000;--pan:#0e0e0e;--pan2:#181818;--line:#3d3d3d;--edge:#fff;--ink:#fff;--mute:#b4b4b4;--fill:rgba(255,255,255,.12);--glass:rgba(14,14,14,.82);--hair:rgba(255,255,255,.16);--f:"Helvetica Neue",Helvetica,Arial,sans-serif;--fd:"Helvetica Neue",Helvetica,Arial,sans-serif;--spring:cubic-bezier(.2,.8,.2,1);--navh:76px;--felt:#151515;--felt2:#000;--wood:#f2f2f2;--trim:#000;--ivory:#fff;--lime:#19d3c5;--red:#fe2f2f;--cw:34px}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}
 [hidden]{display:none!important}
@@ -122,8 +122,8 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .seat{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;justify-items:center;z-index:2}
 .hc{display:flex;gap:3px;margin-bottom:-9px;position:relative;z-index:1;min-height:calc(var(--cw)*1.4)}
 .plate{width:104px;background:#1d1e21;border:1.5px solid var(--line);border-radius:6px;padding:15px 6px 4px;text-align:center;transition:border-color .2s}
-.seat.on .plate{border-color:var(--lime);box-shadow:0 0 0 3px rgba(183,242,63,.18)}
-.seat.win .plate{border-color:var(--lime);background:#22301a}
+.seat.on .plate{border-color:var(--lime);box-shadow:0 0 0 3px rgba(25,211,197,.22)}
+.seat.win .plate{border-color:var(--lime);background:#0b2a28}
 .seat.fold{opacity:.45}
 .nm{font:700 15px var(--fd);display:flex;justify-content:center;gap:6px;align-items:center;white-space:nowrap}
 .ch{font-size:14px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -514,7 +514,7 @@ body.offline:is([data-screen=auth],[data-screen=home],[data-screen=pokerhub],[da
 .spot.gone{opacity:.45}
 .hands{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px}
 .bh{display:grid;justify-items:center;gap:4px;padding:6px;border-radius:10px;border:2px solid transparent;min-width:calc(var(--cw)*1.6)}
-.bh.on{border-color:var(--lime);box-shadow:0 0 0 3px rgba(183,242,63,.2)}
+.bh.on{border-color:var(--lime);box-shadow:0 0 0 3px rgba(25,211,197,.22)}
 .bh.empty{min-height:24px;font-size:12px;color:#cfe3d6}
 .cards{display:flex;min-height:calc(var(--cw)*1.4)}
 .cards .card+.card{margin-left:calc(var(--cw)*-.42)}
@@ -535,7 +535,7 @@ body.offline:is([data-screen=auth],[data-screen=home],[data-screen=pokerhub],[da
 .betrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .betamt{font:800 28px var(--fd);font-variant-numeric:tabular-nums;min-width:90px}
 .bjacts button{flex:1 1 0}
-#bjhit{background:#fff;color:#111}#bjstand{background:var(--lime);color:#111}#bjdbl{background:#ffd60a;color:#111}#bjsplit{background:#3a3a3c;border-color:#4a4d55}
+#bjhit{background:#fff;color:#111}#bjstand{background:#b7f23f;color:#111}#bjdbl{background:#ffd60a;color:#111}#bjsplit{background:#3a3a3c;border-color:#4a4d55}
 .bjhelp dl{margin:0}
 .bjs{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
 .bjs th,.bjs td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -578,7 +578,7 @@ button{border-radius:12px}
 /* Glass: top bar, menus, dialogs, toasts and the phone action bar float over the content. */
 html{scroll-padding-top:var(--navh)}
 nav{position:sticky;top:0;z-index:40;border-bottom:.5px solid var(--hair)}
-nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(11,11,12,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
 .menu,.toast,.upd{background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-color:var(--hair)}
 .upd{border-color:var(--lime)}
 .dlg{background:rgba(28,28,30,.92);border-color:var(--hair)}
@@ -609,6 +609,22 @@ button:active:not(:disabled),.opt:active,.tabs a:active,.wal:active,.go2:active,
 .dlg{width:100%;border-radius:22px 22px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));animation:sheet-up .5s var(--spring)}
 @keyframes sheet-up{from{transform:translateY(100%)}}
 }
+/* ---------- Card table layer: black room, white card edges, heavy type ---------- */
+h1,h2,h3{font-weight:800}
+button{border:2px solid var(--edge);border-radius:999px}
+.authtabs button,.authtabs button.on{border:0}
+.prim,.go2,#br,#bc,#nx,#take,#bjhit,#bjstand{font-weight:800}
+/* :where() keeps the ids weightless, so the recommended-action ring still wins. */
+.prim,.go2,:where(#br,#bc,#nx,#take,#bjhit,#bjstand){box-shadow:0 3px 0 #666}
+.go2{border:2px solid var(--edge);border-radius:999px}
+.pan,.cheat{background:var(--pan);border:2px solid var(--edge);border-radius:16px}
+.gcard,.gcard.bjc{background:var(--pan);border:2px solid #fe2f2f;border-radius:16px}
+.gcard.bjc{border-color:#7333f1}
+@media(hover:hover){.gcard.bjc:hover{border-color:var(--lime)}}
+.dlg{background:rgba(14,14,14,.95);border:2px solid var(--edge)}
+.plate{background:rgba(14,14,14,.94)}
+.card{box-shadow:0 2px 0 #999,0 4px 10px rgba(0,0,0,.45)}
+.seat .hc .card:nth-child(1){rotate:-3deg}.seat .hc .card:nth-child(2){rotate:4deg}
 /* The sideways phone keeps every pixel of height for the table. */
 @media(orientation:landscape) and (max-height:520px){nav{position:relative}}
 @media(max-width:560px){body[data-screen=game] nav,body[data-screen=bj] nav{position:relative}}
@@ -833,7 +849,7 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 </div>
 
 </div>
-<script src="shop.js?v=20"></script>
+<script src="shop.js?v=21"></script>
 <script>
 {
 const SU=['♠','♥','♦','♣'],RN={10:'10',11:'J',12:'Q',13:'K',14:'A'},RC={10:'T',11:'J',12:'Q',13:'K',14:'A'};
@@ -1015,7 +1031,7 @@ const DEN=[[100,'#25272b'],[25,'#1f9a5c'],[5,'#d8323a']];
 // The free defaults are repeated here so the tables still work if shop.js fails to load.
 const BUNDLES=window.SHOP_BUNDLES||[],ITEMS=window.SHOP_ITEMS||[];
 const ITEM=Object.fromEntries([{id:'back:classic'},{id:'chips:classic',sides:['#25272b','#1f9a5c','#d8323a'],edge:'#fff'},
-  {id:'table:classic',felt:['#1a7a4c','#0f5233'],rail:'#5a3520',trim:'#7a4a2e'},{id:'win:none'},...ITEMS].map(i=>[i.id,i]));
+  {id:'table:classic',felt:['#151515','#000000'],rail:'#f2f2f2',trim:'#000000'},{id:'win:none'},...ITEMS].map(i=>[i.id,i]));
 const itemOf=(cat,name)=>ITEM[cat+':'+name];
 function backCard(b){const x=b&&itemOf('back',b);return x&&x.art?`<div class="card back art" style="background-image:url(${x.art})" role="img" aria-label="Face-down card"></div>`:'<div class="card back" role="img" aria-label="Face-down card"></div>'}
 function stack(v,max,set){
