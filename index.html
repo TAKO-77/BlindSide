@@ -1132,7 +1132,7 @@ html.tv body :is(#bj,#bank) .bar1{margin:0}html.tv body :is(#bj,#bank) .bjfelt{m
 </div>
 <div class="acts"><button id="bf">Fold</button><button id="bc">Check</button><button id="br">Bet</button></div>
 <div class="rhint" id="rhint"></div>
-<div class="keys">Keys: ← or F fold · ↓ or C check/call · → or R bet/raise · ↑ bet size, or next hand · N next hand</div>
+<div class="keys">Keys: ← or F fold · ↓ or C check/call · → or R bet/raise · ↑ bet size · ← or N next hand</div>
 </div>
 </div>
 <div class="pan lb" id="lb" hidden></div>
@@ -1636,8 +1636,8 @@ document.addEventListener('keydown',e=>{
   if(G.over&&k==='n'){e.preventDefault();next();return}
   // The arrows act too, except on a TV, where the remote needs them to move around.
   const arrows=!document.documentElement.classList.contains('tv')&&!e.repeat&&!e.shiftKey&&!openDlg();
-  if(arrows&&k==='arrowup'){
-    // Up steps through the bet sizes on your turn; between turns it skips ahead or deals the next hand.
+  // Between turns, left skips ahead or deals the next hand. On your turn, up steps through the bet sizes.
+  if(arrows&&(G.wait?k==='arrowup':k==='arrowleft')){
     const q=[...document.querySelectorAll('.q')].filter(x=>!x.disabled);
     const el=G.wait?q[(q.findIndex(x=>x.classList.contains('sel'))+1)%q.length]:['skip','nx','ostart'].map($).find(x=>x&&x.offsetParent&&!x.disabled);
     if(el){e.preventDefault();el.click()}
