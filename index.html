@@ -1637,7 +1637,7 @@ $('study').onchange=()=>{if(ON&&ON.st)show(ON.st);else if(G&&P)render()};
 const V={odds:true,cheat:true,rec:true};
 try{Object.assign(V,JSON.parse(localStorage.getItem('hpt-view')||'{}'))}catch(e){}
 // Blackjack has no odds assistant, so there the switch only looks at the rules panel and the coach.
-const bareOn=()=>{const sc=document.body.dataset.screen;return sc==='bank'?!V.cheat:!V.cheat&&!V.rec&&(!V.odds||sc==='bj')};
+const bareOn=()=>{const sc=document.body.dataset.screen;return sc==='bank'?!V.cheat:!V.cheat&&(!V.odds||sc==='bj')};
 const applyView=()=>{
   $('vodds').checked=V.odds;$('vcheat').checked=V.cheat;$('vrec').checked=V.rec;$('vbare').checked=bareOn();document.body.classList.toggle('bare',bareOn());
   $('game').classList.toggle('no-odds',!V.odds);$('game').classList.toggle('no-cheat',!V.cheat);$('bj').classList.toggle('no-cheat',!V.cheat);$('bank').classList.toggle('no-cheat',!V.cheat);
@@ -1647,8 +1647,8 @@ const applyView=()=>{
 [['vodds','odds'],['vcheat','cheat'],['vrec','rec']].forEach(([id,k])=>$(id).onchange=()=>{V[k]=$(id).checked;applyView()});
 // Just the table: hide every helper at once; turning it off brings back what was on before.
 $('vbare').onchange=()=>{
-  if($('vbare').checked){V.prev={odds:V.odds,cheat:V.cheat,rec:V.rec};V.odds=V.cheat=V.rec=false}
-  else{const p=V.prev&&(V.prev.odds||V.prev.cheat||V.prev.rec)?V.prev:{odds:true,cheat:true,rec:true};Object.assign(V,p)}
+  if($('vbare').checked){V.prev={odds:V.odds,cheat:V.cheat};V.odds=V.cheat=false}
+  else{const p=V.prev&&(V.prev.odds||V.prev.cheat)?V.prev:{odds:true,cheat:true};V.odds=p.odds;V.cheat=p.cheat}
   applyView();
 };
 document.addEventListener('click',e=>{if(!$('view').contains(e.target))$('view').open=false});
