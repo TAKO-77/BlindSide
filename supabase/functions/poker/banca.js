@@ -11,7 +11,7 @@
 export const MIN_BET = 10, BET_MS = 20000, NEXT_MS = 9000, THROW_MS = 3500, RESULT_MS = 4000;
 export const MAX_SEATS = 7, LOG_MAX = 40, HISTORY_MAX = 50;
 export const SPOTS = ["small", "aces", "big"];
-export const MAX_BETS = { small: 1000, aces: 100, big: 1000 };
+export const MAX_BETS = { small: 5000, aces: 500, big: 5000 };
 export const PAYS = { small: 1, aces: 61, big: 1 };
 export const NAMES = { small: "Small", aces: "Aces", big: "Big" };
 

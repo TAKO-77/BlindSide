@@ -88,7 +88,7 @@ test("split makes two hands with their own bets; split aces get one card", () =>
 test("bad moves are refused without changing anything", () => {
   const { st, sec } = table(2, "9S 10D 5H 7C 2D 3D");
   assert.throws(() => B.placeBet(st, sec, 0, 5, 0), /minimum/);
-  assert.throws(() => B.placeBet(st, sec, 0, 5000, 0), /maximum/);
+  assert.throws(() => B.placeBet(st, sec, 0, 5001, 0), /maximum/);
   assert.equal(st.players[0].chips, 1000);
   B.placeBet(st, sec, 0, 100, 0); B.placeBet(st, sec, 1, 100, 0);
   assert.throws(() => B.act(st, sec, 1, "hit", 0), /not your turn/);

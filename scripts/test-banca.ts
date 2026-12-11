@@ -52,7 +52,7 @@ test("bets are checked", () => {
   const st = table(2, 100), put = (o) => () => B.placeBet(st, {}, 0, bet(o), 0);
   assert.throws(put({ small: 5 }), /minimum/);
   assert.throws(put({ small: -50 }), /minimum/);
-  assert.throws(put({ aces: 101 }), /maximum/);
+  assert.throws(put({ aces: 501 }), /maximum/);
   assert.throws(put({ small: 60, big: 60 }), /Not enough/);
   assert.equal(st.players[0].chips, 100);
   B.placeBet(st, {}, 0, bet({ small: 60 }), 0);

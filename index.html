@@ -996,7 +996,7 @@ html.tv body :is(#bj,#bank) .bar1{margin:0}html.tv body :is(#bj,#bank) .bjfelt{m
 </div>
 <section class="setup pan m-off">
 <h2>Blackjack</h2>
-<p class="sub">You against the dealer. 6 decks, blackjack pays 3 to 2, the dealer stands on soft 17. Bets from 10 to 1,000.</p>
+<p class="sub">You against the dealer. 6 decks, blackjack pays 3 to 2, the dealer stands on soft 17. Bets from 10 to 5,000.</p>
 <div class="go"><button type="button" class="prim" id="bjsolo">Play solo</button><span class="small">Bets come straight from your wallet.</span></div>
 </section>
 <section class="setup pan netonly m-on">
@@ -1024,7 +1024,7 @@ html.tv body :is(#bj,#bank) .bar1{margin:0}html.tv body :is(#bj,#bank) .bjfelt{m
 </div>
 <section class="setup pan m-off">
 <h2>French Bank</h2>
-<p class="sub">The Portuguese dice game, Banca Francesa. Small (5, 6, 7) and Big (14, 15, 16) pay 1 to 1, three aces pay 61 to 1. Bets from 10 to 1,000, aces up to 100.</p>
+<p class="sub">The Portuguese dice game, Banca Francesa. Small (5, 6, 7) and Big (14, 15, 16) pay 1 to 1, three aces pay 61 to 1. Bets from 10 to 5,000, aces up to 500.</p>
 <div class="go"><button type="button" class="prim" id="bfsolo">Play solo</button><span class="small">Bets come straight from your wallet.</span></div>
 </section>
 <section class="setup pan netonly m-on">
@@ -2690,7 +2690,7 @@ function bjControls(st,on,me,mi){
     BJSEL=Math.min(BJSEL,max);
     const chip=(v,k)=>`<button type="button" class="chipb" data-v="${v}" style="--k:${k}"${BJSEL+v>max?' disabled':''} aria-label="Add ${v}">${v}</button>`;
     A.innerHTML=`<div class="status" style="min-height:0">${on?`Place your bet. Betting closes in${clk}`:'Place your bet.'}</div>
-      <div class="chips">${chip(10,'#2f6fdb')}${chip(25,'#1f9a5c')}${chip(100,'#25272b')}${chip(500,'#8b5cf6')}</div>
+      <div class="chips">${chip(10,'#2f6fdb')}${chip(25,'#1f9a5c')}${chip(100,'#25272b')}${chip(500,'#8b5cf6')}${chip(1000,'#c8102e')}</div>
       <div class="betrow"><span class="betamt">${nf(BJSEL)}</span><button type="button" id="bjclr"${BJSEL?'':' disabled'}>Clear</button>${BJLAST&&BJLAST<=max?`<button type="button" id="bjrep">Last ${nf(BJLAST)}</button>`:''}<button type="button" id="bjx2"${BJSEL&&BJSEL*2<=max?'':' disabled'}>×2</button><button type="button" class="prim" id="bjdeal"${BJSEL>=BJ.MIN_BET?'':' disabled'}>${on?'Place bet':'Deal'}</button></div>`;
     a.querySelectorAll('.chipb').forEach(x=>x.onclick=()=>{BJSEL=Math.min(max,BJSEL+ +x.dataset.v);bjDraw()});
     b('bjclr',()=>{BJSEL=0;bjDraw()});b('bjrep',()=>{BJSEL=BJLAST;bjDraw()});b('bjx2',()=>{BJSEL=Math.min(max,BJSEL*2);bjDraw()});
@@ -2756,7 +2756,7 @@ const HOUSE={
 // BFD: chips placed on the board but not sent yet. BFA: the throw being shown while the dice roll.
 let BFSOLO=null,BFD=null,BFCHIP=10,BFLAST=null,BFA=null,BFSEEN={table:'',round:-1},bfTimer=0;
 const bfSum=b=>b.small+b.aces+b.big;
-const chipColor=v=>v>=500?'#8b5cf6':v>=100?'#25272b':v>=25?'#1f9a5c':'#2f6fdb';
+const chipColor=v=>v>=1000?'#c8102e':v>=500?'#8b5cf6':v>=100?'#25272b':v>=25?'#1f9a5c':'#2f6fdb';
 // A die is a cube seen from straight above, like the table: only the top face shows at rest. FACE turns a value up.
 const FACE={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};
 const turn=n=>`rotateX(${FACE[n][0]}deg) rotateY(${FACE[n][1]}deg)`;
@@ -2945,7 +2945,7 @@ function bfControls(st,on,me,rolling,open){
     const dbl={small:d.small*2,aces:d.aces*2,big:d.big*2};
     const chip=(v,k)=>`<button type="button" class="chipb" data-v="${v}" style="--k:${k}" data-def="${on?'room':st.round}" aria-pressed="${BFCHIP===v}" aria-label="Chip of ${v}">${v}</button>`;
     A.innerHTML=`<div class="status" style="min-height:0">${on?`Pick a chip, then tap a spot. It plays from the next round. Next throw in${clk}`:'Pick a chip, then tap a spot.'}</div>
-      <div class="chips">${chip(10,'#2f6fdb')}${chip(25,'#1f9a5c')}${chip(100,'#25272b')}${chip(500,'#8b5cf6')}</div>
+      <div class="chips">${chip(10,'#2f6fdb')}${chip(25,'#1f9a5c')}${chip(100,'#25272b')}${chip(500,'#8b5cf6')}${chip(1000,'#c8102e')}</div>
       <div class="betrow"><span class="betamt">${nf(sum)}</span><button type="button" id="bfclr"${sum?'':' disabled'}>Clear</button>${BFLAST&&fits(BFLAST)?`<button type="button" id="bfrep">Last ${nf(bfSum(BFLAST))}</button>`:''}<button type="button" id="bfx2"${sum&&fits(dbl)?'':' disabled'}>×2</button><button type="button" class="prim" id="bfroll"${sum?'':' disabled'}>${on?'Place bet':'Roll'}</button></div>
       <div class="keys" style="margin-top:6px">Keys: S small · A aces · B big · Enter ${on?'place bet':'roll'}</div>`;
     a.querySelectorAll('.chipb').forEach(x=>x.onclick=()=>{BFCHIP=+x.dataset.v;bfDraw()});

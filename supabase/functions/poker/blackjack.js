@@ -10,7 +10,7 @@
 // Insurance when the dealer shows an ace: it costs half the bet and pays 2:1 if the dealer has blackjack.
 // Late surrender: after the peek, on the first two cards of an unsplit hand, half the bet comes back.
 
-export const MIN_BET = 10, MAX_BET = 1000, BET_MS = 20000, TURN_MS = 30000, NEXT_MS = 6000, INS_MS = 15000;
+export const MIN_BET = 10, MAX_BET = 5000, BET_MS = 20000, TURN_MS = 30000, NEXT_MS = 6000, INS_MS = 15000;
 export const MAX_SEATS = 7, DECKS = 6, LOG_MAX = 40;
 const SU = ["♠", "♥", "♦", "♣"], RN = { 11: "J", 12: "Q", 13: "K", 14: "A" };
 
