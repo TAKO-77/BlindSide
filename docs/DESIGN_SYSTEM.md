@@ -81,6 +81,7 @@ On a portrait phone at the poker table, a dialog asks to turn the phone, with **
 - **Segmented controls:** Sign in/Create account and the shop categories sit on `--fill`, with the selected segment in `#636366`.
 - **Recommended action:** a coloured ring around the matching button and a coloured card in the odds assistant.
 - **Shop art:** SVG files in `assets/shop/` (avatars 200×200, card backs 100×140, chip faces 100×100, table overlays 400×240, effect icons 100×100), replaceable file by file. Rarity colours: grey, blue, purple, gold, red; legendary and mythic get a light sweep in the shop, and legendary and mythic avatars glow.
+- **Avatar frames:** SVG ornaments in `assets/shop/frame/` (100×100, the avatar fills radius 34.7), drawn at 144% of the avatar: a still layer and a `-fx` layer that CSS animates. Reduced motion leaves both still.
 - **Avatar:** an emoji on a round coloured background (`.av`, small `.s`, large `.xl`). 16 emoji and 8 colours.
 - **Dialog:** `.modal` with a `.dlg` card (22px corners) over a blurred backdrop, used to join a room and to confirm leaving a table or signing out. On phones it is a bottom sheet.
 - **Blackjack chips:** round bet buttons for 10, 25, 100 and 500, with Clear, Last bet and ×2.
