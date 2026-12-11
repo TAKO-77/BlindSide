@@ -8,6 +8,7 @@ import {
 } from "./engine.ts";
 import * as BJ from "./blackjack.js";
 import * as BF from "./banca.js";
+import * as RL from "./roulette.js";
 import { idleIds, SAVE_MS } from "./idle.js";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
@@ -22,7 +23,7 @@ const STACKS = [1000, 2000, 5000];
 // Returned by an action that changed nothing, so the room is not written or broadcast again.
 const SKIP = Symbol("skip");
 // Games played against the house, each with its own engine. Anything else is poker.
-const HOUSE = { blackjack: BJ, banca: BF };
+const HOUSE = { blackjack: BJ, banca: BF, roulette: RL };
 const gameOf = (g) => (Object.hasOwn(HOUSE, g) ? g : "poker");
 export const AVATARS = ["🦊", "🐼", "🐯", "🦁", "🐸", "🐙", "🦉", "🐺", "🐻", "🐨", "🐵", "🦄", "🐲", "🤠", "😎", "🃏"];
 export const COLORS = ["#d8323a", "#1f9a5c", "#2f6fdb", "#f2bf4a", "#8b5cf6", "#ec4899", "#14b8a6", "#f97316"];
@@ -73,7 +74,7 @@ function harvest(st, sec, fx) {
   for (const p of st.players) {
     const uid = sec.uids[p.id];
     if (!uid || p.bot || p.left) continue;
-    if (house) { if (st.game === "banca" ? BF.staked(p) : p.hands.length) fx.stats.push({ uid, game: st.game, stats: house.roundStats(p) }); continue; }
+    if (house) { if (st.game === "blackjack" ? p.hands.length : house.staked(p)) fx.stats.push({ uid, game: st.game, stats: house.roundStats(p) }); continue; }
     if (!p.inHand || p.start == null) continue;
     const net = p.chips - p.start;
     fx.stats.push({ uid, game: "poker", stats: { hands: 1, won: st.winners.includes(p.id) ? 1 : 0, net, best: Math.max(0, net) } });
@@ -134,7 +135,7 @@ async function signup(b) {
 }
 // Chips a player has at the table, including what is in play, for when a room closes.
 function chipsHeld(st, p) {
-  if (st.game === "banca") return BF.held(st, p);
+  if (st.game === "banca" || st.game === "roulette") return HOUSE[st.game].held(st, p);
   if (st.game === "blackjack") return p.chips + p.bet + (st.phase === "playing" || st.phase === "insurance" ? p.hands.reduce((a, h) => a + h.bet, 0) + (st.phase === "insurance" ? p.ins || 0 : 0) : 0);
   return p.chips + (st.phase === "playing" ? p.total || 0 : 0);
 }
@@ -290,7 +291,7 @@ async function handle(b, req) {
       const { st } = await mutate(b.room, async (st, sec) => {
         const me = st.players[await who(st, sec, b.token)], stack = st.settings.stack;
         const house = HOUSE[st.game];
-        if (house ? (st.game === "banca" ? chipsHeld(st, me) : me.chips + me.bet) >= house.MIN_BET : me.chips > 0) fail("You still have chips.");
+        if (house ? (st.game === "blackjack" ? me.chips + me.bet : chipsHeld(st, me)) >= house.MIN_BET : me.chips > 0) fail("You still have chips.");
         me.chips += stack; me.out = false; me.rebuys = (me.rebuys || 0) + 1;
         log(st, `${me.name} rebuys for ${nf(stack)}`);
       });
@@ -315,13 +316,13 @@ async function handle(b, req) {
         case "start":
           if (!isHost(st, i)) fail("Only the host can start.");
           if (st.phase !== "lobby") fail("A round is already running.");
-          if (st.game === "banca") BF.start(st, sec); else house.openBetting(st, sec); break;
-        case "bet": house.placeBet(st, sec, i, st.game === "banca" ? b.bets : b.amount); break;
+          if (house.start) house.start(st, sec); else house.openBetting(st, sec); break;
+        case "bet": house.placeBet(st, sec, i, st.game === "blackjack" ? b.amount : b.bets); break;
         case "act": if (st.game !== "blackjack") fail("Unknown action."); BJ.act(st, sec, i, b.type); break;
         case "insure": if (st.game !== "blackjack") fail("Unknown action."); BJ.insure(st, sec, i, b.take === true); break;
         case "next":
           if (st.phase !== "over") fail("The round is not over yet.");
-          if (st.game === "banca") fail("The table keeps running.");
+          if (st.game === "banca" || st.game === "roulette") fail("The table keeps running.");
           house.openBetting(st, sec); break;
         default: fail("Unknown action.");
       }

@@ -49,6 +49,10 @@ Solo against the dealer or online with up to 7 players. 6 decks, blackjack pays 
 
 The Portuguese dice game Banca Francesa, solo or online with up to 7 players. Small (5, 6, 7) and Big (14, 15, 16) pay 1 to 1, three aces pay 61 to 1, and any other total is thrown again.
 
+### Roulette
+
+European roulette with one zero and the full betting table, from single numbers to red or black, solo or online with up to 7 players.
+
 ### Home game
 
 A money counter for a real-life night, in euros. Set the buy-in and chips, add players and rebuys, then type each final stack to see who pays whom. Saved nights build up all-time results per player. After you have signed in once it works offline, and it never moves money.
@@ -129,6 +133,7 @@ Run the engine tests (Node 22.18 or later):
 node scripts/test-engine.ts
 node scripts/test-blackjack.ts
 node scripts/test-banca.ts
+node scripts/test-roulette.ts
 ```
 
 To use your own Supabase project, link it and deploy, then set `SBURL` and `SBKEY` in `index.html`:

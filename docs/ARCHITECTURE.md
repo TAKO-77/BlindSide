@@ -25,7 +25,8 @@ Phone / browser ──► index.html (game, bots, odds, UI)        GitHub Pages
 | `supabase/functions/poker/blackjack.js` | Pure blackjack engine (shoe, dealing, insurance, hit/stand/double/split/surrender, dealer, payouts, basic strategy). Plain ES module: the Edge Function uses it for rooms and the page imports it for solo play. |
 | `supabase/functions/poker/banca.js` | Pure French Bank engine (bets, throws, payouts), shared by the Edge Function and the page like `blackjack.js`. |
 | `supabase/migrations/` | Tables, row level security, `load_room` / `save_room`, Realtime publication. |
-| `scripts/test-engine.ts`, `scripts/test-blackjack.ts`, `scripts/test-banca.ts` | `node:assert` tests of the engines. |
+| `supabase/functions/poker/roulette.js` | Pure roulette engine (bets, spin, payouts), shared by the Edge Function and the page like `blackjack.js`. |
+| `scripts/test-engine.ts`, `scripts/test-blackjack.ts`, `scripts/test-banca.ts`, `scripts/test-roulette.ts` | `node:assert` tests of the engines. |
 | `docs/` | Product, design and architecture notes. |
 
 ## 03 Accounts and wallet
@@ -54,4 +55,4 @@ Poker runs in `index.html`; solo blackjack uses `blackjack.js` in the page. The 
 - **App:** push to `main`; GitHub Pages publishes in about a minute.
 - **Database:** `npx supabase db push --remote` (without `--remote` the CLI targets a local stack).
 - **Function:** `npx supabase functions deploy poker --no-verify-jwt`.
-- **Tests:** `node scripts/test-engine.ts`, `node scripts/test-blackjack.ts` and `node scripts/test-banca.ts` (Node 22.18 or later).
+- **Tests:** `node scripts/test-engine.ts`, `node scripts/test-blackjack.ts`, `node scripts/test-banca.ts` and `node scripts/test-roulette.ts` (Node 22.18 or later).
