@@ -705,6 +705,10 @@ button{border:2px solid var(--edge);border-radius:999px}
 .bflay .slot{fill:rgba(0,0,0,.22);stroke:rgba(255,255,255,.12);pointer-events:none}
 .bflay .stake{pointer-events:none}.bflay .stake circle{stroke:#fff;stroke-width:3;stroke-dasharray:6 5}
 .bflay .stake text{font:800 12px var(--fd);fill:#fff}
+.bflay .stake .pz circle{stroke-width:1.5;stroke-dasharray:3 2}.bflay .stake .pz text{font-size:9px}
+.bflay .stake .pz.me circle{stroke:var(--lime);stroke-width:3;stroke-dasharray:none}
+.bflay .stake .pz.wait{opacity:.65}
+.bfdot{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%;border:1px solid #fff}
 #bank .bjspots{align-self:stretch;margin-top:auto}
 .chipb[aria-pressed=true]{outline:3px solid var(--lime);outline-offset:3px}
 .bfbets{font-size:11px;color:#d6d6da;text-align:center}
@@ -2833,6 +2837,19 @@ function bfAdd(spot){
 }
 $('bfboard').onclick=e=>{const b=e.target.closest('[data-spot]');if(b)bfAdd(b.dataset.spot)};
 $('bfboard').onkeydown=e=>{const b=e.target.closest('[data-spot]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();bfAdd(b.dataset.spot)}};
+// A room gives every seat its own place on each spot (board coordinates) and its own colour.
+const BFZONE={big:[[290,145],[262,145],[234,147],[276,174],[430,145],[458,145],[486,147]],
+  small:[[569,178],[537,208],[492,233],[437,250],[283,250],[228,233],[188,212]],
+  aces:[[105,142],[166,141],[170,164],[180,187],[156,200],[131,205],[143,141]]},
+  BFAT={big:[478,156],small:[505,230],aces:[146,211]};
+const bfShort=v=>v<1000?v:+(v/1000).toFixed(1)+'k';
+function bfZoneChips(k,players,meId,inPlay,wait){
+  return players.map((p,i)=>{
+    const me=p.id===meId,a=(me?inPlay:p.bets)[k]||0,w=(me?wait:p.next)?.[k]||0;
+    const [x,y]=BFZONE[k][i%7],chip=(v,dx,dy,cls)=>`<g class="pz${me?' me':''}${cls}" transform="translate(${x-BFAT[k][0]+dx} ${y-BFAT[k][1]+dy})"><circle r="11.5" style="fill:${COLS[i%COLS.length]}"/><text y="3">${bfShort(v)}</text></g>`;
+    return(a?chip(a,0,0,''):'')+(w?chip(w,a?9:0,a?-9:0,' wait'):'');
+  }).join('');
+}
 function bfDraw(){
   const on=!!(ON&&ON.game==='banca'),st=on?ON.st:BFSOLO&&BFSOLO.st;
   if(!st||!BF)return;
@@ -2875,13 +2892,13 @@ function bfDraw(){
     z.setAttribute('tabindex',open?'0':'-1');z.setAttribute('aria-disabled',!open);
     const a=inPlay[k],w=wait?wait[k]:0,coin=(v,x)=>`<g transform="translate(${x} 0)"><circle r="17" style="fill:${chipColor(v)}"/><text y="4">${nf(v)}</text></g>`;
     z.setAttribute('aria-label',`${BF.NAMES[k]}, pays ${BF.PAYS[k]} to 1${a?`, ${nf(a)} in play`:''}${w?`, ${nf(w)} for the next throw`:''}`);
-    setH(document.querySelector(`#bfboard [data-stake="${k}"]`),(a?coin(a,0):'')+(w?coin(w,a?(k==='aces'?20:34):0):''));
+    setH(document.querySelector(`#bfboard [data-stake="${k}"]`),on?bfZoneChips(k,st.players,meId,inPlay,wait):(a?coin(a,0):'')+(w?coin(w,a?(k==='aces'?20:34):0):''));
   }
-  setH($('bfspots'),`<div class="others">${st.players.map(p=>{
+  setH($('bfspots'),`<div class="others">${st.players.map((p,i)=>{
     const isMe=p.id===meId;if(isMe&&!on&&!done)return'';
     const bets=BF.SPOTS.filter(k=>p.bets[k]).map(k=>`${BF.NAMES[k]} ${nf(p.bets[k])}`).join(' · ');
     const net=done&&bfSum(p.bets)?`<span class="res ${p.net>0?'win':p.net<0?'lose':'push'} reveal">${p.net>0?'+'+nf(p.net):p.net<0?'−'+nf(-p.net):'Even'}</span>`:'';
-    return`<div class="spot${isMe?' me':''}" data-pid="${p.id}">${net}<div class="splate">${avh(p.av,p.col,frameCls(p.gear))}<div><div class="nm">${isMe&&on?'You':p.name}${on&&st.hostId===p.id?' <span class="pos">Host</span>':''}</div>${titleTag(p.gear)}<div class="ch">${rolling&&st.result?'…':nf(p.chips)}</div></div></div>${on&&!isMe?`<span class="bfbets">${bets||(p.out?'Needs chips':'')}${p.next&&bfSum(p.next)?`${bets?'<br>':''}Next: ${nf(bfSum(p.next))}`:''}</span>`:''}</div>`}).join('')}</div>`);
+    return`<div class="spot${isMe?' me':''}" data-pid="${p.id}">${net}<div class="splate">${avh(p.av,p.col,frameCls(p.gear))}<div><div class="nm">${on?`<i class="bfdot" style="background:${COLS[i%COLS.length]}"></i>`:''}${isMe&&on?'You':p.name}${on&&st.hostId===p.id?' <span class="pos">Host</span>':''}</div>${titleTag(p.gear)}<div class="ch">${rolling&&st.result?'…':nf(p.chips)}</div></div></div>${on?`<span class="bfbets">${bets||(p.out?'Needs chips':'')}${p.next&&bfSum(p.next)?`${bets?'<br>':''}Next: ${nf(bfSum(p.next))}`:''}</span>`:''}</div>`}).join('')}</div>`);
   if(done&&BFSEEN.won!==st.round){BFSEEN.won=st.round;if(me.net>0)sfx('win')}
   if(done&&!BFSEEN.fx){BFSEEN.fx=1;st.players.forEach(p=>{const k=p.gear&&p.gear.win;
     if(k&&p.net>0)setTimeout(()=>winFx(document.querySelector(`#bfspots .spot[data-pid="${p.id}"] .splate`),k),100)})}
