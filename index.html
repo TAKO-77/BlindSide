@@ -3115,18 +3115,21 @@ function rlWheel(){
   const step=360/37,at=(r,d)=>`${(r*Math.sin(d*Math.PI/180)).toFixed(2)} ${(-r*Math.cos(d*Math.PI/180)).toFixed(2)}`;
   const sector=(r0,r1,i)=>`M${at(r0,(i-.5)*step)}L${at(r1,(i-.5)*step)}A${r1} ${r1} 0 0 1 ${at(r1,(i+.5)*step)}L${at(r0,(i+.5)*step)}A${r0} ${r0} 0 0 0 ${at(r0,(i-.5)*step)}Z`;
   const u='gradientUnits="userSpaceOnUse"';
-  const defs=rlGrad('rl-wood',[[.8,'#3b1c0c'],[.88,'#8a4b22'],[.95,'#5a2c12'],[1,'#2a1307']],'radial',`${u} r="99"`)
-    +rlGrad('rl-track',[[.8,'#1d0d05'],[.9,'#4a250f'],[1,'#7a431d']],'radial',`${u} r="92"`)
+  const defs=rlGrad('rl-wood',[[.8,'#3b1c0c'],[.88,'#8a4b22'],[.95,'#5a2c12'],[1,'#2a1307']],'radial',`${u} cx="0" cy="0" r="99"`)
+    +rlGrad('rl-track',[[.8,'#1d0d05'],[.9,'#4a250f'],[1,'#7a431d']],'radial',`${u} cx="0" cy="0" r="92"`)
     +rlGrad('rl-gold',[[0,'#fff2b8'],[.35,'#d9a441'],[.6,'#8a5f17'],[.8,'#f0cc6a'],[1,'#7a5312']],'linear',`${u} x1="-70" y1="-70" x2="70" y2="70"`)
-    +rlGrad('rl-cone',[[0,'#a2602d'],[.55,'#6e3515'],[1,'#35170a']],'radial',`${u} r="54" fx="-18" fy="-22"`)
+    +rlGrad('rl-chrome',[[0,'#fff'],[.45,'#e4e8ee'],[.65,'#8f97a3'],[1,'#f4f6f9']],'linear',`${u} x1="-30" y1="-30" x2="30" y2="30"`)
+    +rlGrad('rl-cone',[[0,'#4a2416'],[.6,'#22100a'],[1,'#0b0503']],'radial',`${u} cx="0" cy="0" r="54" fx="-18" fy="-22"`)
     +rlGrad('rl-ball',[[0,'#fff'],[.6,'#e8e4da'],[1,'#8d887c']],'radial','cx=".4" cy=".35" r=".7"')
     +rlGrad('rl-red',[[0,'#d21f2f'],[1,'#8c0b16']],'linear','x1="0" y1="0" x2="0" y2="1"')
     +rlGrad('rl-black',[[0,'#2c2e34'],[1,'#101114']],'linear','x1="0" y1="0" x2="0" y2="1"')
     +rlGrad('rl-green',[[0,'#149a4f'],[1,'#0a5c2e']],'linear','x1="0" y1="0" x2="0" y2="1"');
   const diamonds=Array.from({length:8},(_,i)=>`<path d="M0 -89.5L2.2 -86L0 -82.5L-2.2 -86Z" fill="url(#rl-gold)" transform="rotate(${i*45+22.5})"/>`).join('');
   const pockets=RL.WHEEL.map((n,i)=>`<path d="${sector(63,81,i)}" fill="url(#rl-${RL.color(n)})"/><path d="${sector(50,63,i)}" fill="url(#rl-${RL.color(n)})"/><path d="${sector(50,63,i)}" fill="#000" opacity=".38"/><path d="M${at(50,(i+.5)*step)}L${at(81,(i+.5)*step)}" stroke="url(#rl-gold)" stroke-width=".9"/><g transform="rotate(${i*step})"><text y="-69.6">${n}</text></g>`).join('');
-  const arms=Array.from({length:4},(_,i)=>`<g transform="rotate(${i*90+45})"><rect x="-1.8" y="-31" width="3.6" height="31" rx="1.8" fill="url(#rl-gold)"/><circle cy="-31" r="4.2" fill="url(#rl-gold)"/></g>`).join('');
-  svg.innerHTML=`<defs>${defs}</defs><circle r="99" fill="url(#rl-wood)"/><circle r="97.5" fill="none" stroke="url(#rl-gold)" stroke-width="1.5"/><circle r="92" fill="url(#rl-track)" stroke="url(#rl-gold)" stroke-width="1.2"/>${diamonds}<g class="disc"><circle r="82.5" fill="url(#rl-gold)"/>${pockets}<circle r="63" fill="none" stroke="url(#rl-gold)" stroke-width="1.2"/><circle r="50" fill="url(#rl-cone)" stroke="url(#rl-gold)" stroke-width="2.5"/><circle r="38" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1"/>${arms}<circle r="12" fill="url(#rl-gold)"/><circle r="6" fill="url(#rl-cone)"/><circle r="2.5" fill="url(#rl-gold)"/></g><g class="ball"><circle cx="1" cy="-55" r="4.4" fill="#000" opacity=".45"/><circle cy="-56.5" r="4.4" fill="url(#rl-ball)"/></g>`;
+  // The four-pointed handle: chrome, with its shadow thrown on the base.
+  const arm=(fill,more)=>Array.from({length:4},(_,i)=>`<g transform="rotate(${i*90+45})"><rect x="-2.8" y="-34" width="5.6" height="34" rx="2.8" fill="${fill}" ${more}/><circle cy="-35" r="6.2" fill="${fill}" ${more}/></g>`).join('');
+  const arms=`<g opacity=".6" transform="translate(2.5 3)">${arm('#000','')}</g>${arm('url(#rl-chrome)','stroke="#2a1a10" stroke-width=".8"')}`;
+  svg.innerHTML=`<defs>${defs}</defs><circle r="99" fill="url(#rl-wood)"/><circle r="97.5" fill="none" stroke="url(#rl-gold)" stroke-width="1.5"/><circle r="92" fill="url(#rl-track)" stroke="url(#rl-gold)" stroke-width="1.2"/>${diamonds}<g class="disc"><circle r="82.5" fill="url(#rl-gold)"/>${pockets}<circle r="63" fill="none" stroke="url(#rl-gold)" stroke-width="1.2"/><circle r="50" fill="url(#rl-cone)" stroke="url(#rl-gold)" stroke-width="2.5"/><circle r="38" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1"/>${arms}<circle r="13" fill="url(#rl-chrome)" stroke="#2a1a10" stroke-width="1"/><circle r="7" fill="url(#rl-cone)"/><circle r="3.5" fill="url(#rl-chrome)"/></g><g class="ball"><circle cx="1" cy="-55" r="4.4" fill="#000" opacity=".45"/><circle cy="-56.5" r="4.4" fill="url(#rl-ball)"/></g>`;
 }
 // The disc turns until the number is at the top, where the ball comes to rest.
 function rlTurn(n,spin){
