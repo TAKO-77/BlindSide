@@ -720,26 +720,35 @@ button{border:2px solid var(--edge);border-radius:999px}
 .rlwheel{width:200px;height:200px;flex:none}
 .rlwheel text{font:700 7px var(--f);fill:#fff;text-anchor:middle}
 .rlres{display:grid;justify-items:center;gap:4px;min-width:130px}
-.rlres b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid #fff;font:800 24px var(--fd)}
-.rlhist{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:240px}
-.rlhist i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--f);font-style:normal;color:#fff}
+.rlwheel{filter:drop-shadow(0 8px 12px rgba(0,0,0,.65))}
+.rlres b{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:3px solid #d9a441;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.55),inset 0 3px 8px rgba(255,255,255,.18);font:800 25px var(--fd)}
+.rlhist{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;max-width:250px;padding:4px 6px;border-radius:16px;background:rgba(0,0,0,.3)}
+.rlhist:empty{display:none}
+.rlhist i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--f);font-style:normal;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.rlhist i:first-child{width:28px;height:28px;font-size:13px;box-shadow:0 0 0 2px #d9a441}
 .rlres b.red,.rlhist .red{background:#b3121f}.rlres b.black,.rlhist .black{background:#17181b}.rlres b.green,.rlhist .green{background:#0f7a3d}
-.rlboard{display:block;width:100%;max-width:760px;font-family:var(--f);fill:#fff;text-align:center;touch-action:manipulation}
+.rlboard{display:block;width:100%;max-width:760px;font-family:var(--f);fill:#fff;text-align:center;touch-action:manipulation;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
 .rlboard.tall{max-width:400px}
-.rlboard text{text-anchor:middle;dominant-baseline:central;pointer-events:none;font:800 17px var(--fd)}
-.rlboard .out{font-size:14px;letter-spacing:.04em}
-.rlboard .cell{stroke:rgba(255,255,255,.6);stroke-width:1.5;cursor:pointer;fill:rgba(255,255,255,.03)}
-.rlboard .cell.red{fill:#b3121f}.rlboard .cell.black{fill:#17181b}.rlboard .cell.green{fill:#0f7a3d}
+.rlboard text{text-anchor:middle;dominant-baseline:central;pointer-events:none;font:800 18px Georgia,"Times New Roman",serif;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:2}
+.rlboard .out{font-size:15px;letter-spacing:.06em;fill:#f7ecc6}
+.rlboard .cloth{fill:#0d5c36;stroke:#d9a441;stroke-width:3}
+.rlboard .cell{stroke:#e7cf8a;stroke-width:1.5;cursor:pointer;fill:rgba(255,255,255,.04)}
+.rlboard .cell.red{fill:url(#rl-red)}.rlboard .cell.black{fill:url(#rl-black)}.rlboard .cell.green{fill:url(#rl-green)}
+.rlboard .dia{stroke:#e7cf8a;stroke-width:1.5;pointer-events:none}
 .rlboard .hot{fill:transparent;cursor:pointer;pointer-events:all}
 .rlboard.off :is(.cell,.hot){cursor:default}
+@media(hover:hover){.rlboard:not(.off) .cell:not([data-n]):hover{fill:rgba(255,255,255,.14)}}
 .rlboard .cell.lit{stroke:var(--lime);stroke-width:3.5;filter:brightness(1.5)}
 .rlboard .cell.won{stroke:var(--lime);stroke-width:5;filter:brightness(1.4)}
 .rlboard .hot:focus-visible{outline:none;stroke:var(--lime);stroke-width:3}.rlboard .cell:focus-visible{outline:none;stroke:var(--lime);stroke-width:4}
 .rlboard .chips0{pointer-events:none}
-.rlboard .chips0 circle{stroke:#fff;stroke-width:2;stroke-dasharray:4 3}
-.rlboard .chips0 text{font-size:10px}
-.rlboard .chips0 .me circle{stroke:var(--lime);stroke-dasharray:none}
-.rlboard .chips0 .lost{opacity:.3}
+.rlboard .chip{filter:drop-shadow(0 2.5px 1.5px rgba(0,0,0,.6))}
+.rlboard .chip .edge{stroke:#fff;stroke-width:3;stroke-dasharray:5 5}
+.rlboard .chip .in{fill:rgba(0,0,0,.18);stroke:rgba(255,255,255,.85);stroke-width:1}
+.rlboard .chip text{font:800 10px var(--fd);stroke-width:2.5}
+.rlboard .chip.me .edge{stroke-dasharray:5 3.2}
+.rlboard .chip.lost{opacity:.3}
+.rlboard .dolly{fill:#f4efe2;stroke:#8a5f17;stroke-width:1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}
 #rl .bjspots{align-self:stretch;margin-top:auto}
 @media(max-width:560px){#rl .bjfelt{padding:8px 4px 20px}.rlwheel{width:160px;height:160px}.rlres{min-width:100px}.rlres b{width:46px;height:46px;font-size:19px}}
 @media(orientation:landscape) and (max-height:520px){#rl .bjfelt{min-height:0;padding:6px 6px 14px;gap:4px}.rltop{margin-top:0}.rlwheel{width:120px;height:120px}.rlres b{width:38px;height:38px;font-size:16px}.rlboard{max-width:520px}}
@@ -3082,25 +3091,42 @@ function rlBoard(){
   if(svg.dataset.layout===layout)return;
   svg.dataset.layout=layout;svg.classList.toggle('tall',tall);
   const[w,h]=tall?[4.6*64,14*42]:[14*48,4.6*56];
-  svg.setAttribute('viewBox',`-2 -2 ${w+4} ${h+4}`);
+  svg.setAttribute('viewBox',`-12 -12 ${w+24} ${h+24}`);
   const spot=k=>`data-spot="${k}" role="button" aria-label="${RL.BETS[k].name}, pays ${RL.pays(k)} to 1"`;
   let cells='',text='',hot='';
+  const diamond=(k,x)=>{const[px,py]=rlPoint(x.at[0],x.at[1]),[w2,h2]=tall?[15,27]:[27,15];return`<path class="dia" d="M${px-w2} ${py}L${px} ${py-h2}L${px+w2} ${py}L${px} ${py+h2}Z" fill="url(#rl-${k})"/>`};
   for(const[k,x]of Object.entries(RL.BETS)){
     if(!x.inside){
-      cells+=rlBox(x.box,`cell ${k==='red'||k==='black'?k:''}`,spot(k));
-      text+=rlText(x.at[0],x.at[1],x.label,'out',tall&&!k.startsWith('col'));
+      cells+=rlBox(x.box,'cell',spot(k));
+      text+=k==='red'||k==='black'?diamond(k,x):rlText(x.at[0],x.at[1],x.label,'out',tall&&!k.startsWith('col'));
     }else if(x.nums.length===1){
       const n=x.nums[0],box=n?[Math.floor((n-1)/3),(n-1)%3,Math.floor((n-1)/3)+1,(n-1)%3+1]:[-1,0,0,3];
       cells+=rlBox(box,`cell ${RL.color(n)}`,`${spot(k)} data-n="${n}"`);text+=rlText(x.at[0],x.at[1],n,'');
     }else{const[px,py]=rlPoint(x.at[0],x.at[1]);hot+=`<circle class="hot" cx="${px}" cy="${py}" r="11" ${spot(k)}/>`}
   }
-  svg.innerHTML=cells+text+hot+'<g class="chips0"></g>';
+  // The felt under the bets, with the rounded end that holds the zero.
+  svg.innerHTML=`<rect class="cloth" x="-9" y="-9" width="${w+18}" height="${h+18}" rx="22"/>`+cells+text+hot+'<g class="chips0"></g>';
 }
 RLTALL.addEventListener('change',()=>{if(document.body.dataset.screen==='rl')rlDraw()});
+// Wood, brass and ivory. The gradients are defined with the wheel and used by the betting cloth too.
+const rlGrad=(id,stops,type='radial',more='')=>`<${type}Gradient id="${id}" ${more}>${stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</${type}Gradient>`;
 function rlWheel(){
   const svg=$('rlwheel');if(svg.firstChild)return;
-  const step=360/37,at=(r,d)=>`${(r*Math.sin(d*Math.PI/180)).toFixed(2)} ${(-r*Math.cos(d*Math.PI/180)).toFixed(2)}`,fill={red:'#b3121f',black:'#17181b',green:'#0f7a3d'};
-  svg.innerHTML=`<circle r="99" fill="#5a2f16"/><g class="disc">${RL.WHEEL.map((n,i)=>`<path d="M0 0L${at(90,(i-.5)*step)}A90 90 0 0 1 ${at(90,(i+.5)*step)}Z" fill="${fill[RL.color(n)]}" stroke="#d9a441" stroke-width=".7"/><g transform="rotate(${i*step})"><text y="-80">${n}</text></g>`).join('')}<circle r="52" fill="#7a3f1d" stroke="#d9a441" stroke-width="2"/><circle r="12" fill="#d9a441"/></g><g class="ball"><circle cy="-64" r="5" fill="#fff"/></g>`;
+  const step=360/37,at=(r,d)=>`${(r*Math.sin(d*Math.PI/180)).toFixed(2)} ${(-r*Math.cos(d*Math.PI/180)).toFixed(2)}`;
+  const sector=(r0,r1,i)=>`M${at(r0,(i-.5)*step)}L${at(r1,(i-.5)*step)}A${r1} ${r1} 0 0 1 ${at(r1,(i+.5)*step)}L${at(r0,(i+.5)*step)}A${r0} ${r0} 0 0 0 ${at(r0,(i-.5)*step)}Z`;
+  const u='gradientUnits="userSpaceOnUse"';
+  const defs=rlGrad('rl-wood',[[.8,'#3b1c0c'],[.88,'#8a4b22'],[.95,'#5a2c12'],[1,'#2a1307']],'radial',`${u} r="99"`)
+    +rlGrad('rl-track',[[.8,'#1d0d05'],[.9,'#4a250f'],[1,'#7a431d']],'radial',`${u} r="92"`)
+    +rlGrad('rl-gold',[[0,'#fff2b8'],[.35,'#d9a441'],[.6,'#8a5f17'],[.8,'#f0cc6a'],[1,'#7a5312']],'linear',`${u} x1="-70" y1="-70" x2="70" y2="70"`)
+    +rlGrad('rl-cone',[[0,'#a2602d'],[.55,'#6e3515'],[1,'#35170a']],'radial',`${u} r="54" fx="-18" fy="-22"`)
+    +rlGrad('rl-ball',[[0,'#fff'],[.6,'#e8e4da'],[1,'#8d887c']],'radial','cx=".4" cy=".35" r=".7"')
+    +rlGrad('rl-red',[[0,'#d21f2f'],[1,'#8c0b16']],'linear','x1="0" y1="0" x2="0" y2="1"')
+    +rlGrad('rl-black',[[0,'#2c2e34'],[1,'#101114']],'linear','x1="0" y1="0" x2="0" y2="1"')
+    +rlGrad('rl-green',[[0,'#149a4f'],[1,'#0a5c2e']],'linear','x1="0" y1="0" x2="0" y2="1"');
+  const diamonds=Array.from({length:8},(_,i)=>`<path d="M0 -89.5L2.2 -86L0 -82.5L-2.2 -86Z" fill="url(#rl-gold)" transform="rotate(${i*45+22.5})"/>`).join('');
+  const pockets=RL.WHEEL.map((n,i)=>`<path d="${sector(63,81,i)}" fill="url(#rl-${RL.color(n)})"/><path d="${sector(50,63,i)}" fill="url(#rl-${RL.color(n)})"/><path d="${sector(50,63,i)}" fill="#000" opacity=".38"/><path d="M${at(50,(i+.5)*step)}L${at(81,(i+.5)*step)}" stroke="url(#rl-gold)" stroke-width=".9"/><g transform="rotate(${i*step})"><text y="-69.6">${n}</text></g>`).join('');
+  const arms=Array.from({length:4},(_,i)=>`<g transform="rotate(${i*90+45})"><rect x="-1.8" y="-31" width="3.6" height="31" rx="1.8" fill="url(#rl-gold)"/><circle cy="-31" r="4.2" fill="url(#rl-gold)"/></g>`).join('');
+  svg.innerHTML=`<defs>${defs}</defs><circle r="99" fill="url(#rl-wood)"/><circle r="97.5" fill="none" stroke="url(#rl-gold)" stroke-width="1.5"/><circle r="92" fill="url(#rl-track)" stroke="url(#rl-gold)" stroke-width="1.2"/>${diamonds}<g class="disc"><circle r="82.5" fill="url(#rl-gold)"/>${pockets}<circle r="63" fill="none" stroke="url(#rl-gold)" stroke-width="1.2"/><circle r="50" fill="url(#rl-cone)" stroke="url(#rl-gold)" stroke-width="2.5"/><circle r="38" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1"/>${arms}<circle r="12" fill="url(#rl-gold)"/><circle r="6" fill="url(#rl-cone)"/><circle r="2.5" fill="url(#rl-gold)"/></g><g class="ball"><circle cx="1" cy="-55" r="4.4" fill="#000" opacity=".45"/><circle cy="-56.5" r="4.4" fill="url(#rl-ball)"/></g>`;
 }
 // The disc turns until the number is at the top, where the ball comes to rest.
 function rlTurn(n,spin){
@@ -3111,7 +3137,7 @@ function rlTurn(n,spin){
   if(spin){
     const ease={duration:4000,easing:'cubic-bezier(.15,.6,.25,1)'};
     disc.animate([{transform:`rotate(${rlAngle}deg)`},{transform:`rotate(${end+1440}deg)`}],ease);
-    ball.animate([{transform:'rotate(0deg) scale(1.42)'},{transform:'rotate(-1800deg) scale(1.38)',offset:.7},{transform:'rotate(-2160deg) scale(1)'}],ease);
+    ball.animate([{transform:'rotate(0deg) scale(1.55)'},{transform:'rotate(-1500deg) scale(1.54)',offset:.55},{transform:'rotate(-1890deg) scale(1.12)',offset:.76},{transform:'rotate(-1990deg) scale(1.28)',offset:.83},{transform:'rotate(-2070deg) scale(1.02)',offset:.9},{transform:'rotate(-2120deg) scale(1.1)',offset:.94},{transform:'rotate(-2160deg) scale(1)'}],ease);
   }
   rlAngle=end;
 }
@@ -3191,9 +3217,14 @@ function rlChips(st,meId,on,mine,done){
       // On an outside bet the chip sits beside the label.
       const x0=RL.BETS[k],[x,y0]=rlPoint(...x0.at),col=k.startsWith('col'),aside=x0.inside?0:col?16:k.startsWith('doz')?50:30;
       const y=y0+(RLTALL.matches?(col?12:aside):(col?aside:0)),x1=x+(!RLTALL.matches&&!col?aside:0);
-      return`<g class="${isMe?'me':''}${done&&!RL.BETS[k].nums.includes(st.result)?' lost':''}" transform="translate(${x1+dx} ${y+dy})"><circle r="${isMe?12:8}" style="fill:${on?COLS[i%COLS.length]:chipColor(v)}"/>${isMe?`<text>${bfShort(v)}</text>`:''}</g>`;
+      return`<g class="chip ${isMe?'me':''}${done&&!RL.BETS[k].nums.includes(st.result)?' lost':''}" transform="translate(${x1+dx} ${y+dy})"><circle class="edge" r="${isMe?13:9}" style="fill:${on?COLS[i%COLS.length]:chipColor(v)}"/><circle class="in" r="${isMe?8.5:5}"/>${isMe?`<text>${bfShort(v)}</text>`:''}</g>`;
     }).join('');
-  }).join('');
+  }).join('')+rlMarker(st,done);
+}
+function rlMarker(st,done){
+  if(!done)return'';
+  const[x,y]=rlPoint(...RL.BETS[st.result].at);
+  return`<g class="dolly" transform="translate(${x+15} ${y-9}) scale(.7)"><ellipse cy="8" rx="11" ry="4.5"/><path d="M-6 8L-4 -8H4L6 8Z"/><circle cy="-10" r="6"/></g>`;
 }
 function rlDraw(){
   const{on,st,me}=rlTable();
