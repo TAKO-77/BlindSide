@@ -8,6 +8,7 @@ import {
 } from "./engine.ts";
 import * as BJ from "./blackjack.js";
 import * as BF from "./banca.js";
+import { idleIds, SAVE_MS } from "./idle.js";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
@@ -159,6 +160,25 @@ function keepResult(st, p, cashed) {
   else st.past.push({ name: p.name, av: p.av, col: p.col, net });
 }
 
+// Takes a seat out of the room and sends its chips back to the wallet.
+function removeSeat(st, sec, fx, i) {
+  const me = st.players[i], uid = sec.uids[me.id];
+  delete sec.tokens[me.id];
+  if (sec.seen) delete sec.seen[me.id];
+  if (HOUSE[st.game]) {
+    const amount = HOUSE[st.game].leave(st, sec, i);
+    keepResult(st, me, amount); fx.pay.push({ uid, amount }); return;
+  }
+  keepResult(st, me, me.chips);
+  if (st.phase === "playing") {
+    // Keep the seat until the hand ends so indices (dealer, blinds, turn) stay valid.
+    if (inPlay(me)) { if (st.cur === i) act(st, i, "fold"); else { me.folded = true; me.tag = "Fold"; me.tk = "f"; } }
+    fx.pay.push({ uid, amount: me.chips }); me.chips = 0;
+    me.left = true; log(st, `${me.name} leaves the table`); advance(st, sec);
+  } else { fx.pay.push({ uid, amount: me.chips }); log(st, `${me.name} leaves the table`); st.players.splice(i, 1); }
+  if (me.id === st.hostId) st.hostId = (st.players.find((p) => !p.bot && !p.left) || {}).id || null;
+}
+
 // ---------- actions ----------
 async function handle(b, req) {
   const a = b.action;
@@ -202,7 +222,7 @@ async function handle(b, req) {
     if (mine(st0, sec0)) {
       const { st, out } = await mutate(b.room, (st, sec) => {
         const p = mine(st, sec); if (!p) fail("Try joining again.", 409);
-        sec.tokens[p.id] = h; Object.assign(p, { av: me.avatar, col: me.color, gear: gearOf(me) }); return p.id;
+        sec.tokens[p.id] = h; (sec.seen = sec.seen || {})[p.id] = Date.now(); Object.assign(p, { av: me.avatar, col: me.color, gear: gearOf(me) }); return p.id;
       });
       return { room: st.code, playerId: out, token, state: st };
     }
@@ -214,7 +234,7 @@ async function handle(b, req) {
         if (mine(st, sec)) fail("You are already at this table.", 409);
         const base = { id, name: me.username, av: me.avatar, col: me.color, gear: gearOf(me), bot: false, chips: st.settings.stack };
         st.players.push(house ? house.seat(base) : seat(base));
-        sec.tokens[id] = h; sec.uids[id] = me.id;
+        sec.tokens[id] = h; sec.uids[id] = me.id; (sec.seen = sec.seen || {})[id] = Date.now();
         if (!st.hostId) st.hostId = id;
         log(st, `${me.username} sits down` + (st.phase === "playing" ? (house ? " and plays from the next round" : " and plays from the next hand") : ""));
       });
@@ -225,6 +245,28 @@ async function handle(b, req) {
     const { state: st, secret: sec } = await load(b.room);
     const i = await who(st, sec, b.token);
     return { cards: (sec.holes || {})[st.players[i].id] || [], state: st };
+  }
+  // Every open page reports in. "active" means its player touched it since the last report.
+  // Each report also removes whoever has been quiet too long, closed pages included.
+  if (a === "here") {
+    const { st, out } = await mutate(b.room, async (st, sec, fx) => {
+      const me = st.players[await who(st, sec, b.token)].id, now = Date.now(), seen = sec.seen || (sec.seen = {});
+      let changed = false;
+      // Only pages that report are swept: an older page still open would otherwise be thrown out.
+      const reports = sec.reports || (sec.reports = {});
+      if (!reports[me]) { reports[me] = true; changed = true; }
+      if (b.active === true && now - (seen[me] || 0) >= SAVE_MS) { seen[me] = now; changed = true; }
+      for (const p of st.players) if (!p.bot && !p.left && !seen[p.id]) { seen[p.id] = now; changed = true; }
+      const idle = idleIds(st, seen, now).filter((id) => reports[id]);
+      for (const id of idle) {
+        const i = st.players.findIndex((p) => p.id === id && !p.left);
+        if (i < 0) continue;
+        log(st, `${st.players[i].name} was idle for 3 minutes`);
+        removeSeat(st, sec, fx, i);
+      }
+      return changed || idle.length ? { gone: idle.includes(me) } : SKIP;
+    });
+    return { state: st, gone: !!out?.gone };
   }
   if (a === "tick") {
     const { st } = await mutate(b.room, (st, sec) => {
@@ -258,22 +300,8 @@ async function handle(b, req) {
   // Everything below needs a seat.
   const res = await mutate(b.room, async (st, sec, fx) => {
     const i = await who(st, sec, b.token), me = st.players[i], uid = sec.uids[me.id];
-    if (a === "leave") {
-      delete sec.tokens[me.id];
-      if (HOUSE[st.game]) {
-        const amount = HOUSE[st.game].leave(st, sec, i);
-        keepResult(st, me, amount); fx.pay.push({ uid, amount }); return null;
-      }
-      keepResult(st, me, me.chips);
-      if (st.phase === "playing") {
-        // Keep the seat until the hand ends so indices (dealer, blinds, turn) stay valid.
-        if (inPlay(me)) { if (st.cur === i) act(st, i, "fold"); else { me.folded = true; me.tag = "Fold"; me.tk = "f"; } }
-        fx.pay.push({ uid, amount: me.chips }); me.chips = 0;
-        me.left = true; log(st, `${me.name} leaves the table`); advance(st, sec);
-      } else { fx.pay.push({ uid, amount: me.chips }); log(st, `${me.name} leaves the table`); st.players.splice(i, 1); }
-      if (me.id === st.hostId) st.hostId = (st.players.find((p) => !p.bot && !p.left) || {}).id || null;
-      return null;
-    }
+    (sec.seen = sec.seen || {})[me.id] = Date.now();
+    if (a === "leave") { removeSeat(st, sec, fx, i); return null; }
     if (a === "emote") {
       const pack = Object.hasOwn(EMOTES, me.gear?.emote) ? EMOTES[me.gear.emote] : [];
       if (!EMOTES.classic.includes(b.k) && !pack.includes(b.k)) fail("You don't have that reaction.");

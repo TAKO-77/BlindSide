@@ -2,6 +2,7 @@
 // Run from the repo root: node scripts/test-engine.ts  (Node 22.18+ runs .ts files directly)
 import assert from "node:assert/strict";
 import { score, cat, NAMES, seat, startHand, act, advance, showdown, potSize, BB, SB } from "../supabase/functions/poker/engine.ts";
+import { idleIds, IDLE_MS, SAVE_MS } from "../supabase/functions/poker/idle.js";
 
 let passed = 0;
 const test = (name, fn) => { try { fn(); passed++; } catch (e) { console.error(`FAIL ${name}\n`, e); process.exitCode = 1; } };
@@ -108,6 +109,21 @@ test("a check facing a bet is refused", () => {
   if (st.phase !== "playing") return;
   const p = st.players[st.cur];
   if (st.curBet > p.bet) assert.throws(() => act(st, st.cur, "check"), /can't check/);
+});
+
+test("a seat is idle after three quiet minutes; bots and leavers are ignored", () => {
+  const players = [{ id: "a" }, { id: "b" }, { id: "c", bot: true }, { id: "d", left: true }];
+  const seen = { a: 0, b: 1, c: 0, d: 0 };
+  assert.deepEqual(idleIds({ players }, seen, IDLE_MS + SAVE_MS), ["a"]);
+});
+
+test("an idle seat keeps its place while it has cards to play for", () => {
+  const seen = { a: 0 }, late = IDLE_MS + SAVE_MS;
+  const poker = { phase: "playing", players: [{ id: "a", inHand: true }] };
+  assert.deepEqual(idleIds(poker, seen, late), []);
+  poker.players[0].folded = true;
+  assert.deepEqual(idleIds(poker, seen, late), ["a"]);
+  assert.deepEqual(idleIds({ game: "blackjack", phase: "playing", players: [{ id: "a", hands: [{}] }] }, seen, late), []);
 });
 
 console.log(`${passed} tests passed${process.exitCode ? ", some failed" : ""}`);
