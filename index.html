@@ -2712,7 +2712,7 @@ function bjControls(st,on,me,mi){
         <div class="acts bjacts" style="margin-top:10px"><button type="button" id="bjhit">Hit</button><button type="button" id="bjstand" data-def="${st.round}.${st.cur.h}">Stand</button><button type="button" id="bjdbl"${cd?'':' disabled'}>Double</button><button type="button" id="bjsplit"${cp?'':' disabled'}>Split</button></div>
         ${cs?`<div class="bjsub"><button type="button" id="bjsur">Surrender · get ${nf(Math.floor(h.bet/2))} back</button></div>`:''}
         ${rec?`<div class="rhint" style="margin-top:10px">Recommended: <b style="color:${ACOL[rec]}">${rec[0].toUpperCase()+rec.slice(1)}</b>. ${bjWhy(rec,h.cards,st.dealer.cards[0])}</div>`:''}
-        <div class="keys" style="margin-top:6px">Keys: H hit · S stand · D double · P split${cs?' · R surrender':''}</div>`;
+        <div class="keys" style="margin-top:6px">Keys: ↓ or H hit · ← or S stand · → or D double · P split${cs?' · R surrender':''}</div>`;
       const ids={hit:'bjhit',stand:'bjstand',double:'bjdbl',split:'bjsplit',surrender:'bjsur'};
       Object.entries(ids).forEach(([t,id])=>{const e=$(id);if(!e)return;e.onclick=()=>{a.querySelectorAll('button').forEach(x=>x.disabled=true);a._h=null;if(t==='stand')sfx('check');if(t==='surrender')sfx('fold');if(on)send('act',{type:t});else soloDo(()=>BJ.act(SOLO.st,SOLO.sec,0,t,0))};if(rec===t){e.classList.add('rec');e.style.setProperty('--rc',ACOL[t])}});
     }
@@ -2729,6 +2729,13 @@ document.addEventListener('keydown',e=>{
   const ids={h:['bjhit'],s:['bjstand'],d:['bjdbl'],p:['bjsplit'],r:['bjsur'],i:['bjins'],n:['bjnext','bjnoins'],enter:['bjdeal']}[e.key.toLowerCase()]||[],el=ids.map($).find(Boolean);
   if(el&&!el.disabled){e.preventDefault();el.click()}
 });
+
+// Arrows play the hand, as at the poker table. Captured so they run before the arrow navigation, and left to it on a TV.
+document.addEventListener('keydown',e=>{
+  if(document.body.dataset.screen!=='bj'||document.documentElement.classList.contains('tv')||e.target.tagName==='INPUT'||e.repeat||e.shiftKey||e.ctrlKey||e.metaKey||e.altKey||openDlg())return;
+  const el=$({ArrowLeft:'bjstand',ArrowDown:'bjhit',ArrowRight:'bjdbl'}[e.key]||'');
+  if(el&&!el.disabled){e.preventDefault();el.click()}
+},true);
 
 // ---------- French Bank ----------
 // Same split as blackjack: the rules live in banca.js, shared with the server.
