@@ -494,6 +494,13 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .wfx .ring{width:110px;height:110px;margin:-55px;border-radius:50%;border:4px dashed var(--k);box-shadow:0 0 18px var(--k),inset 0 0 18px var(--k);box-sizing:border-box}
 .wfx .shard{width:12px;height:18px;margin:-9px -6px;background:linear-gradient(135deg,#fff,var(--k));clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%)}
 .wfx .rays{width:220px;height:220px;margin:-110px;border-radius:50%;background:repeating-conic-gradient(rgba(255,224,130,.75) 0 7deg,transparent 7deg 24deg);-webkit-mask:radial-gradient(circle,#000 15%,transparent 68%);mask:radial-gradient(circle,#000 15%,transparent 68%)}
+.wfx svg{position:absolute;left:0;top:0;overflow:visible;opacity:0}.wfx svg g path{opacity:1}
+.wfx .quake{width:100px;height:44px;margin:-22px -50px;border-radius:50%;border:4px solid var(--k);box-shadow:0 0 16px var(--k),inset 0 0 10px var(--k);box-sizing:border-box}
+.wfx .storm{width:420px;height:420px;margin:-260px -210px;border-radius:50%;background:radial-gradient(circle,rgba(4,8,24,.8),transparent 68%)}
+.wfx .flash{width:300px;height:200px;margin:-100px -150px;border-radius:50%;background:radial-gradient(ellipse,var(--k),transparent 65%)}
+.wfx .smoke{width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle,var(--k),transparent 70%)}
+.wfx .coin{width:18px;height:18px;margin:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,var(--k) 45%,#a86f0a);box-shadow:inset 0 0 0 2.5px #c98d16,0 0 6px rgba(255,200,60,.6)}
+.wfx .glint{width:16px;height:16px;margin:-8px;background:var(--k);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .wfx img{position:absolute;left:0;top:0;width:90px;height:90px;margin:-45px;opacity:0}
 @media(max-width:440px){.brand span{display:none}}
 @media(max-width:560px){.shop{margin-top:14px;gap:10px}.shsum{width:100%;justify-items:center;margin:0}.shgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shopit{padding:8px;border-radius:14px}.shpv{height:96px;--cw:38px}.shpv .shfelt{width:112px;height:66px;border-width:5px;--cw:16px}.pvd .shpv{height:190px;--cw:70px}.pvd .shpv .shfelt{width:250px;height:140px;--cw:34px}}
@@ -660,15 +667,15 @@ button{border:2px solid var(--edge);border-radius:999px}
 .bftop{display:grid;gap:12px}
 #bank .dice{--die:44px;position:relative;gap:20px;padding:18px 0 14px}
 .dice{display:flex;justify-content:center;gap:10px;min-height:var(--die,54px)}
-.die{width:var(--die,54px);height:var(--die,54px);box-sizing:border-box;padding:7px;border-radius:22%;background:linear-gradient(135deg,var(--d1,#fff) 55%,var(--d2,#d9dadd));box-shadow:0 3px 0 var(--de,#999),0 4px 10px rgba(0,0,0,.45);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center}
-.die i{width:78%;aspect-ratio:1;border-radius:50%;background:var(--dp,#111)}
-.die.one i{background:var(--do,#d8323a)}
+.die{width:var(--die,54px);height:var(--die,54px);box-sizing:border-box;padding:7px;border-radius:22%;background:radial-gradient(circle at 26% 18%,rgba(255,255,255,.34),transparent 48%),linear-gradient(135deg,var(--d1,#fff) 55%,var(--d2,#d9dadd));box-shadow:inset 0 2px 2px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.28),inset 0 0 0 var(--dr,0px) var(--de,#999),0 3px 0 var(--de,#999),0 4px 10px rgba(0,0,0,.45);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center}
+.die i{width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.6),transparent 52%) var(--dp,#111);box-shadow:inset 0 -1px 2px rgba(0,0,0,.35),0 0 var(--dg,0px) var(--dp,#111)}
+.die.one i{background-color:var(--do,#d8323a)}
 .die.blank{opacity:.18}
 /* Dice on the table are cubes, thrown with the Web Animations API (throwDice). */
 .die3{width:var(--die,54px);height:var(--die,54px);perspective:400px}
 .cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
-.face{position:absolute;inset:0;box-sizing:border-box;padding:7px;border-radius:12%;background:linear-gradient(135deg,var(--d1,#fff) 55%,var(--d2,#d9dadd));border:1px solid var(--de,#b9bbc0);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;backface-visibility:hidden}
-.face i{width:78%;aspect-ratio:1;border-radius:50%;background:var(--dp,#111)}.face.one i{background:var(--do,#d8323a)}
+.face{position:absolute;inset:0;box-sizing:border-box;padding:7px;border-radius:14%;box-shadow:inset 0 2px 2px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.28);background:radial-gradient(circle at 26% 18%,rgba(255,255,255,.34),transparent 48%),linear-gradient(135deg,var(--d1,#fff) 55%,var(--d2,#d9dadd));border:var(--dr,1px) solid var(--de,#b9bbc0);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;backface-visibility:hidden}
+.face i{width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.6),transparent 52%) var(--dp,#111);box-shadow:inset 0 -1px 2px rgba(0,0,0,.35),0 0 var(--dg,0px) var(--dp,#111)}.face.one i{background-color:var(--do,#d8323a)}
 .f1{transform:translateZ(calc(var(--die,54px)/2))}.f6{transform:rotateY(180deg) translateZ(calc(var(--die,54px)/2))}
 .f2{transform:rotateY(90deg) translateZ(calc(var(--die,54px)/2))}.f5{transform:rotateY(-90deg) translateZ(calc(var(--die,54px)/2))}
 .f3{transform:rotateX(90deg) translateZ(calc(var(--die,54px)/2))}.f4{transform:rotateX(-90deg) translateZ(calc(var(--die,54px)/2))}
@@ -864,9 +871,14 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 .pvd .shpv .av.xl[class*=" fr-"]{width:140px;height:140px;font-size:74px}
 @media(max-width:560px){.shpv .av.xl[class*=" fr-"]{width:58px;height:58px;font-size:30px}.pvd .shpv .av.xl[class*=" fr-"]{width:124px;height:124px;font-size:66px}}
 @media(max-height:520px){.pvd .shpv .av.xl[class*=" fr-"]{width:76px;height:76px;font-size:40px}}
-.shsave{display:inline-block;font-style:normal;font-weight:800;font-size:11px;text-transform:uppercase;color:#0b1204;background:var(--lime);border-radius:999px;padding:1px 7px;white-space:nowrap}
-.shset .si{display:grid;place-items:center;width:24px;height:24px}.shset .sidie{--die:20px}.shset .sidie .die{padding:3px;box-shadow:0 2px 0 var(--de,#999)}.shset .sicup svg{height:24px}.shset .sicard{--cw:17px}.shset .sicard .card{transform:none}
-.shset img{width:24px;height:24px}.shset img.tb-i{width:32px}.shset .si{font-size:18px;line-height:24px;text-align:center}
+.shsave{display:inline-block;font-style:normal;font-weight:800;font-size:12px;color:#fff;background:#1f8f55;border-radius:999px;padding:2px 9px;white-space:nowrap}.shsave.gold{background:#a07a26}
+.shopit.set,.dlg.pvd.set{--rc:#e0b458;border-color:rgba(224,180,88,.45)}.shopit.set .shbadge{color:#f0c566;padding:3px 14px}
+.shopit .shpv:has(.shset){height:136px;background:radial-gradient(circle at 50% 30%,#4a3a14,#151310 72%)}
+.shset{filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}.shset img,.shset .si{width:36px;height:36px}.shset .si{display:grid;place-items:center}.shset img.tb-i{width:44px}
+.shset .sidie{--die:25px}.shset .sidie .die{padding:4px}.shset .sicup svg{height:36px}.shset .sicard{--cw:25px}.shset .sicard .card{transform:none}
+.lkimg{width:54px;height:54px}.pvd .shpv .lkimg{width:110px;height:110px}
+@media(max-height:520px){.pvd .shpv .lkimg{width:64px;height:64px}}
+@media(max-width:560px){.shopit .shpv:has(.shset){height:112px}.shset{gap:4px}.shset img,.shset .si{width:27px;height:27px}.shset img.tb-i{width:30px}.shset .sidie{--die:20px}.shset .sidie .die{padding:3px}.shset .sicup svg{height:27px}.shset .sicard{--cw:18px}.lkimg{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.av[class*=" fr-"]::after,.av[class*=" fr-"]::before,.emsay,.emsay span{animation:none!important}}
 /* A wide but short screen (a TV box gives 1280 x 720): the table and the betting buttons share one screen. */
 @media(min-width:1100px) and (min-height:600px) and (max-height:820px){
@@ -1246,8 +1258,9 @@ html.tv body :is(#bj,#bank,#rl) .bar1{margin:0}html.tv body :is(#bj,#bank,#rl) .
 </div>
 
 </main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="cupshade"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".26" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></svg>
 <script src="sound.js?v=1"></script>
-<script src="shop.js?v=27"></script>
+<script src="shop.js?v=29"></script>
 <script>
 {
 const SU=['♠','♥','♦','♣'],RN={10:'10',11:'J',12:'Q',13:'K',14:'A'},RC={10:'T',11:'J',12:'Q',13:'K',14:'A'};
@@ -2032,7 +2045,7 @@ const setItems=b=>b.items.map(id=>ITEM[id]);
 // The server computes the same figure: the pieces still missing, less the collection's discount, rounded down.
 const setMissing=b=>setItems(b).filter(x=>!owns(x)).reduce((a,x)=>a+x.price,0);
 const setPrice=b=>Math.floor(setMissing(b)*(100-b.off)/100);
-const setCost=b=>setMissing(b)?`${nf(setPrice(b))} chips · <s>${nf(setMissing(b))}</s> <em class="shsave">Save ${b.off}%</em>`:'Owned';
+const setCost=b=>setMissing(b)?`${nf(setPrice(b))} chips · <s>${nf(setMissing(b))}</s> <em class="shsave${b.off>25?' gold':''}">-${b.off}%</em>`:'Owned';
 const tableOf=name=>itemOf('table',name)||ITEM['table:classic'];
 function tableApply(){const t=tableOf(gearMine().table),r=document.documentElement.style;
   r.setProperty('--felt',t.felt[0]);r.setProperty('--felt2',t.felt[1]);r.setProperty('--wood',t.rail);r.setProperty('--trim',t.trim);
@@ -2144,24 +2157,74 @@ document.addEventListener('click',e=>document.querySelectorAll('.emo[open]').for
 
 // Big pushes: all-in, or at least this many chips in front of a player.
 const BIG_BET=500;
+// Each bet effect is its own little scene, drawn around the seat.
+const FX_CROWN='<path d="M14 58L8 18 30 34 50 6 70 34 92 18 86 58Z" fill="#f2bf4a" stroke="#7a5000" stroke-width="3" stroke-linejoin="round"/><path d="M14 62h72v12H14Z" fill="#d99a1e" stroke="#7a5000" stroke-width="3"/><g fill="#fff4bd" stroke="#7a5000" stroke-width="1.5"><circle cx="8" cy="16" r="5"/><circle cx="50" cy="6" r="6"/><circle cx="92" cy="16" r="5"/></g><circle cx="50" cy="44" r="7" fill="#d8243c"/><circle cx="30" cy="48" r="4" fill="#3f8fff"/><circle cx="70" cy="48" r="4" fill="#3f8fff"/>';
+const FX_FLAME='<path d="M20 0C23 14 38 20 38 40C38 52 30 60 20 60S2 52 2 40C2 30 8 26 11 18C13 28 17 29 19 29C16 19 17 9 20 0Z" fill="#ff4a00"/><path d="M20 20C23 32 31 36 31 46C31 54 26 58 20 58S9 54 9 46C9 40 13 38 15 32C17 39 20 38 20 20Z" fill="#ff9d00"/><path d="M20 36C23 43 27 46 26 51C25 56 23 57 20 57S14 55 14 51C14 46 18 43 20 36Z" fill="#ffe680"/>';
+const FX_CHIP=c=>`<circle cx="20" cy="20" r="18" fill="${c}" stroke="#000" stroke-opacity=".4"/><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="6 5.8"/><circle cx="20" cy="20" r="9" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
 function betFx(el,k,preview){
   const col={shock:'rgba(160,210,255,.9)',bolt:'rgba(47,139,255,.75)',burn:'rgba(255,90,0,.8)',crown:'rgba(255,211,77,.75)'}[k];
   if(!el||!col||!(preview||fxOn()))return;
   const r=rectOf(el);if(!r.width)return;
   const box=document.createElement('div');box.className='wfx';box.setAttribute('aria-hidden','true');
-  box.style.left=r.left+r.width/2+'px';box.style.top=r.top+r.height/2+'px';document.body.appendChild(box);
-  setTimeout(()=>box.remove(),2000);
-  const add=(c,v)=>{const e=document.createElement('i');e.className=c;e.style.setProperty('--k',v);box.appendChild(e);return e};
+  const cy=r.top+r.height/2;box.style.left=r.left+r.width/2+'px';box.style.top=cy+'px';document.body.appendChild(box);
+  setTimeout(()=>box.remove(),2700);
+  const add=(c,v,tag='i')=>{const e=document.createElement(tag);e.className=c;e.style.setProperty('--k',v);box.appendChild(e);return e};
+  // A drawing centred on the seat; x and y are moved by the animation.
+  const art=(vw,vh,inner,w=vw,h=vh)=>{box.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${vw} ${vh}" style="width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px">${inner}</svg>`);return box.lastElementChild};
   const at=(x,y,more='')=>`translate(${x}px,${y}px) ${more}`;
-  add('wglow',col).animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:1200,fill:'both'});
+  const run=(e,frames,duration,delay=0,easing='ease-out')=>e.animate(frames,{duration,delay,easing,fill:'both'});
+  const shake=(delay,px)=>el.animate([0,-1,1,-.7,.6,-.3,0].map((m,i)=>({translate:`${m*px}px ${(i%2?-m:m)*px*.4}px`})),{duration:420,delay});
+  run(add('wglow',col),[{opacity:0},{opacity:1,offset:.2},{opacity:0}],1600);
   if(RM.matches)return;
-  if(k==='shock')[0,160,320].forEach(d=>add('wave','#bfe0ff').animate([{transform:'scale(.2)',opacity:1},{transform:'scale(3.4)',opacity:0}],{duration:800,delay:d,easing:'ease-out',fill:'both'}));
-  if(k==='bolt')for(let n=0;n<3;n++){const t=at((n-1)*18,-62,`rotate(${(n-1)*12}deg) scaleY(1.3)`);
-    add('bolt',n===1?'#eaf8ff':'#6fd0ff').animate([{transform:t,opacity:0},{transform:t,opacity:1,offset:.1},{transform:t,opacity:0,offset:.3},{transform:t,opacity:1,offset:.5},{transform:t,opacity:0}],{duration:800,delay:n*110,fill:'both'})}
-  if(k==='burn')for(let n=0;n<30;n++){const x=rnd(-45,45),y=rnd(0,25);
-    add('fl',['#ff8a00','#ff3b00','#ffb300'][n%3]).animate([{transform:at(x,y,'scale(.4)'),opacity:0},{transform:at(x*.8,y-30,'scale(1.1)'),opacity:1,offset:.3},{transform:at(x*.5,y-rnd(60,110),'scale(.2)'),opacity:0}],{duration:rnd(600,1000),delay:rnd(0,600),easing:'ease-out',fill:'both'})}
-  if(k==='crown')for(let n=0;n<18;n++){const x=rnd(-70,70);
-    add('cn',['#f2bf4a','#ffd60a','#e0a526'][n%3]).animate([{transform:at(x,rnd(-150,-90)),opacity:0},{transform:at(x,-60,'scaleX(-1)'),opacity:1,offset:.3},{transform:at(x*1.1,rnd(10,45),'scaleX(1)'),opacity:0}],{duration:rnd(800,1200),delay:n*35,easing:'ease-in',fill:'both'})}
+  if(k==='shock'){// a heavy stack slams down and cracks the felt
+    ['#2f6fdb','#1f9a5c','#c8102e'].forEach((c,n)=>run(art(40,40,FX_CHIP(c),44),[{transform:at(0,-190,'scaleY(1)'),opacity:0},{transform:at(0,-150),opacity:1,offset:.1,easing:'ease-in'},{transform:at(0,8-n*9,'scaleY(.55)'),opacity:1,offset:.26},{transform:at(0,-6-n*9,'scaleY(.72)'),offset:.36},{transform:at(0,4-n*9,'scaleY(.62)'),opacity:1,offset:.8},{transform:at(0,4-n*9,'scaleY(.62)'),opacity:0}],1500,n*45,'linear'));
+    shake(420,9);
+    let cracks='';for(let n=0;n<9;n++){const a=n/9*Math.PI*2+rnd(-.2,.2);let d='M150 80',x=150,y=80;for(let j=1;j<5;j++){x=150+Math.cos(a)*j*30+rnd(-12,12);y=80+Math.sin(a)*j*15+rnd(-7,7);d+=`L${x.toFixed(0)} ${y.toFixed(0)}`}cracks+=`<path d="${d}" pathLength="100"/>`}
+    const net=art(300,160,`<g fill="none" stroke="#dff1ff" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="100">${cracks}</g>`);
+    run(net,[{opacity:1},{opacity:1,offset:.6},{opacity:0}],1500,400);
+    net.querySelectorAll('path').forEach(p=>run(p,[{strokeDashoffset:100},{strokeDashoffset:0}],260,400));
+    [0,150,300].forEach(d=>run(add('quake','#9fd4ff'),[{transform:'scale(.15)',opacity:1},{transform:'scale(2.6)',opacity:0}],900,400+d));
+    for(let n=0;n<14;n++){const a=n/14*Math.PI*2,x=Math.cos(a)*rnd(80,150),y=Math.sin(a)*rnd(30,60);
+      run(add('shard','#8fb4d8'),[{transform:at(0,0),opacity:0},{transform:at(x*.6,y*.6-rnd(30,70),`rotate(${rnd(-300,300)}deg)`),opacity:1,offset:.45},{transform:at(x,y+20,`rotate(${rnd(-600,600)}deg) scale(.4)`),opacity:0}],800,420)}
+  }
+  if(k==='bolt'){// a storm cloud gathers and strikes the seat
+    const top=-Math.max(90,Math.min(210,cy-40));
+    run(add('storm','#000'),[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.75},{opacity:0}],2000);
+    run(art(120,70,'<g fill="#39415a" stroke="#8fa3c8" stroke-width="2"><ellipse cx="36" cy="44" rx="30" ry="19"/><ellipse cx="84" cy="44" rx="30" ry="19"/><ellipse cx="60" cy="30" rx="32" ry="24"/><ellipse cx="60" cy="48" rx="40" ry="17" stroke="none"/></g>',150,88),
+      [{transform:at(-60,top,'scale(.6)'),opacity:0},{transform:at(0,top,'scale(1)'),opacity:1,offset:.22},{transform:at(4,top,'scale(1.05)'),opacity:1,offset:.75},{transform:at(30,top,'scale(1)'),opacity:0}],2000);
+    const H=-top,zig=(dx)=>{let d=`M${60+dx} 0`;for(let j=1;j<7;j++)d+=`L${(60+rnd(-22,22)+dx*(1-j/7)).toFixed(0)} ${(H*j/7).toFixed(0)}`;return d+`L60 ${H.toFixed(0)}`};
+    [[0,420],[14,720],[-16,980]].forEach(([dx,delay],n)=>{const d=zig(dx),g=art(120,H,`<path d="${d}" pathLength="100" stroke="#2fb4ff" stroke-width="${n?7:11}" opacity=".55"/><path d="${d}" pathLength="100" stroke="#fff" stroke-width="${n?2.5:4}"/>`);
+      g.style.margin=`${top}px 0 0 -60px`;
+      run(g,[{opacity:1},{opacity:.2,offset:.3},{opacity:1,offset:.45},{opacity:0}],340,delay,'linear');
+      g.querySelectorAll('path').forEach(p=>{p.setAttribute('fill','none');p.setAttribute('stroke-dasharray','100');run(p,[{strokeDashoffset:100},{strokeDashoffset:0}],90,delay,'linear')});
+      run(add('flash','#cfeaff'),[{opacity:0},{opacity:.9,offset:.2},{opacity:0}],240,delay+60)});
+    shake(500,7);
+    for(let n=0;n<22;n++){const a=rnd(Math.PI,Math.PI*2),d=rnd(40,110);
+      run(add('sp',n%2?'#eaf8ff':'#4fc3ff'),[{transform:at(0,0),opacity:0},{transform:at(Math.cos(a)*d*.7,Math.sin(a)*d*.7),opacity:1,offset:.3},{transform:at(Math.cos(a)*d,Math.sin(a)*d+50,'scale(.3)'),opacity:0}],700,500+n*22)}
+    for(let n=0;n<6;n++){const a=n/6*Math.PI*2,x=Math.cos(a)*(r.width/2+6),y=Math.sin(a)*(r.height/2+4);
+      run(art(30,16,'<path d="M1 8L8 2 12 12 18 4 22 13 29 7" fill="none" stroke="#bfeaff" stroke-width="2" stroke-linejoin="round"/>'),[{transform:at(x,y,`rotate(${a*57+90}deg)`),opacity:0},{opacity:1,offset:.2},{opacity:0,offset:.35},{opacity:1,offset:.55},{transform:at(x,y,`rotate(${a*57+130}deg)`),opacity:0}],800,600+(n%3)*180,'steps(8)')}
+  }
+  if(k==='burn'){// the chips drop in and go up in flames
+    ['#25272b','#c8102e','#25272b'].forEach((c,n)=>run(art(40,40,FX_CHIP(c),38),[{transform:at((n-1)*34,-120,'rotate(-90deg)'),opacity:0},{transform:at((n-1)*34,4,'scaleY(.6)'),opacity:1,offset:.2},{transform:at((n-1)*34,4,'scaleY(.6)'),opacity:1,offset:.7,filter:'brightness(.25)'},{transform:at((n-1)*34,10,'scale(.5,.2)'),opacity:0,filter:'brightness(.1)'}],2200,n*60,'linear'));
+    for(let n=0;n<11;n++){const x=(n-5)*15+rnd(-5,5),s=1.55-Math.abs(n-5)*.14,f=art(40,60,FX_FLAME),o=30*s;
+      f.style.transformOrigin='50% 100%';
+      run(f,[0,1,2,3,4,5,6,7].map(j=>({transform:at(x,16-o,`scale(${j<1?.1:(j>6?.2:s*rnd(.8,1.1))},${j<1?.05:(j>6?.1:s*rnd(.75,1.35))}) skewX(${rnd(-9,9).toFixed(1)}deg)`),opacity:j<1||j>6?0:.95})),1700,330+Math.abs(n-5)*45,'linear')}
+    for(let n=0;n<26;n++){const x=rnd(-70,70);
+      run(add('sp',n%2?'#ffb300':'#ff5a00'),[{transform:at(x,0),opacity:0},{transform:at(x+rnd(-25,25),-rnd(50,90)),opacity:1,offset:.4},{transform:at(x+rnd(-45,45),-rnd(110,190),'scale(.2)'),opacity:0}],rnd(800,1300),rnd(400,1200))}
+    for(let n=0;n<7;n++){const x=rnd(-50,50);
+      run(add('smoke','#4a4a4e'),[{transform:at(x,-30,'scale(.3)'),opacity:0},{transform:at(x*1.2,-90,'scale(1)'),opacity:.6,offset:.45},{transform:at(x*1.5,-160,'scale(1.7)'),opacity:0}],1300,800+n*90)}
+    shake(380,3);
+  }
+  if(k==='crown'){// a crown is lowered onto the seat while gold rains down
+    run(add('rays'),[{transform:at(0,-r.height/2-20,'rotate(0) scale(.2)'),opacity:0},{transform:at(0,-r.height/2-20,'rotate(40deg) scale(.8)'),opacity:1,offset:.35},{transform:at(0,-r.height/2-20,'rotate(120deg) scale(.9)'),opacity:0}],2400);
+    const top=-r.height/2-22;
+    run(art(100,80,FX_CROWN,84,68),[{transform:at(0,top-110,'scale(.5) rotate(-14deg)'),opacity:0},{transform:at(0,top+6,'scale(1.15) rotate(4deg)'),opacity:1,offset:.3},{transform:at(0,top-8,'scale(1) rotate(-2deg)'),offset:.4},{transform:at(0,top,'scale(1) rotate(0)'),opacity:1,offset:.82},{transform:at(0,top-14,'scale(1.1)'),opacity:0}],2400,0,'linear');
+    for(let n=0;n<28;n++){const x=rnd(-120,120),floor=rnd(14,44),spin=rnd(.5,.9);
+      run(add('coin','#f2bf4a'),[{transform:at(x,rnd(-200,-130),'scaleX(1)'),opacity:0},{transform:at(x,-90,`scaleX(${-spin})`),opacity:1,offset:.25},{transform:at(x,floor,'scaleX(1)'),opacity:1,offset:.6},{transform:at(x*1.08,floor-rnd(18,40),`scaleX(${spin})`),opacity:1,offset:.78},{transform:at(x*1.14,floor+8,'scaleX(.3)'),opacity:0}],rnd(1100,1500),n*28,'ease-in')}
+    for(let n=0;n<10;n++){const x=rnd(-70,70),y=rnd(-90,20);
+      run(add('glint','#fff4bd'),[{transform:at(x,y,'scale(0)'),opacity:0},{transform:at(x,y,'scale(1.3) rotate(45deg)'),opacity:1,offset:.5},{transform:at(x,y,'scale(0) rotate(90deg)'),opacity:0}],600,500+n*140)}
+    shake(650,3);
+  }
 }
 // Fires the effect when a stake grows into a big one. The first look at a round only takes note.
 function stakeFx(seen,id,stake,allin,el,kind){
@@ -2209,12 +2272,16 @@ let SHTAB='all',SHOWNED=false,PVID=null;
 const SHRAR=new Set();
 const die=(n,roll)=>`<div class="die${n===1?' one':''}${roll?' roll':''}${n?'':' blank'}">${[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n].map(p=>`<i style="grid-area:${(p/3|0)+1}/${p%3+1}"></i>`).join('')}</div>`;
 // Dice and cup skins (shop). Like the table, they change only what you see: each player throws with their own.
-const DICE_VARS=[['--d1','hi'],['--d2','lo'],['--de','edge'],['--dp','pip'],['--do','one']];
+const DICE_VARS=[['--d1','hi'],['--d2','lo'],['--de','edge'],['--dp','pip'],['--do','one'],['--dr','ring'],['--dg','glow']];
+const diceStyle=x=>DICE_VARS.map(([v,k])=>v+':'+(x[k]||'0px')).join(';');
 const CUP_MARK={emerald:'M30 34l8 9-8 11-8-11z',cyber:'M17 38h9l4 6h13v4H28l-4-6h-7zM34 34h8v4h-8z',
   underworld:'M30 33c-6 0-10 4-10 9 0 3 2 5 4 6v5h12v-5c2-1 4-3 4-6 0-5-4-9-10-9zM26 40a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5zM34 40a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5z',
   royal:'M19 52l-2-17 8 7 5-10 5 10 8-7-2 17z',
-  velvet:'M30 31l10 12-10 13-10-13zM30 37l-5 6 5 7 5-7z',diamond:'M24 34h12l5 7-11 15-11-15zM24 41l6 11 6-11z'};
-const cupArt=(name,cls='bfcup')=>{const c=itemOf('cup',name)||ITEM['cup:classic'],m=CUP_MARK[name];return`<svg class="${cls}" viewBox="0 0 60 70" aria-hidden="true"><path d="M5 10L13 64Q30 72 47 64L55 10Z" fill="${c.body}"/><path d="M9 22Q30 30 51 22L50 30Q30 38 10 30Z" fill="${c.band}"/><path d="M12 54Q30 62 48 54L47 60Q30 68 13 60Z" fill="${c.band}"/>${m?`<path fill-rule="evenodd" d="${m}" fill="${c.band}"/>`:''}<ellipse cx="30" cy="10" rx="25" ry="8" fill="${c.mouth}" stroke="${c.band}" stroke-width="3"/></svg>`};
+  velvet:'M30 31l10 12-10 13-10-13zM30 35l-6.5 8 6.5 8.5 6.5-8.5zM30 38l4 5-4 5.5-4-5.5z',diamond:'M30 31l9 11-9 15-9-15z'};
+// A ring that follows the taper and the curve of the cup.
+const cupRing=(y,h,c)=>{const l=v=>+(7+(v-11)*.118).toFixed(1),a=l(y),b=l(y+h);return`<path d="M${a} ${y}Q30 ${y+7} ${60-a} ${y}L${60-b} ${y+h}Q30 ${y+h+7} ${b} ${y+h}Z" fill="${c}"/>`};
+const CUP_BODY='M7 11L13 62Q30 71 47 62L53 11Z';
+const cupArt=(name,cls='bfcup')=>{const c=itemOf('cup',name)||ITEM['cup:classic'],m=CUP_MARK[name],gem=name==='diamond';return`<svg class="${cls}" viewBox="0 0 60 70" aria-hidden="true"><path d="${CUP_BODY}" fill="${c.body}"/>${cupRing(17,3.5,c.band)}${cupRing(23,1.2,c.band)}${cupRing(50,1.2,c.band)}${cupRing(54,3.5,c.band)}<path d="${CUP_BODY}" fill="url(#cupshade)"/>${m?`<path transform="translate(0 -3)" fill-rule="evenodd" d="${m}" fill="${gem?'#bfe8ff':c.band}"/>`:''}${gem?'<path d="M21 39h18M30 28l-3.5 11 3.5 15 3.5-15z" fill="none" stroke="#fff" stroke-width=".8"/>':''}<ellipse cx="30" cy="10" rx="24.5" ry="7.5" fill="${c.mouth}" stroke="${c.band}" stroke-width="4"/><ellipse cx="30" cy="10" rx="24.5" ry="7.5" fill="none" stroke="url(#cupshade)" stroke-width="4"/><path d="M5.5 10a24.5 7.5 0 0 0 49 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/></svg>`};
 const tableArt=(t,inner='')=>`<span class="shfelt" style="--a:${t.felt[0]};--b:${t.felt[1]};--wd:${t.rail};--tm:${t.trim};--img:${t.art?`url(${t.art})`:'none'}">${inner}</span>`;
 function itemArt(x,big){
   const n=itemName(x);
@@ -2223,21 +2290,21 @@ function itemArt(x,big){
   if(x.cat==='chips')return big&&x.art?`<img src="${x.art}" alt="">${stack(285,5,n)}`:stack(285,4,n);
   // Cards and chips on the felt show how readable the table stays.
   if(x.cat==='table')return tableArt(x,card({r:14,s:0})+card({r:12,s:1})+(big?stack(130,3,gearMine().chips):''));
-  if(x.cat==='dice')return`<span class="lkdice" style="${DICE_VARS.map(([v,k])=>v+':'+x[k]).join(';')}">${die(1)}${die(5)}</span>`;
+  if(x.cat==='dice')return`<span class="lkdice" style="${diceStyle(x)}">${die(1)}${die(5)}</span>`;
   if(x.cat==='cup')return cupArt(n,'lkcup');
   const face=g=>avh(W.p.avatar,W.p.color,'xl'+frameCls(g||gearMine()));
   if(x.cat==='face')return card({r:13,s:0},0,0,n)+card({r:12,s:1},0,0,n);
   if(x.cat==='frame')return face({frame:n});
-  if(x.cat==='title')return`<span class="lkstack">${face({frame:'none'})}${titleTag({title:n})||'<em class="ptitle">No title</em>'}</span>`;
+  if(x.cat==='title')return`<span class="lkstack">${x.art?`<img class="lkimg" src="${x.art}" alt="">`:face({frame:'none'})}${titleTag({title:n})||'<em class="ptitle">No title</em>'}</span>`;
   if(x.cat==='emote')return`<span class="lkemo">${EMOTE_PACKS[n].slice(0,4).map(k=>`<span>${EMOTE[k][0]}</span>`).join('')}</span>`;
-  if(x.cat==='bet')return n==='none'?stack(285,4):`<span class="lkico">${x.icon}</span>${stack(285,4)}`;
-  if(x.cat==='sound')return`<span class="lkico">${x.icon}</span>`;
+  if(x.cat==='bet')return n==='none'?stack(285,4):`<img class="lkimg" src="${x.art}" alt="">${stack(285,4)}`;
+  if(x.cat==='sound')return`<img src="${x.art}" alt="">`;
   return x.art?`<img src="${x.art}" alt="">`:face();
 }
 // One small picture per piece, drawn from the piece itself.
 const setIcon=x=>{const n=itemName(x),img=c=>`<img src="${x.art}" alt="${x.name}" class="${c}">`,wrap=(h,c='')=>`<span class="si ${c}" role="img" aria-label="${x.name}">${h}</span>`;
   if(x.art)return img(x.cat==='av'?'av-i':x.cat==='table'?'tb-i':'');
-  if(x.cat==='dice')return`<span class="si sidie" role="img" aria-label="${x.name}" style="${DICE_VARS.map(([v,k])=>v+':'+x[k]).join(';')}">${die(5)}</span>`;
+  if(x.cat==='dice')return`<span class="si sidie" role="img" aria-label="${x.name}" style="${diceStyle(x)}">${die(5)}</span>`;
   if(x.cat==='cup')return wrap(cupArt(n,'sicup'));
   if(x.cat==='face')return wrap(card({r:13,s:0},0,0,n),'sicard');
   return wrap(x.icon)};
@@ -2261,7 +2328,7 @@ function itemCard(x){
   return`<div class="shopit r-${x.rarity}"><button type="button" class="shpv" data-see="${x.id}" aria-label="Preview ${x.name}">${itemArt(x)}</button><b>${x.name}</b><span class="shbadge">${rarityName(x.rarity)}</span><span class="small">${price(x.price)}${x.price&&owns(x)?' · owned':''}</span>${x.cat==='sound'?playBtn(x):''}${itemBtn(x)}</div>`;
 }
 function setCard(b){
-  return`<div class="shopit r-${b.rarity}"><button type="button" class="shpv" data-see="${b.id}" aria-label="Preview ${b.name}">${setArt(b)}</button><b>${b.name}</b><span class="shbadge">Collection</span><span class="small">${setCost(b)}</span>${setBtn(b)}</div>`;
+  return`<div class="shopit set"><button type="button" class="shpv" data-see="${b.id}" aria-label="Preview ${b.name}">${setArt(b)}</button><b>${b.name}</b><span class="shbadge">Collection</span><span class="small">${setCost(b)}</span>${setBtn(b)}</div>`;
 }
 function shopList(){
   const mine=b=>setItems(b).every(owns);
@@ -2284,7 +2351,7 @@ function pvDraw(){
   const set=SET[PVID],x=set||ITEM[PVID];if(!x)return;
   const body=set?`<div class="shpv">${setArt(set)}</div><h2 id="pvh">${set.name}</h2><span class="shbadge">Collection</span><p>${set.desc}</p><ul class="pvlist">${setItems(set).map(i=>`<li>${i.name} · ${rarityName(i.rarity)}${owns(i)&&i.price?' · owned':''}</li>`).join('')}</ul><p>${setCost(set)}</p>`
     :`<div class="shpv">${itemArt(x,true)}</div><h2 id="pvh">${x.name}</h2><span class="shbadge">${rarityName(x.rarity)}</span><p>${x.desc}</p><p>${price(x.price)}${x.price&&owns(x)?' · owned':''}</p>`;
-  $('pvbody').className='dlg pvd r-'+x.rarity;
+  $('pvbody').className='dlg pvd '+(set?'set':'r-'+x.rarity);
   const fx=!set&&pvPlayable(x);
   $('pvbody').innerHTML=body+`<div class="go"><button type="button" class="ghost" id="pvno">Close</button>${fx?'<button type="button" class="ghost" id="pvfx">Play again</button>':''}${!set&&x.cat==='sound'?playBtn(x):''}${set?setBtn(set):itemBtn(x)}</div>`;
   $('pvno').onclick=pvClose;
