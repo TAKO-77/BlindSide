@@ -339,13 +339,6 @@ nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-a
 .keys{display:none}
 .lcol .wtl .w b{font-size:44px}
 }
-/* Portrait phone at the table: ask to turn the phone. */
-.rot{position:fixed;inset:0;z-index:80;background:rgba(10,11,12,.96);display:none;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
-.rot svg{width:84px;height:84px;color:var(--lime);animation:rt 2.4s ease-in-out infinite}
-@keyframes rt{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
-@media(prefers-reduced-motion:reduce){.rot svg{animation:none;transform:rotate(-90deg)}}
-.rot h2{font-size:24px}.rot p{margin:0;color:var(--mute);max-width:300px}
-@media(orientation:portrait) and (max-width:560px) and (pointer:coarse){body.atTable:not(.portraitOk) .rot{display:grid}}
 .splash{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:18px;overflow:hidden;background:var(--bg);transition:opacity .3s ease,visibility 0s linear .3s}
 .splash.out{opacity:0;visibility:hidden}
 .splash-mark{display:grid;justify-items:center;gap:10px;perspective:600px}
@@ -1200,8 +1193,6 @@ html.tv body :is(#bj,#bank,#rl) .bar1{margin:0}html.tv body :is(#bj,#bank,#rl) .
 <div class="modal" id="jd" role="dialog" aria-modal="true" aria-labelledby="jdh" hidden><div class="dlg"><h2 id="jdh">Join room</h2><p id="jdp"></p><div class="go"><button type="button" class="ghost" id="jdno">Cancel</button><button type="button" class="prim" id="jdgo">Join</button></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="upd" id="upd" role="status" aria-live="polite" hidden></div>
-<div class="rot" role="dialog" aria-modal="true" aria-labelledby="roth"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 38h6"/></svg><h2 id="roth">Turn your phone sideways</h2><p>The table is easier to play on a wide screen.</p><button type="button" class="ghost" id="rotok">Play upright instead</button></div>
-
 <div class="layout" id="game" hidden>
 <aside class="lcol"><div class="pan" id="coach" aria-live="polite"></div></aside>
 <div class="gcol">
@@ -1302,13 +1293,15 @@ let bsReadyDone=false;const bsReady=()=>{if(!bsReadyDone){bsReadyDone=true;windo
 window.bsUpdateState=()=>!bsReadyDone?'wait':!ON?'now':ON.st&&(ON.st.phase==='lobby'||ON.st.phase==='rolling'||(ON.game==='roulette'&&ON.st.phase==='over'))?'now':'room';
 window.bsBeforeUpdate=()=>{saveTable();soloSave();bfSave();rlSave()};
 const seatBase=p=>({hole:[],bet:0,total:0,folded:false,allin:false,acted:false,tag:'',tk:'',...p});
+// Offline bots wear something from the shop, picked at random when they sit down.
+const botGear=()=>Object.fromEntries(['face','back','chips','win','bet'].map(cat=>{const l=ITEMS.filter(x=>x.cat===cat);return[cat,l.length?itemName(l[Math.floor(Math.random()*l.length)]):undefined]}));
 function newBot(){
   const d=DIFF[CFG.dif],used=new Set(P.map(p=>p.name)),name=POOL.find(n=>!used.has(n))||'Bot '+P.length,j=()=>.88+Math.random()*.24;
-  return seatBase({name,bot:true,chips:CFG.stack,tight:d.tight*j(),aggr:d.aggr*j(),bluff:d.bluff,cb:d.cb,semi:d.semi});
+  return seatBase({name,bot:true,gear:botGear(),chips:CFG.stack,tight:d.tight*j(),aggr:d.aggr*j(),bluff:d.bluff,cb:d.cb,semi:d.semi});
 }
 function newTable(cfg,keep){
   CFG=cfg;P=[seatBase({name:'You',av:W.p&&W.p.avatar,col:W.p&&W.p.color,gear:gearMine(),bot:false,chips:keep?.me??cfg.stack})];
-  if(keep?.bots)keep.bots.forEach(b=>{const n=newBot();n.name=b.name;n.chips=b.chips;P.push(n)});
+  if(keep?.bots)keep.bots.forEach(b=>{const n=newBot();n.name=b.name;n.chips=b.chips;n.gear=b.gear||n.gear;P.push(n)});
   else for(let i=0;i<cfg.opp;i++)P.push(newBot());
   want=P.length-1;S=keep?.stats||{hands:0,won:0,buy:1,big:0};
   G={dealer:keep?.dealer??Math.floor(Math.random()*P.length),board:[],street:0,cur:0,curBet:0,minR:BB,over:true,hid:0,log:[],show:false,wait:false,res:'',bust:false,sb:-1,bb:-1,sel:''};
@@ -1441,8 +1434,6 @@ function stack(v,max,set){
 }
 const atTable=()=>{const on=!$('game').hidden;document.body.classList.toggle('atTable',on);if(on&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})};
 new MutationObserver(atTable).observe($('game'),{attributes:true,attributeFilter:['hidden']});
-$('rotok').onclick=()=>{document.body.classList.add('portraitOk');try{sessionStorage.setItem('bs-portrait','1')}catch(e){}};
-try{if(sessionStorage.getItem('bs-portrait'))document.body.classList.add('portraitOk')}catch(e){}
 const LS=matchMedia('(orientation:landscape) and (max-height:520px)');
 const MQ=matchMedia('(max-width:560px)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
 // An element's box in the page's own pixels: on a zoomed (TV sized) page the measured one is scaled up.
@@ -1452,11 +1443,22 @@ const ctr=el=>{const r=rectOf(el);return[r.left+r.width/2,r.top+r.height/2]};
 const BT='translate(-50%,-50%) ';
 // Cards leave the deck and land in their place, flipping face up. Start times are kept in `m`,
 // so a table that redraws mid-deal picks each flight up where it was.
-const FLY=560,FLIP=320;
+const FLY=640,FLIP=420;
+// A card's pose while it turns or tilts. Every keyframe lists the same functions so they blend.
+const pose=(y,z=0)=>`perspective(600px) rotateY(${y}deg) rotate(${z}deg)`;
+const shade=h=>`drop-shadow(0 ${16*h}px ${9*h}px rgba(0,0,0,${.45*h}))`;
+// The throw: an arc out of the deck that rises towards the eye and slows down as it lands at `end`.
+const flight=(dx,dy,k,end)=>{const lift=Math.min(56,Math.hypot(dx,dy)*.16);
+  return Array.from({length:13},(_,s)=>{const t=s/12,p=1-(1-t)**3,h=Math.max(0,Math.sin(Math.PI*p)),z=(k+(1-k)*p)*(1+.16*h);
+    return{offset:t*end,translate:`${dx*(1-p)}px ${dy*(1-p)-lift*h}px`,scale:`${z} ${z}`,transform:pose(0,-30*(1-p)),filter:shade(h),opacity:Math.min(1,t*8)}})};
+// The turn from `at` to the end: edge on halfway, where the cover comes off.
+const turnOver=(at,easing='ease-in')=>{const mid=(at+1)/2,up={scale:'1.12 1.12',filter:shade(.7),offset:mid};
+  return[{offset:at,translate:'0px 0px',scale:'1 1',transform:pose(0),filter:shade(0),easing},{...up,transform:pose(90)},
+    {...up,transform:pose(-90),easing:'cubic-bezier(.2,.8,.3,1.35)'},{offset:1,translate:'0px 0px',scale:'1 1',transform:pose(0),filter:shade(0)}]};
 const dealCard=(html,key,order)=>html.replace('<div ',`<div data-d="${key}" data-o="${order}" `);
 const dealEnd=r=>Math.max(r.at+FLY,r.flip?r.flip+FLIP:0);
 const dealLeft=m=>m?Math.max(0,...[...m.values()].map(r=>dealEnd(r)-performance.now())):0;
-const coverCard=e=>{e.insertAdjacentHTML('beforeend',backCard(gearMine().back).replace('class="card','aria-hidden="true" class="fb card'));return e.lastElementChild};
+const coverCard=e=>{e.insertAdjacentHTML('beforeend',backCard(e.dataset.b||gearMine().back).replace('class="card','aria-hidden="true" class="fb card'));return e.lastElementChild};
 // The back shows until `at` (a fraction of the animation), then the face under it.
 const uncover=(fb,at,time)=>fb.animate([{opacity:1},{opacity:1,offset:at},{opacity:0,offset:at},{opacity:0}],{...time,fill:'both'}).onfinish=()=>fb.remove();
 // `landed` records the cards without flying them (a table joined or reloaded mid-hand).
@@ -1476,15 +1478,15 @@ function flyDeal(m,deck,root,gap,landed){
     const r=m.get(e.dataset.d);
     if(r.flip&&now-r.flip<FLIP&&!e._p){
       e._p=1;const time={duration:FLIP,delay:r.flip-now};
-      e.animate([{scale:'1 1'},{scale:'0 1'},{scale:'1 1'}],time);uncover(coverCard(e),.5,time);
+      e.animate(turnOver(0),time);uncover(coverCard(e),.5,time);
     }
     if(now-r.at>=FLY||e._d)return;e._d=1;
     const[x,y]=ctr(e),k=from.offsetWidth/e.offsetWidth,time={duration:FLY,delay:r.at-now,fill:'backwards'};
-    const path=[{translate:`${dx-x}px ${dy-y}px`,scale:`${k} ${k}`,transform:'rotate(-200deg)',opacity:0,easing:'cubic-bezier(.25,.7,.3,1)'},
-      {opacity:1,offset:.06},{translate:'0 0',scale:'1 1',transform:'rotate(0deg)',offset:.74}];
-    if(isBack(e)||r.flip)return void e.animate([...path,{translate:'0 0',scale:'1 1'}],time);
-    e.animate([...path,{scale:'0 1',offset:.87},{scale:'1 1'}],time);
-    uncover(coverCard(e),.87,time);
+    // A card staying down settles with a small bounce; one dealt face up turns over where it lands.
+    if(isBack(e)||r.flip)return void e.animate([...flight(dx-x,dy-y,k,.82),
+      {offset:.91,translate:'0px 0px',scale:'1.05 1.05',transform:pose(0),filter:shade(.15)},{offset:1,translate:'0px 0px',scale:'1 1',transform:pose(0),filter:shade(0)}],time);
+    e.animate([...flight(dx-x,dy-y,k,.62),...turnOver(.66)],time);
+    uncover(coverCard(e),.83,time);
   });
 }
 // Totals and results stay hidden until the cards they count have landed.
@@ -1525,7 +1527,7 @@ function render(anim){
     const badge=(G.dealer===i?'<span class="pos d" title="Dealer">D</span>':'')+(G.sb===i&&n>2?'<span class="pos">SB</span>':'')+(G.bb===i?'<span class="pos">BB</span>':'');
     const g=gearAt(p,!i&&!G.online);
     return`<div data-i="${i}" data-pid="${p.id??i}" class="seat${i?'':' me'}${on?' on':''}${p.folded?' fold':''}${p.tk==='w'?' win':''}" style="${pos(i,i?(ph?40:42):0,i?(ph?40:41):(ph?40:44))}">
-      <div class="hc">${p.hole.map((c,k)=>dealCard(showC?card(c):card(null,0,p.gear&&p.gear.back),`h${p.id??i}:${k}`,k*n+(i-Math.max(0,G.sb)+n)%n)).join('')}</div>
+      <div class="hc">${p.hole.map((c,k)=>dealCard(showC?card(c,0,0,p.bot&&!G.online?p.gear.face:undefined):card(null,0,p.gear&&p.gear.back),`h${p.id??i}:${k}`,k*n+(i-Math.max(0,G.sb)+n)%n).replace('<div ',`<div data-b="${p.gear&&p.gear.back||'classic'}" `)).join('')}</div>
       <div class="plate"><div class="nm">${avh(p.av,p.col,'s'+frameCls(g))}${p.name}${badge}</div>${titleTag(g)}<div class="ch">${nf(p.chips)}</div></div>
       <div class="tag ${p.tk||''}">${p.tag}</div></div>`};
   $('me').innerHTML=seat(P[0],0);
@@ -1762,7 +1764,7 @@ applyView();
 [MQ,LS].forEach(m=>m.addEventListener?.('change',()=>{if(ON&&ON.st)show(ON.st);else if(G&&P&&!$('game').hidden)render()}));
 const tKey=()=>'bs-table-'+(W.p&&W.p.id);
 const savedTable=()=>{try{const d=W.p&&JSON.parse(localStorage.getItem(tKey())||'null');return d&&d.cfg&&d.bots?d:null}catch(e){return null}};
-function saveTable(){try{if(!ON&&W.p&&G&&!G.online&&CFG&&P)localStorage.setItem(tKey(),JSON.stringify({cfg:CFG,me:P[0].chips+(G.over?0:P[0].total),bots:P.slice(1).map(p=>({name:p.name,chips:p.chips+(G.over?0:p.total)})),stats:S,dealer:G.dealer}))}catch(e){}}
+function saveTable(){try{if(!ON&&W.p&&G&&!G.online&&CFG&&P)localStorage.setItem(tKey(),JSON.stringify({cfg:CFG,me:P[0].chips+(G.over?0:P[0].total),bots:P.slice(1).map(p=>({name:p.name,chips:p.chips+(G.over?0:p.total),gear:p.gear})),stats:S,dealer:G.dealer}))}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveTable()});addEventListener('pagehide',saveTable);
 // ---------- online tables (Supabase: BlindSide) ----------
 const SBURL='https://synumwfmkaxydkgxlkrf.supabase.co',SBKEY='sb_publishable_VqYtA-oHSP7w0EftxeX4dg_pUUmP4VS';
@@ -1865,7 +1867,12 @@ function show(prev,anim){
   render(anim);onlineUI();bsReady();emoteSync();
   if(st.phase==='over'&&st.winners.length&&ON.flown!==st.handNo&&ON.flyQ!==st.handNo){
     const h=st.handNo,ws=st.winners.map(id=>R(st.players.findIndex(p=>p.id===id))).filter(i=>i>=0);ON.flyQ=h;
-    later(()=>{if(ON&&ON.st.handNo===h&&ON.st.phase==='over'){ON.flown=h;flyOut(ws)}},(st.show?600:300)+dealLeft(G.deals));
+    const ids=st.winners,code=st.code;
+    later(()=>{if(!ON)return;
+      if(ON.st.handNo===h&&ON.st.phase==='over'){ON.flown=h;return flyOut(ws)}
+      // The next hand was dealt before the pot moved: the winners still get their effect.
+      if(ON.st.code!==code||HOUSE[ON.st.game]||!(ON.st.handNo>h))return;
+      sfx('win');ids.forEach(id=>{const i=P.findIndex(p=>p.id===id),k=P[i]&&P[i].gear&&P[i].gear.win;if(k)winFx(document.querySelector(`.seat[data-i="${i}"] .plate`),k)})},(st.show?600:300)+dealLeft(G.deals));
   }
 }
 // Profit and loss of the people at the table. Someone who left and came back keeps their earlier result.
@@ -2257,7 +2264,8 @@ function pvPlay(x){
 }
 function pvOpen(id){
   PVFROM=id;PVID=id;$('pvm').hidden=false;pvDraw();$('pvno').focus();
-  const x=ITEM[id];if(x&&x.cat!=='sound'&&pvPlayable(x))setTimeout(()=>{if(PVID===id)pvPlay(x)},RM.matches?250:550);
+  // The effect is placed over the preview, so it waits until the dialog (a sheet on phones) has stopped moving.
+  const x=ITEM[id];if(x&&x.cat!=='sound'&&pvPlayable(x))Promise.all($('pvbody').getAnimations().map(a=>a.finished)).catch(()=>{}).then(()=>setTimeout(()=>{if(PVID===id)pvPlay(x)},120));
 }
 function pvClose(){if(AUDIO)AUDIO.stopPreview();if(!PVID)return;PVID=null;$('pvm').hidden=true;document.querySelector(`#shgrid [data-see="${PVFROM}"]`)?.focus()}
 
@@ -2576,7 +2584,7 @@ $('avmok').onclick=avmClose;
 $('avm').onclick=e=>{if(e.target===$('avm'))avmClose()};
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;avmClose();if(['rfi','shi'].includes(document.activeElement.id))document.activeElement.blur()});
 addEventListener('hashchange',avmClose);
-const openDlg=()=>{const turn=document.querySelector('.rot'),m=turn&&getComputedStyle(turn).display!=='none'?turn:!$('jd').hidden?$('jd'):$('avm').hidden?$('pvm'):$('avm');return m.hidden?null:m};
+const openDlg=()=>{const m=!$('jd').hidden?$('jd'):$('avm').hidden?$('pvm'):$('avm');return m.hidden?null:m};
 // Tab stays inside an open dialog.
 document.addEventListener('keydown',e=>{
   if(e.key!=='Tab')return;
@@ -3054,8 +3062,11 @@ function bfControls(st,on,me,rolling,open){
   }else if(on){
     A.innerHTML=`<div class="status"><span class="dots"><i></i><i></i><i></i></span>Starting the table…</div>`;
   }else{
-    A.innerHTML=`<div class="status"><span style="flex:1 1 220px">${st.res}</span>${rebuy}<button type="button" id="bfnext" class="prim">Next round</button></div>`;
+    // Solo only: Reroll opens the next round with the same bet and throws at once.
+    const last={...me.bets},sum=bfSum(last),again=sum&&sum<=bal();
+    A.innerHTML=`<div class="status"><span style="flex:1 1 220px">${st.res}</span>${rebuy}<button type="button" id="bfnext"${again?'':' class="prim"'}>${again?'Remove bet':'Next round'}</button>${again?`<button type="button" id="bfreroll" class="prim">Reroll ${nf(sum)}</button>`:''}</div>`;
     b('bfnext',()=>{bfOpen();bfDraw()});
+    b('bfreroll',()=>{BFLAST=last;BFD=null;bfOpen();bfDo(()=>BF.placeBet(BFSOLO.st,BFSOLO.sec,0,last,0))});
   }
   b('bfprof',()=>{bfLeave();location.hash='#profile'});
   b('bfshare',shareRoom);b('bfstart',()=>send('start'));b('bfrebuy',()=>send('rebuy'));
