@@ -33,7 +33,7 @@ Seven side-view chips drop into a stack with a small bounce, then the BlindSide 
 | `--lime` | #B7F23F | Accent (lime; text on it is `--onlime`, near-black): your turn, primary buttons, focus ring |
 | `--red` | #FE2F2F | Signal red (the raise tag uses a darker `#C4161C` for contrast) |
 
-The felt and rail tokens are overwritten by the table chosen in the shop (`tableApply()`), so change the Classic table in `shop.js`, in the `ITEM` fallback in `index.html` and in `:root`.
+The felt and rail tokens are overwritten by the table chosen in the shop (`tableApply()`), so change the Classic table in `js/shop.js`, in the `ITEM` fallback in `index.html` and in `:root`.
 
 Action colours (cheat sheet and recommended action), from Apple's dark system palette: fold `#FF453A`, call `#409CFF`, raise `#FFD60A`, check `#30D158`. Neutral buttons are `#3A3A3C`; the selected segment is `#636366`.
 

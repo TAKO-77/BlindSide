@@ -1259,8 +1259,8 @@ html.tv body :is(#bj,#bank,#rl) .bar1{margin:0}html.tv body :is(#bj,#bank,#rl) .
 
 </main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="cupshade"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".26" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></svg>
-<script src="sound.js?v=1"></script>
-<script src="shop.js?v=30"></script>
+<script src="js/sound.js?v=1"></script>
+<script src="js/shop.js?v=30"></script>
 <script>
 {
 const SU=['♠','♥','♦','♣'],RN={10:'10',11:'J',12:'Q',13:'K',14:'A'},RC={10:'T',11:'J',12:'Q',13:'K',14:'A'};
@@ -1445,8 +1445,8 @@ const card=(c,anim,b,f=gearMine().face)=>{if(!c)return backCard(b);
   const set=f&&f!=='classic'&&itemOf('face',f)?f:'';
   return`<div class="card${c.s===1||c.s===2?' red':''}${set?' f-'+set:''}" role="img" aria-label="${cs(c)}"><b>${rs(c.r)}</b><u>${SU[c.s]}</u>${set&&c.r>10?courtArt(c.r):`<i>${SU[c.s]}</i>`}</div>`};
 const DEN=[[100,'#25272b'],[25,'#1f9a5c'],[5,'#d8323a']];
-// Shop items by id (shop.js). Anything unknown falls back to the free default.
-// The free defaults are repeated here so the tables still work if shop.js fails to load.
+// Shop items by id (js/shop.js). Anything unknown falls back to the free default.
+// The free defaults are repeated here so the tables still work if js/shop.js fails to load.
 const BUNDLES=window.SHOP_BUNDLES||[],ITEMS=window.SHOP_ITEMS||[];
 const ITEM=Object.fromEntries([{id:'back:classic'},{id:'chips:classic',sides:['#25272b','#1f9a5c','#d8323a'],edge:'#fff'},
   {id:'table:classic',felt:['#151515','#000000'],rail:'#f2f2f2',trim:'#000000'},{id:'win:none'},{id:'cup:classic',body:'#7a3f1d',band:'#d9a441',mouth:'#2b1408'},...ITEMS].map(i=>[i.id,i]));
@@ -2139,7 +2139,7 @@ function pickers(avEl,colEl,cur,onPick,avs=()=>AVS){
 
 // ---------- shop ----------
 // Cosmetics bought with winnings: only chips above 10,000 can be spent, so free refills never pay
-// for anything. The catalogue is in shop.js; the server checks prices and ownership again.
+// for anything. The catalogue is in js/shop.js; the server checks prices and ownership again.
 const SHOP_FLOOR=10000;
 const SHOP_CATS=[['all','All'],['av','Avatars'],['frame','Avatar frames'],['title','Titles'],['face','Card faces'],['back','Card backs'],['chips','Chips'],['table','Tables'],['dice','Dice'],['cup','Dice cups'],['emote','Emotes'],['bet','Bet effects'],['win','Victory effects'],['sound','Sound packs'],['set','Collections']];
 const SLOT_DEFAULT={frame:'none',title:'none',face:'classic',back:'classic',chips:'classic',table:'classic',dice:'classic',cup:'classic',emote:'classic',bet:'none',win:'none',sound:'velvet_lounge'};
@@ -2346,7 +2346,7 @@ function stakeFx(seen,id,stake,allin,el,kind){
 }
 
 // ----- sound -----
-// The engine is in sound.js. If it failed to load, the tables stay silent.
+// The engine is in js/sound.js. If it failed to load, the tables stay silent.
 const AUDIO=window.CasinoAudio;
 const sfx=kind=>{if(AUDIO)AUDIO.sfx(kind)};
 function soundSync(){if(AUDIO)AUDIO.sync(gearMine().sound,!!tableEl())}
