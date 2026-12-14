@@ -223,7 +223,7 @@ async function handle(b, req) {
     if (mine(st0, sec0)) {
       const { st, out } = await mutate(b.room, (st, sec) => {
         const p = mine(st, sec); if (!p) fail("Try joining again.", 409);
-        sec.tokens[p.id] = h; (sec.seen = sec.seen || {})[p.id] = Date.now(); Object.assign(p, { av: me.avatar, col: me.color, gear: gearOf(me) }); return p.id;
+        sec.tokens[p.id] = h; (sec.seen = sec.seen || {})[p.id] = Date.now(); Object.assign(p, { av: me.avatar, col: me.color, gear: gearOf(me), dev: (p.dev || 0) + 1 }); return p.id;
       });
       return { room: st.code, playerId: out, token, state: st };
     }
@@ -241,6 +241,24 @@ async function handle(b, req) {
       });
       return { room: st.code, playerId: id, token, state: st };
     });
+  }
+  // Signing in on another device: find this account's seat and hand it a new token, which shuts the
+  // old device out. It never takes a buy-in, so it cannot seat anyone who is not already there.
+  if (a === "resume") {
+    const me = await user(req), token = crypto.randomUUID(), h = await sha(token);
+    const { data, error } = await db.from("room_secrets").select("room_id, data, rooms(state, updated_at)").like("data->>uids", `%${me.id}%`);
+    if (error) fail(error.message, 500);
+    const seatOf = (st, uids) => st.players.find((p) => uids[p.id] === me.id && !p.left);
+    const found = (data || []).filter((r) => r.rooms && seatOf(r.rooms.state, r.data.uids || {}))
+      // The room this device was last in comes first, then the one touched most recently.
+      .sort((x, y) => (y.room_id === b.room) - (x.room_id === b.room) || Date.parse(y.rooms.updated_at) - Date.parse(x.rooms.updated_at))[0];
+    if (!found) return { room: null };
+    const { st, out } = await mutate(found.room_id, (st, sec) => {
+      const p = seatOf(st, sec.uids); if (!p) return SKIP;
+      sec.tokens[p.id] = h; (sec.seen = sec.seen || {})[p.id] = Date.now(); p.dev = (p.dev || 0) + 1; return p.id;
+    });
+    if (!out) return { room: null };
+    return { room: st.code, playerId: out, token, state: st };
   }
   if (a === "cards") {
     const { state: st, secret: sec } = await load(b.room);

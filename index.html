@@ -1260,7 +1260,7 @@ html.tv body :is(#bj,#bank,#rl) .bar1{margin:0}html.tv body :is(#bj,#bank,#rl) .
 </main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="cupshade"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".26" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></svg>
 <script src="sound.js?v=1"></script>
-<script src="shop.js?v=29"></script>
+<script src="shop.js?v=30"></script>
 <script>
 {
 const SU=['♠','♥','♦','♣'],RN={10:'10',11:'J',12:'Q',13:'K',14:'A'},RC={10:'T',11:'J',12:'Q',13:'K',14:'A'};
@@ -1342,7 +1342,7 @@ function log(t,h){G.log.unshift({t,h});G.log.length=Math.min(G.log.length,80)}
 function put(p,a){a=Math.max(0,Math.min(a,p.chips));p.chips-=a;p.bet+=a;p.total+=a;if(p.chips===0)p.allin=true}
 function nextSeat(i){return(i+1)%N()}
 function nextAct(i){for(let k=1;k<=N();k++){const j=(i+k)%N(),p=P[j];if(!p.folded&&!p.allin)return j}return i}
-function later(f,ms){const h=G.hid;setTimeout(()=>{if(G.hid===h)f()},G.fast?0:ms)}
+function later(f,ms){const h=G.hid;setTimeout(()=>{if(G&&G.hid===h)f()},G.fast?0:ms)}
 
 function seatChanges(){
   for(let i=1;i<N();i++)if(P[i].chips<=0){const nb=newBot();log(`${P[i].name} is out of chips. ${nb.name} takes the seat.`);P[i]=nb}
@@ -1575,7 +1575,7 @@ function render(anim){
     coach();controls();tagSfx();
   if(G.over)holdBack($('game').querySelectorAll('.tag,#stat'),dealLeft(G.deals));
   if(G.fx){const f=[].concat(G.fx.in);G.fx=null;f.forEach(i=>{flyIn(i);const p=P[i];
-    if(p&&(p.allin||p.bet>=BIG_BET))betFx(document.querySelector(`.seat[data-i="${i}"] .plate`),gearAt(p,!i&&!G.online).bet)})}
+    if(p&&p.allin)betFx(document.querySelector(`.seat[data-i="${i}"] .plate`),gearAt(p,!i&&!G.online).bet)})}
 }
 // With a mouse, Skip and Next hand sit where Fold was, so a hand ends without moving the pointer.
 const FINE=matchMedia('(hover:hover) and (pointer:fine)');
@@ -1710,11 +1710,15 @@ $('setup').onchange=upd;
 // Sitting down takes the buy-in from the wallet; an old practice table is cashed out first.
 function sit(cfg){
   const d=savedTable();if(d){wMove('poker',d.me);try{localStorage.removeItem(tKey())}catch(e){}}
-  if(bal()<cfg.stack){toast(`You need ${nf(cfg.stack)} in your wallet. Refill it from your profile.`);pokerHubUI();return}
-  wMove('poker',-cfg.stack);newTable(cfg);startHand();
+  if(bal()<cfg.stack){soloMark('poker');toast(`You need ${nf(cfg.stack)} in your wallet. Refill it from your profile.`);pokerHubUI();return}
+  cfg.id=Math.random().toString(36).slice(2);wMove('poker',-cfg.stack);newTable(cfg);startHand();
 }
-$('setup').onsubmit=e=>{e.preventDefault();const f=new FormData($('setup'));sit({dif:f.get('dif'),opp:+f.get('opp'),stack:+f.get('stk')})};
-$('rnd').onclick=()=>sit({dif:['easy','medium','hard'][Math.floor(Math.random()*3)],opp:2+Math.floor(Math.random()*5),stack:1000});
+async function sitDown(cfg){
+  if(sitDown.busy)return;sitDown.busy=true;
+  try{await soloSync(['poker']);sit(cfg)}finally{sitDown.busy=false}
+}
+$('setup').onsubmit=e=>{e.preventDefault();const f=new FormData($('setup'));sitDown({dif:f.get('dif'),opp:+f.get('opp'),stack:+f.get('stk')})};
+$('rnd').onclick=()=>sitDown({dif:['easy','medium','hard'][Math.floor(Math.random()*3)],opp:2+Math.floor(Math.random()*5),stack:1000});
 // Yes/no question in the app's own dialog (window.confirm looks out of place in the installed app).
 function ask(title,text,ok){
   return new Promise(res=>{
@@ -1791,8 +1795,104 @@ applyView();
 [MQ,LS].forEach(m=>m.addEventListener?.('change',()=>{if(ON&&ON.st)show(ON.st);else if(G&&P&&!$('game').hidden)render()}));
 const tKey=()=>'bs-table-'+(W.p&&W.p.id);
 const savedTable=()=>{try{const d=W.p&&JSON.parse(localStorage.getItem(tKey())||'null');return d&&d.cfg&&d.bots?d:null}catch(e){return null}};
-function saveTable(){try{if(!ON&&W.p&&G&&!G.online&&CFG&&P)localStorage.setItem(tKey(),JSON.stringify({cfg:CFG,me:P[0].chips+(G.over?0:P[0].total),bots:P.slice(1).map(p=>({name:p.name,chips:p.chips+(G.over?0:p.total),gear:p.gear})),stats:S,dealer:G.dealer}))}catch(e){}}
+function saveTable(){try{if(!ON&&W.p&&G&&!G.online&&CFG&&P){localStorage.setItem(tKey(),JSON.stringify({cfg:CFG,me:P[0].chips+(G.over?0:P[0].total),bots:P.slice(1).map(p=>({name:p.name,chips:p.chips+(G.over?0:p.total),gear:p.gear})),stats:S,dealer:G.dealer}));soloMark('poker')}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveTable()});addEventListener('pagehide',saveTable);
+// ---------- offline games follow the account ----------
+// Each one is copied to the account and belongs to one device at a time; the others drop their copy.
+const SOLOS={poker:{key:()=>tKey(),screen:'game',hub:'pokerhub'},blackjack:{key:()=>soloKey(),screen:'bj',hub:'bjhub'},
+  banca:{key:()=>bfKey(),screen:'bank',hub:'bfhub'},roulette:{key:()=>rlKey(),screen:'rl',hub:'rlhub'}};
+let SOLOQ=Promise.resolve(),SOLODROP=false;
+// One at a time, so a save can never land on top of a copy that was just taken over.
+const soloQueue=f=>SOLOQ=SOLOQ.then(f).catch(e=>console.warn('solo',e.message||e));
+const within=(ms,p)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('No answer from the account.')),ms))]);
+function soloDev(){
+  let d=localStorage.getItem('bs-dev');
+  if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('bs-dev',d)}
+  return d;
+}
+const metaKey=()=>'bs-sync-'+(W.p&&W.p.id);
+function soloMeta(){try{return JSON.parse(localStorage.getItem(metaKey())||'{}')||{}}catch(e){return{}}}
+const soloMetaSave=m=>{try{localStorage.setItem(metaKey(),JSON.stringify(m))}catch(e){}};
+function soloMark(g){
+  if(!W.p||ON||SOLODROP)return;
+  try{const m=soloMeta(),x=m[g]=m[g]||{};x.n=(x.n||0)+1;x.dirty=1;x.open=document.body.dataset.screen===SOLOS[g].screen;soloMetaSave(m)}catch(e){return}
+  // Not restarted by later changes: the account must not fall behind while play goes on.
+  if(!soloMark.t)soloMark.t=setTimeout(()=>{soloMark.t=0;soloPush()},800);
+}
+async function soloRpc(name,args){
+  const{data,error}=await within(5000,sbc().then(c=>c.rpc(name,args)));
+  if(error)throw new Error(error.message);
+  return data;
+}
+function soloPush(){
+  return soloQueue(async()=>{
+    if(!W.p||!navigator.onLine)return;
+    for(const g in SOLOS){
+      const x=soloMeta()[g];if(!x||!x.dirty)continue;
+      const data=JSON.parse(localStorage.getItem(SOLOS[g].key())||'null');
+      // Nothing to say about a game the account has never had.
+      if(!data&&!x.known){const m=soloMeta();delete m[g];soloMetaSave(m);continue}
+      const ok=await soloRpc('solo_put',{p_dev:soloDev(),p_game:g,p_data:data,p_open:x.open});
+      if(ok===false){soloDrop(g);continue}
+      const m=soloMeta(),y=m[g];if(!y)continue;
+      y.known=1;y.sent=data&&data.cfg&&data.cfg.id;if(y.n===x.n)delete y.dirty;soloMetaSave(m);
+    }
+  });
+}
+// Forgets what this page holds of a game. Says whether it was on screen.
+function soloForget(g){
+  const here=!ON&&document.body.dataset.screen===SOLOS[g].screen;
+  if(g==='poker'){if(G&&!G.online){G.hid++;G=null;P=null;CFG=null}}
+  else if(g==='blackjack')SOLO=null;
+  else if(g==='banca'){BFSOLO=null;BFD=null}
+  else{RLSOLO=null;RLD=null}
+  return here;
+}
+// A practice table that never reached the account still holds chips taken from this wallet.
+function soloRefund(g,x={}){const d=g==='poker'&&savedTable();if(d&&(d.cfg.id?d.cfg.id!==x.sent:!x.known))wMove('poker',d.me)}
+// Another device has this game now.
+function soloDrop(g){
+  const m=soloMeta();soloRefund(g,m[g]);
+  try{localStorage.removeItem(SOLOS[g].key())}catch(e){}
+  m[g]={known:1};soloMetaSave(m);
+  SOLODROP=true;
+  try{if(soloForget(g)){go(SOLOS[g].hub);toast(MOVED)}else if(document.body.dataset.screen==='pokerhub')pokerResumeUI()}finally{SOLODROP=false}
+}
+// Brings the games named in claim to this device, and drops the copies of others taken elsewhere.
+function soloSync(claim=[]){
+  return soloQueue(async()=>{
+    if(!W.p||!navigator.onLine)return;
+    const rows=await soloRpc('solo_take',{p_dev:soloDev(),p_claim:claim}),seen={};
+    let moved=false;
+    for(const r of rows){
+      const g=r.game;if(!SOLOS[g])continue;seen[g]=1;
+      if(!r.moved)continue;
+      if(!claim.includes(g)){const x=soloMeta()[g];if((x&&x.known)||localStorage.getItem(SOLOS[g].key()))soloDrop(g);continue}
+      const m=soloMeta();soloRefund(g,m[g]);
+      try{if(r.data)localStorage.setItem(SOLOS[g].key(),JSON.stringify(r.data));else localStorage.removeItem(SOLOS[g].key())}catch(e){}
+      m[g]={known:1,sent:r.data&&r.data.cfg&&r.data.cfg.id};soloMetaSave(m);moved=true;
+      // A slow answer may land with this game already on screen: step back to its menu.
+      SOLODROP=true;try{if(soloForget(g))go(SOLOS[g].hub)}finally{SOLODROP=false}
+    }
+    // Games the account has never seen go up.
+    for(const g in SOLOS)if(!seen[g]&&localStorage.getItem(SOLOS[g].key())){const m=soloMeta();m[g]={...m[g],dirty:1,n:((m[g]||{}).n||0)+1};soloMetaSave(m)}
+    if(moved)await within(5000,wFlush().then(wRefresh)).catch(()=>{});
+    return rows;
+  }).then(rows=>{soloPush();return rows});
+}
+// On opening the app: bring the games over and sit back down at the one left open elsewhere.
+async function soloResume(){
+  const rows=await soloSync(Object.keys(SOLOS));
+  if(!rows||ON||document.body.dataset.screen!=='home')return;
+  const r=rows.filter(r=>r.moved&&r.open&&r.data&&SOLOS[r.game]).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0];
+  if(!r)return;
+  if(r.game==='poker'){go('pokerhub');$('rgo')&&$('rgo').click()}
+  else{go(SOLOS[r.game].hub);$({blackjack:'bjsolo',banca:'bfsolo',roulette:'rlsolo'}[r.game]).click()}
+}
+addEventListener('online',soloPush);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)soloSync()});
+setInterval(()=>{if(!ON&&!document.hidden&&Object.values(SOLOS).some(s=>s.screen===document.body.dataset.screen))soloSync()},30000);
+
 // ---------- online tables (Supabase: BlindSide) ----------
 const SBURL='https://synumwfmkaxydkgxlkrf.supabase.co',SBKEY='sb_publishable_VqYtA-oHSP7w0EftxeX4dg_pUUmP4VS';
 const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)};
@@ -1803,7 +1903,7 @@ async function api(action,body={}){
   const headers={'content-type':'application/json',apikey:SBKEY};
   // Seat actions use the room token. Only account actions need the sign-in token.
   if(!/^(here|tick|cards|bet|act|next|start)$/.test(action))try{const{data}=await (await sbc()).auth.getSession();if(data.session)headers.authorization='Bearer '+data.session.access_token}catch(e){}
-  const r=await fetch(SBURL+'/functions/v1/poker',{method:'POST',headers,body:payload});
+  const r=await fetch(SBURL+'/functions/v1/poker',{method:'POST',headers,body:payload,signal:action==='resume'&&AbortSignal.timeout?AbortSignal.timeout(6000):undefined});
   const j=await r.json().catch(()=>({error:'Network error, check your connection.'}));
   if(!r.ok)throw new Error(j.error||'Server error');return j;
 }
@@ -1815,6 +1915,7 @@ async function pull(){
   if(!data)return leaveOnline('This room no longer exists.');
   recv(data.state);
 }
+const MOVED='Your game moved to another device.';
 // The room drops a player after 3 minutes without a touch, click or key.
 for(const ev of ['pointerdown','pointermove','keydown','wheel'])addEventListener(ev,()=>{if(ON)ON.active=true},{passive:true,capture:true});
 async function here(){
@@ -1822,6 +1923,13 @@ async function here(){
   const out=m=>{if(ON===o)leaveOnline(m)};
   try{const r=await api('here',{active});if(r.gone)out('Removed from the room after 3 minutes without playing.')}
   catch(e){if(e.message==='You are not at this table.')out('You are no longer at this table.');else o.active=o.active||active}
+}
+// A game left open on another device carries on here.
+async function resumeRoom(room){
+  if(!W.p||ON||!navigator.onLine)return false;
+  // The game scripts load first: once the server has moved the seat, nothing here may fail.
+  try{await Promise.allSettled(Object.values(HOUSE).map(h=>h.load()));
+    const r=await api('resume',{room});if(!r.room||ON)return false;await enterOnline(r.room,r.token,r.playerId,r.state.game||'poker');return true}catch(e){return false}
 }
 async function enterOnline(room,token,pid,game='poker'){
   if(ON)leaveOnline();
@@ -1835,8 +1943,9 @@ async function enterOnline(room,token,pid,game='poker'){
   here();await pull();
 }
 function leaveOnline(msg){
-  if(!ON)return;const game=ON.game;clearInterval(ON.poll);clearInterval(ON.clock);clearInterval(ON.here);if(ON.ch&&SBC)SBC.removeChannel(ON.ch);ON=null;
-  try{localStorage.removeItem('bs-online')}catch(e){}
+  if(!ON)return;const game=ON.game,token=ON.token;clearInterval(ON.poll);clearInterval(ON.clock);clearInterval(ON.here);if(ON.ch&&SBC)SBC.removeChannel(ON.ch);ON=null;
+  // Another tab of this browser may have taken the seat over and saved its own token.
+  try{if((JSON.parse(localStorage.getItem('bs-online')||'null')||{}).token===token)localStorage.removeItem('bs-online')}catch(e){}
   history.replaceState(null,'',location.pathname+(HOUSE[game]?HOUSE[game].hash:'#poker/online'));
   if(G)G.hid++;G=null;P=null;BJSEL=0;BFD=null;RLD=null;RLSEEN={table:''};if(HOUSE[game]){BJS={};bjsSave()}
   go(HOUSE[game]?HOUSE[game].hub:'pokerhub');if(msg)toast(msg);wRefresh();
@@ -1845,6 +1954,9 @@ const fmtTag=p=>{let t=(p.tag||'').replace(/^Wins (\d+)/,(m,v)=>'Wins '+nf(+v));
 function recv(st){
   if(!ON||!st)return;
   if(ON.st&&(st.rev||0)<=(ON.st.rev||0))return;
+  // The seat counts the devices that took it over: a higher number means this one was replaced.
+  const mine=st.players.find(p=>p.id===ON.pid&&!p.left);
+  if(mine){if(ON.dev==null)ON.dev=mine.dev||0;else if((mine.dev||0)>ON.dev)return leaveOnline(MOVED)}
   if(HOUSE[st.game]){
     if(!st.players.some(p=>p.id===ON.pid&&!p.left))return leaveOnline('You are no longer at this table.');
     const h=HOUSE[st.game];ON.st=st;ON.game=st.game;clearTimeout(ON.nudge);if(st.phase==='rolling')ON.nudge=setTimeout(clockTick,Math.max(0,st.deadline-Date.now())+250);bjSess('room:'+st.code+':'+ON.pid,st);if(document.body.dataset.screen!==h.table)go(h.table);h.draw();emoteSync();bsReady();return;
@@ -1866,7 +1978,7 @@ function recv(st){
   if(prev&&prev.handNo===st.handNo&&st.street>prev.street&&document.querySelector('#bets .bt')){
     ON.busy=true;
     st.players.forEach(p=>{const o=prev.players.find(q=>q.id===p.id),add=o?p.total-o.total:0;
-      if(add>0&&(p.allin||o.bet+add>=BIG_BET))betFx(seatEl(p.id),p.gear&&p.gear.bet)});
+      if(add>0&&p.allin)betFx(seatEl(p.id),p.gear&&p.gear.bet)});
     collect(()=>{if(!ON)return;ON.busy=false;show(prev,true);if(ON.queued){const q=ON.queued;ON.queued=null;recv(q)}});
   }else show(prev,!prev||prev.handNo!==st.handNo);
 }
@@ -2155,8 +2267,6 @@ document.querySelectorAll('.emo').forEach(d=>{
 });
 document.addEventListener('click',e=>document.querySelectorAll('.emo[open]').forEach(d=>{if(!d.contains(e.target))d.open=false}));
 
-// Big pushes: all-in, or at least this many chips in front of a player.
-const BIG_BET=500;
 // Each bet effect is its own little scene, drawn around the seat.
 const FX_CROWN='<path d="M14 58L8 18 30 34 50 6 70 34 92 18 86 58Z" fill="#f2bf4a" stroke="#7a5000" stroke-width="3" stroke-linejoin="round"/><path d="M14 62h72v12H14Z" fill="#d99a1e" stroke="#7a5000" stroke-width="3"/><g fill="#fff4bd" stroke="#7a5000" stroke-width="1.5"><circle cx="8" cy="16" r="5"/><circle cx="50" cy="6" r="6"/><circle cx="92" cy="16" r="5"/></g><circle cx="50" cy="44" r="7" fill="#d8243c"/><circle cx="30" cy="48" r="4" fill="#3f8fff"/><circle cx="70" cy="48" r="4" fill="#3f8fff"/>';
 const FX_FLAME='<path d="M20 0C23 14 38 20 38 40C38 52 30 60 20 60S2 52 2 40C2 30 8 26 11 18C13 28 17 29 19 29C16 19 17 9 20 0Z" fill="#ff4a00"/><path d="M20 20C23 32 31 36 31 46C31 54 26 58 20 58S9 54 9 46C9 40 13 38 15 32C17 39 20 38 20 20Z" fill="#ff9d00"/><path d="M20 36C23 43 27 46 26 51C25 56 23 57 20 57S14 55 14 51C14 46 18 43 20 36Z" fill="#ffe680"/>';
@@ -2226,13 +2336,13 @@ function betFx(el,k,preview){
     shake(650,3);
   }
 }
-// Fires the effect when a stake grows into a big one. The first look at a round only takes note.
+// Fires the effect when a stake goes all in. The first look at a round only takes note.
 function stakeFx(seen,id,stake,allin,el,kind){
   const had=seen[id];
   if(!el&&had!==undefined&&stake>had)return;
   seen[id]=stake;
   if(had!==undefined&&stake>had)sfx(allin?'allin':'bet');
-  if(had!==undefined&&stake>had&&(allin||stake>=BIG_BET))betFx(el,kind);
+  if(had!==undefined&&stake>had&&allin)betFx(el,kind);
 }
 
 // ----- sound -----
@@ -2549,8 +2659,11 @@ function go(sc){
   if(AUDIO&&sc!=='shop')AUDIO.stopPreview();
   avmClose();
   if(!W.p)sc='auth';
+  const was=document.body.dataset.screen;
   SCREENS.forEach(id=>{$(id).hidden=id!==sc});
   document.body.dataset.screen=sc;
+  // Sitting down at an offline table, or leaving it, is a change to it.
+  if(was!==sc)for(const g in SOLOS)if(SOLOS[g].screen===was||SOLOS[g].screen===sc)soloMark(g);
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===(['profile','shop','homegame'].includes(sc)?sc:'play')));
   $('shopbtn').classList.toggle('on',sc==='shop');
   const h=Object.keys(ROUTE).find(k=>ROUTE[k]===sc);
@@ -2589,7 +2702,7 @@ $('authf').onsubmit=async e=>{
     W.p=prof;try{W.pend=JSON.parse(localStorage.getItem(pendKey())||'{}')||{}}catch(e){W.pend={}}
     wSave();wUI();$('apass').value='';wFlush();
     go('home');
-    if(PEND_JOIN){const code=PEND_JOIN;PEND_JOIN=null;joinFlow(code)}
+    if(PEND_JOIN){const code=PEND_JOIN;PEND_JOIN=null;joinFlow(code)}else resumeRoom().then(ok=>ok||soloResume());
   }catch(x){err(x.message||'Something went wrong. Try again.')}finally{$('ago').disabled=false}
 };
 
@@ -2603,10 +2716,17 @@ $('hcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('hjoin').click()}
 
 // poker hub: offer to resume a practice table left open
 function pokerHubUI(){
-  const d=savedTable(),el=$('resume');el.hidden=!d;if(!d)return;
+  // Not while dropping a table: that would take it straight back.
+  if(!SOLODROP&&!pokerHubUI.busy){pokerHubUI.busy=true;soloSync(['poker']).then(()=>{if(document.body.dataset.screen==='pokerhub')pokerResumeUI()}).finally(()=>{pokerHubUI.busy=false})}
+  pokerResumeUI();
+}
+function pokerResumeUI(){
+  let d=savedTable();const el=$('resume');el.hidden=!d;if(!d)return;
   el.innerHTML=`<p>Your practice table is still open with <b>${nf(d.me)}</b> chips.</p><div class="go" style="margin:0"><button type="button" class="ghost" id="rcash">Cash out</button><button type="button" class="prim" id="rgo">Back to the table</button></div>`;
-  $('rgo').onclick=()=>{try{newTable(d.cfg,d);startHand()}catch(e){toast('That table could not be restored.')}};
-  $('rcash').onclick=()=>{wMove('poker',d.me);try{localStorage.removeItem(tKey())}catch(e){}toast(`${nf(d.me)} went back to your wallet.`);pokerHubUI()};
+  // The table is taken from the account first: it may have moved on, or been cashed out, elsewhere.
+  const fresh=async()=>{await soloSync(['poker']);if(!(d=savedTable()))pokerResumeUI();return d};
+  $('rgo').onclick=async()=>{if(!await fresh())return;try{newTable(d.cfg,d);startHand()}catch(e){toast('That table could not be restored.')}};
+  $('rcash').onclick=async()=>{if(!await fresh())return;wMove('poker',d.me);try{localStorage.removeItem(tKey())}catch(e){}soloMark('poker');soloPush();toast(`${nf(d.me)} went back to your wallet.`);pokerResumeUI()};
 }
 
 // profile
@@ -2777,7 +2897,7 @@ function bjCount(st,me){
   const r=BJ.roundStats(me);BJS.round=st.round;BJS.hands+=r.hands;BJS.won+=r.won;BJS.net+=r.net;BJS.best=Math.max(BJS.best,r.net);bjsSave();
 }
 const soloKey=()=>'bs-bj-'+(W.p&&W.p.id);
-function soloSave(){try{if(SOLO&&W.p)localStorage.setItem(soloKey(),JSON.stringify(SOLO))}catch(e){}}
+function soloSave(){try{if(SOLO&&W.p){localStorage.setItem(soloKey(),JSON.stringify(SOLO));soloMark('blackjack')}}catch(e){}}
 // Solo: the seat's chips are the wallet. Every change to them is mirrored into the wallet.
 function soloOpen(){
   const{st,sec}=SOLO,p=st.players[0];
@@ -2796,6 +2916,7 @@ function soloAfter(){
 function soloDo(f){try{f()}catch(e){toast(e.message)}soloAfter()}
 $('bjsolo').onclick=async()=>{
   try{await bjLoad()}catch(e){toast('Could not load blackjack. Check your connection.');return}
+  await soloSync(['blackjack']);
   try{SOLO=JSON.parse(localStorage.getItem(soloKey())||'null')}catch(e){SOLO=null}
   if(!SOLO||!SOLO.st){
     const st=BJ.newState('SOLO',{stack:0},'me'),sec=BJ.newSecret();sec.deck=BJ.newShoe();
@@ -3002,7 +3123,7 @@ function throwDice(box,dice,old){
 function gbfUI(){$('gbf').innerHTML=`<div class="dice" style="--die:36px">${die(1)}${die(5)}</div>${stack(75,6,gearMine().chips)}`}
 gbfUI();
 const bfKey=()=>'bs-bf-'+(W.p&&W.p.id);
-function bfSave(){try{if(BFSOLO&&W.p)localStorage.setItem(bfKey(),JSON.stringify(BFSOLO))}catch(e){}}
+function bfSave(){try{if(BFSOLO&&W.p){localStorage.setItem(bfKey(),JSON.stringify(BFSOLO));soloMark('banca')}}catch(e){}}
 // Solo: the seat's chips are the wallet. Every change to them is mirrored into the wallet.
 function bfOpen(){
   const{st,sec}=BFSOLO,p=st.players[0];
@@ -3022,6 +3143,7 @@ function bfDo(f){
 }
 $('bfsolo').onclick=async()=>{
   try{await bfLoad()}catch(e){toast('Could not load French Bank. Check your connection.');return}
+  await soloSync(['banca']);
   try{BFSOLO=JSON.parse(localStorage.getItem(bfKey())||'null')}catch(e){BFSOLO=null}
   if(!BFSOLO||!BFSOLO.st){
     const st=BF.newState('SOLO',{stack:0},'me');
@@ -3259,7 +3381,7 @@ function rlTurn(n,spin){
 function grlUI(){$('grl').innerHTML=`<svg viewBox="-30 -30 60 60" width="56" height="56"><circle r="29" fill="#5a2f16"/>${Array.from({length:12},(_,i)=>`<path d="M0 0L0 -25A25 25 0 0 1 12.5 -21.65Z" fill="${i%2?'#b3121f':'#17181b'}" transform="rotate(${i*30})"/>`).join('')}<circle r="11" fill="#d9a441"/><circle cy="-18" r="3" fill="#fff"/></svg>${stack(75,6,gearMine().chips)}`}
 grlUI();
 const rlKey=()=>'bs-rl-'+(W.p&&W.p.id);
-function rlSave(){try{if(RLSOLO&&W.p)localStorage.setItem(rlKey(),JSON.stringify(RLSOLO))}catch(e){}}
+function rlSave(){try{if(RLSOLO&&W.p){localStorage.setItem(rlKey(),JSON.stringify(RLSOLO));soloMark('roulette')}}catch(e){}}
 // Solo: the seat's chips are the wallet. Every change to them is mirrored into the wallet.
 function rlOpen(){
   const{st,sec}=RLSOLO,p=st.players[0];
@@ -3279,6 +3401,7 @@ function rlDo(f){
 }
 $('rlsolo').onclick=async()=>{
   try{await rlLoad()}catch(e){toast('Could not load roulette. Check your connection.');return}
+  await soloSync(['roulette']);
   try{RLSOLO=JSON.parse(localStorage.getItem(rlKey())||'null')}catch(e){RLSOLO=null}
   if(!RLSOLO||!RLSOLO.st){
     const st=RL.newState('SOLO',{stack:0},'me');
@@ -3432,13 +3555,19 @@ const boot=()=>{
   wLoad();wUI();upd();
   let sv=null;try{sv=JSON.parse(localStorage.getItem('bs-online')||'null')}catch(e){}
   const qr=(new URLSearchParams(location.search).get('room')||'').toUpperCase();
-  if(W.p&&sv&&sv.room&&(!qr||qr===sv.room)){
+  const start=()=>{if(W.p&&sv&&sv.room&&(!qr||qr===sv.room)){
     (HOUSE[sv.game]?HOUSE[sv.game].load():Promise.resolve()).then(()=>enterOnline(sv.room,sv.token,sv.pid,sv.game||'poker'))
       .catch(()=>leaveOnline('Could not reconnect to the room.')).finally(()=>setTimeout(bsReady,0));
   }else{
     go(ROUTE[location.hash]||'home');setTimeout(bsReady,0);
     if(qr){history.replaceState(null,'',location.pathname+location.hash);if(W.p)joinFlow(qr);else PEND_JOIN=qr}
-  }
+  }};
+  // Opening the app takes the game over. A reload (an update, say) must not pull it back from the
+  // device now playing it, and an invite to another room wins.
+  const opened=(performance.getEntriesByType('navigation')[0]||{}).type!=='reload';
+  if(!W.p||!opened||(qr&&!(sv&&qr===sv.room))){start();if(W.p&&!opened)soloSync()}
+  else if(sv&&sv.room)resumeRoom(sv.room).then(ok=>{if(ok)setTimeout(bsReady,0);else{start();soloResume()}});
+  else{start();resumeRoom().then(ok=>ok||soloResume())}
   // Check the saved session, then refresh the profile and send any results played offline.
   if(W.p)sbc().then(async c=>{
     const{data}=await c.auth.getSession();
