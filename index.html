@@ -660,15 +660,15 @@ button{border:2px solid var(--edge);border-radius:999px}
 .bftop{display:grid;gap:12px}
 #bank .dice{--die:44px;position:relative;gap:20px;padding:18px 0 14px}
 .dice{display:flex;justify-content:center;gap:10px;min-height:var(--die,54px)}
-.die{width:var(--die,54px);height:var(--die,54px);box-sizing:border-box;padding:7px;border-radius:22%;background:#fff;box-shadow:0 3px 0 #999,0 4px 10px rgba(0,0,0,.45);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center}
-.die i{width:78%;aspect-ratio:1;border-radius:50%;background:#111}
-.die.one i{background:#d8323a}
+.die{width:var(--die,54px);height:var(--die,54px);box-sizing:border-box;padding:7px;border-radius:22%;background:linear-gradient(135deg,var(--d1,#fff) 55%,var(--d2,#d9dadd));box-shadow:0 3px 0 var(--de,#999),0 4px 10px rgba(0,0,0,.45);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center}
+.die i{width:78%;aspect-ratio:1;border-radius:50%;background:var(--dp,#111)}
+.die.one i{background:var(--do,#d8323a)}
 .die.blank{opacity:.18}
 /* Dice on the table are cubes, thrown with the Web Animations API (throwDice). */
 .die3{width:var(--die,54px);height:var(--die,54px);perspective:400px}
 .cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
-.face{position:absolute;inset:0;box-sizing:border-box;padding:7px;border-radius:12%;background:linear-gradient(135deg,#fff 55%,#d9dadd);border:1px solid #b9bbc0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;backface-visibility:hidden}
-.face i{width:78%;aspect-ratio:1;border-radius:50%;background:#111}.face.one i{background:#d8323a}
+.face{position:absolute;inset:0;box-sizing:border-box;padding:7px;border-radius:12%;background:linear-gradient(135deg,var(--d1,#fff) 55%,var(--d2,#d9dadd));border:1px solid var(--de,#b9bbc0);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;backface-visibility:hidden}
+.face i{width:78%;aspect-ratio:1;border-radius:50%;background:var(--dp,#111)}.face.one i{background:var(--do,#d8323a)}
 .f1{transform:translateZ(calc(var(--die,54px)/2))}.f6{transform:rotateY(180deg) translateZ(calc(var(--die,54px)/2))}
 .f2{transform:rotateY(90deg) translateZ(calc(var(--die,54px)/2))}.f5{transform:rotateY(-90deg) translateZ(calc(var(--die,54px)/2))}
 .f3{transform:rotateX(90deg) translateZ(calc(var(--die,54px)/2))}.f4{transform:rotateX(-90deg) translateZ(calc(var(--die,54px)/2))}
@@ -814,6 +814,12 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 .card.f-royal.red{color:#9d1020}
 .card.f-royal .fc{color:#a8770f}
 .card.f-royal.red .fc{color:#9d1020}
+.card.f-emerald{background:linear-gradient(160deg,#11785a,#043c2a);color:#fbf1c4;box-shadow:inset 0 0 0 2px #d9a92b,0 4px 10px rgba(0,0,0,.35)}
+.card.f-emerald.red{color:#ff9a86}.card.f-emerald .fc{color:#f2c94c}.card.f-emerald.red .fc{color:#ff9a86}
+.card.f-velvet{background:linear-gradient(160deg,#fffaf0,#f1e4cc);color:#2a0d12;box-shadow:inset 0 0 0 2px #7a1022,inset 0 0 0 3.5px #c99a2e,0 4px 10px rgba(0,0,0,.35)}
+.card.f-velvet.red{color:#a3122a}.card.f-velvet .fc{color:#7a1022}.card.f-velvet.red .fc{color:#b8860b}
+.card.f-diamond{background:linear-gradient(150deg,#fff 20%,#cfe2f5 55%,#f2f8ff);color:#12304f;box-shadow:inset 0 0 0 2px #8fa9c6,0 0 9px rgba(159,220,255,.55)}
+.card.f-diamond.red{color:#b0214a}.card.f-diamond .fc{color:#3f7fb5}.card.f-diamond.red .fc{color:#b0214a}
 .av{position:relative}
 /* Avatar frames: ornaments drawn around the picture (assets/shop/frame). ::before is the still art, ::after the moving layer. */
 .av[class*=" fr-"]::before,.av[class*=" fr-"]::after{content:"";position:absolute;inset:-22%;background:var(--fa) center/100% no-repeat;pointer-events:none}
@@ -824,6 +830,10 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 .av.fr-electric{--fa:url(assets/shop/frame/electric.svg);--fx:url(assets/shop/frame/electric-fx.svg)}
 .av.fr-fire{--fa:url(assets/shop/frame/fire.svg);--fx:url(assets/shop/frame/fire-fx.svg)}
 .av.fr-gold{--fa:url(assets/shop/frame/gold.svg);--fx:url(assets/shop/frame/gold-fx.svg)}
+.av.fr-velvet{--fa:url(assets/shop/frame/velvet.svg);--fx:url(assets/shop/frame/velvet-fx.svg)}
+.av.fr-diamond{--fa:url(assets/shop/frame/diamond.svg);--fx:url(assets/shop/frame/diamond-fx.svg)}
+.av.fr-velvet::after{animation:frglint 2.6s ease-in-out infinite alternate}
+.av.fr-diamond::after{animation:frglint 1.2s ease-in-out infinite alternate}
 .av.fr-emerald::after{animation:frglint 3s ease-in-out infinite alternate}
 .av.fr-electric::after{animation:frzap 1.1s steps(1) infinite}
 .av.fr-fire::after{animation:frflick .45s ease-in-out infinite alternate}
@@ -845,6 +855,8 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 @keyframes emjig{from{rotate:-12deg}to{rotate:12deg;translate:0 -4px}}
 .wfx .wave{width:60px;height:60px;margin:-30px;border-radius:50%;border:3px solid var(--k);box-shadow:0 0 14px var(--k);box-sizing:border-box}
 .lkico{font-size:36px;line-height:1}.lkemo{display:flex;gap:6px;font-size:26px}.lkstack{display:grid;justify-items:center;gap:6px}
+.lkdice{display:flex;gap:8px;--die:34px}.lkdice .die:first-child{rotate:-10deg}.lkdice .die:last-child{rotate:8deg;translate:0 4px}.lkcup{height:80px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}.lookrow .shpv .lkdice{--die:28px}.lookrow .shpv .lkcup{height:62px}.pvd .shpv .lkdice{--die:74px;gap:16px}.pvd .shpv .lkcup{height:160px}
+@media(max-height:520px){.pvd .shpv .lkdice{--die:52px}.pvd .shpv .lkcup{height:96px}}
 .pvd .shpv .lkico{font-size:84px}.pvd .shpv .lkemo{font-size:40px}.pvd .shpv .ptitle{font-size:18px}
 .shset{grid-template-columns:repeat(5,auto);gap:5px}
 .lookrow .shpv .av.xl{width:60px;height:60px;font-size:32px}
@@ -852,6 +864,8 @@ nav::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:no
 .pvd .shpv .av.xl[class*=" fr-"]{width:140px;height:140px;font-size:74px}
 @media(max-width:560px){.shpv .av.xl[class*=" fr-"]{width:58px;height:58px;font-size:30px}.pvd .shpv .av.xl[class*=" fr-"]{width:124px;height:124px;font-size:66px}}
 @media(max-height:520px){.pvd .shpv .av.xl[class*=" fr-"]{width:76px;height:76px;font-size:40px}}
+.shsave{display:inline-block;font-style:normal;font-weight:800;font-size:11px;text-transform:uppercase;color:#0b1204;background:var(--lime);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.shset .si{display:grid;place-items:center;width:24px;height:24px}.shset .sidie{--die:20px}.shset .sidie .die{padding:3px;box-shadow:0 2px 0 var(--de,#999)}.shset .sicup svg{height:24px}.shset .sicard{--cw:17px}.shset .sicard .card{transform:none}
 .shset img{width:24px;height:24px}.shset img.tb-i{width:32px}.shset .si{font-size:18px;line-height:24px;text-align:center}
 @media(prefers-reduced-motion:reduce){.av[class*=" fr-"]::after,.av[class*=" fr-"]::before,.emsay,.emsay span{animation:none!important}}
 /* A wide but short screen (a TV box gives 1280 x 720): the table and the betting buttons share one screen. */
@@ -1233,7 +1247,7 @@ html.tv body :is(#bj,#bank,#rl) .bar1{margin:0}html.tv body :is(#bj,#bank,#rl) .
 
 </main>
 <script src="sound.js?v=1"></script>
-<script src="shop.js?v=25"></script>
+<script src="shop.js?v=27"></script>
 <script>
 {
 const SU=['♠','♥','♦','♣'],RN={10:'10',11:'J',12:'Q',13:'K',14:'A'},RC={10:'T',11:'J',12:'Q',13:'K',14:'A'};
@@ -1422,7 +1436,7 @@ const DEN=[[100,'#25272b'],[25,'#1f9a5c'],[5,'#d8323a']];
 // The free defaults are repeated here so the tables still work if shop.js fails to load.
 const BUNDLES=window.SHOP_BUNDLES||[],ITEMS=window.SHOP_ITEMS||[];
 const ITEM=Object.fromEntries([{id:'back:classic'},{id:'chips:classic',sides:['#25272b','#1f9a5c','#d8323a'],edge:'#fff'},
-  {id:'table:classic',felt:['#151515','#000000'],rail:'#f2f2f2',trim:'#000000'},{id:'win:none'},...ITEMS].map(i=>[i.id,i]));
+  {id:'table:classic',felt:['#151515','#000000'],rail:'#f2f2f2',trim:'#000000'},{id:'win:none'},{id:'cup:classic',body:'#7a3f1d',band:'#d9a441',mouth:'#2b1408'},...ITEMS].map(i=>[i.id,i]));
 const itemOf=(cat,name)=>ITEM[cat+':'+name];
 function backCard(b){const x=b&&itemOf('back',b);return x&&x.art?`<div class="card back art" style="background-image:url(${x.art})" role="img" aria-label="Face-down card"></div>`:'<div class="card back" role="img" aria-label="Face-down card"></div>'}
 function stack(v,max,set){
@@ -2002,8 +2016,8 @@ function pickers(avEl,colEl,cur,onPick,avs=()=>AVS){
 // Cosmetics bought with winnings: only chips above 10,000 can be spent, so free refills never pay
 // for anything. The catalogue is in shop.js; the server checks prices and ownership again.
 const SHOP_FLOOR=10000;
-const SHOP_CATS=[['all','All'],['av','Avatars'],['frame','Avatar frames'],['title','Titles'],['face','Card faces'],['back','Card backs'],['chips','Chips'],['table','Tables'],['emote','Emotes'],['bet','Bet effects'],['win','Victory effects'],['sound','Sound packs'],['set','Collections']];
-const SLOT_DEFAULT={frame:'none',title:'none',face:'classic',back:'classic',chips:'classic',table:'classic',emote:'classic',bet:'none',win:'none',sound:'velvet_lounge'};
+const SHOP_CATS=[['all','All'],['av','Avatars'],['frame','Avatar frames'],['title','Titles'],['face','Card faces'],['back','Card backs'],['chips','Chips'],['table','Tables'],['dice','Dice'],['cup','Dice cups'],['emote','Emotes'],['bet','Bet effects'],['win','Victory effects'],['sound','Sound packs'],['set','Collections']];
+const SLOT_DEFAULT={frame:'none',title:'none',face:'classic',back:'classic',chips:'classic',table:'classic',dice:'classic',cup:'classic',emote:'classic',bet:'none',win:'none',sound:'velvet_lounge'};
 const RARITY=[['common','Common'],['rare','Rare'],['epic','Epic'],['legendary','Legendary'],['mythic','Mythic']];
 const rank=x=>RARITY.findIndex(r=>r[0]===x.rarity);
 const rarityName=k=>RARITY.find(r=>r[0]===k)[1];
@@ -2015,16 +2029,19 @@ const spendable=()=>Math.max(0,bal()-SHOP_FLOOR);
 const avsOwned=()=>ITEMS.filter(x=>x.cat==='av'&&owns(x)).map(itemName);
 const inUse=x=>x.cat==='av'?W.p.avatar===itemName(x):(gearMine()[x.cat]||SLOT_DEFAULT[x.cat])===itemName(x);
 const setItems=b=>b.items.map(id=>ITEM[id]);
-// The server computes the same figure: 80% of what is still missing, rounded down.
-const setPrice=b=>Math.floor(setItems(b).filter(x=>!owns(x)).reduce((a,x)=>a+x.price,0)*8/10);
+// The server computes the same figure: the pieces still missing, less the collection's discount, rounded down.
+const setMissing=b=>setItems(b).filter(x=>!owns(x)).reduce((a,x)=>a+x.price,0);
+const setPrice=b=>Math.floor(setMissing(b)*(100-b.off)/100);
+const setCost=b=>setMissing(b)?`${nf(setPrice(b))} chips · <s>${nf(setMissing(b))}</s> <em class="shsave">Save ${b.off}%</em>`:'Owned';
 const tableOf=name=>itemOf('table',name)||ITEM['table:classic'];
 function tableApply(){const t=tableOf(gearMine().table),r=document.documentElement.style;
   r.setProperty('--felt',t.felt[0]);r.setProperty('--felt2',t.felt[1]);r.setProperty('--wood',t.rail);r.setProperty('--trim',t.trim);
-  r.setProperty('--tbl',t.art?`url(${t.art})`:'none');soundSync()}
+  r.setProperty('--tbl',t.art?`url(${t.art})`:'none');
+  const d=itemOf('dice',gearMine().dice)||{};DICE_VARS.forEach(([v,k])=>r.setProperty(v,d[k]||''));soundSync()}
 
 // Win effects play over a seat. With reduced motion every effect is a glow that fades, with no movement.
 const FXC=['#f2bf4a','#ffd60a','#ff453a','#409cff','#30d158','#bf5af2','#fbf9f4'];
-const FXGLOW={jackpot:'rgba(255,204,60,.75)',thunder:'rgba(47,139,255,.75)',inferno:'rgba(255,74,0,.75)',mystic:'rgba(139,61,255,.75)',diamond:'rgba(150,225,255,.8)',king:'rgba(255,211,77,.75)'};
+const FXGLOW={jackpot:'rgba(255,204,60,.75)',thunder:'rgba(47,139,255,.75)',inferno:'rgba(255,74,0,.75)',mystic:'rgba(139,61,255,.75)',diamond:'rgba(150,225,255,.8)',king:'rgba(255,211,77,.75)',emerald:'rgba(52,211,153,.8)'};
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const fxOn=()=>{try{return localStorage.getItem('bs-fx')!=='off'}catch(e){return true}};
 // preview ignores the player's setting: they asked to see it.
@@ -2054,6 +2071,9 @@ function winFx(el,k,preview){
   if(k==='inferno')for(let n=0;n<46;n++){const x=rnd(-60,60),y=rnd(5,35);
     add('fl',['#ff8a00','#ff3b00','#ffb300'][n%3]).animate([{transform:at(x,y,'scale(.4)'),opacity:0},{transform:at(x*.9,y-35,'scale(1.3)'),opacity:1,offset:.3},{transform:at(x*.5+rnd(-14,14),y-rnd(80,150),'scale(.3)'),opacity:0}],
       {duration:rnd(700,1100),delay:rnd(0,900),easing:'ease-out',fill:'both'})}
+  if(k==='emerald')for(let n=0;n<34;n++){const a=rnd(0,Math.PI*2),d=rnd(50,150),x=Math.cos(a)*d,y=Math.sin(a)*d*.8,rot=rnd(-360,360);
+    add(n%3?'shard':'cf',['#34d399','#7dffd0','#0a7a56','#f2d27a'][n%4]).animate([{transform:'scale(.2)',opacity:0},{transform:at(x*.8,y*.8-20,`rotate(${rot*.6}deg) scale(1.2)`),opacity:1,offset:.4},{transform:at(x,y+30,`rotate(${rot}deg) scale(.5)`),opacity:0}],
+      {duration:rnd(1100,1700),delay:rnd(0,350),easing:'cubic-bezier(.15,.7,.3,1)',fill:'both'})}
   if(k==='mystic'){
     [0,220,440].forEach((dl,n)=>add('ring',['#c98bff','#7b4dff','#ff6fe8'][n]).animate([{transform:'scaleY(1.25) scale(.1) rotate(0)',opacity:0},{transform:'scaleY(1.25) scale(.9) rotate(120deg)',opacity:1,offset:.4},{transform:'scaleY(1.25) scale(1.5) rotate(300deg)',opacity:0}],{duration:1600,delay:dl,easing:'ease-out',fill:'both'}));
     for(let n=0;n<26;n++){const a=n/26*Math.PI*2,d=rnd(70,120),p=(f,t)=>at(Math.cos(a+t)*d*f,Math.sin(a+t)*d*f);
@@ -2187,6 +2207,14 @@ function tagSfx(){
 // ----- catalogue screen -----
 let SHTAB='all',SHOWNED=false,PVID=null;
 const SHRAR=new Set();
+const die=(n,roll)=>`<div class="die${n===1?' one':''}${roll?' roll':''}${n?'':' blank'}">${[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n].map(p=>`<i style="grid-area:${(p/3|0)+1}/${p%3+1}"></i>`).join('')}</div>`;
+// Dice and cup skins (shop). Like the table, they change only what you see: each player throws with their own.
+const DICE_VARS=[['--d1','hi'],['--d2','lo'],['--de','edge'],['--dp','pip'],['--do','one']];
+const CUP_MARK={emerald:'M30 34l8 9-8 11-8-11z',cyber:'M17 38h9l4 6h13v4H28l-4-6h-7zM34 34h8v4h-8z',
+  underworld:'M30 33c-6 0-10 4-10 9 0 3 2 5 4 6v5h12v-5c2-1 4-3 4-6 0-5-4-9-10-9zM26 40a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5zM34 40a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5z',
+  royal:'M19 52l-2-17 8 7 5-10 5 10 8-7-2 17z',
+  velvet:'M30 31l10 12-10 13-10-13zM30 37l-5 6 5 7 5-7z',diamond:'M24 34h12l5 7-11 15-11-15zM24 41l6 11 6-11z'};
+const cupArt=(name,cls='bfcup')=>{const c=itemOf('cup',name)||ITEM['cup:classic'],m=CUP_MARK[name];return`<svg class="${cls}" viewBox="0 0 60 70" aria-hidden="true"><path d="M5 10L13 64Q30 72 47 64L55 10Z" fill="${c.body}"/><path d="M9 22Q30 30 51 22L50 30Q30 38 10 30Z" fill="${c.band}"/><path d="M12 54Q30 62 48 54L47 60Q30 68 13 60Z" fill="${c.band}"/>${m?`<path fill-rule="evenodd" d="${m}" fill="${c.band}"/>`:''}<ellipse cx="30" cy="10" rx="25" ry="8" fill="${c.mouth}" stroke="${c.band}" stroke-width="3"/></svg>`};
 const tableArt=(t,inner='')=>`<span class="shfelt" style="--a:${t.felt[0]};--b:${t.felt[1]};--wd:${t.rail};--tm:${t.trim};--img:${t.art?`url(${t.art})`:'none'}">${inner}</span>`;
 function itemArt(x,big){
   const n=itemName(x);
@@ -2195,6 +2223,8 @@ function itemArt(x,big){
   if(x.cat==='chips')return big&&x.art?`<img src="${x.art}" alt="">${stack(285,5,n)}`:stack(285,4,n);
   // Cards and chips on the felt show how readable the table stays.
   if(x.cat==='table')return tableArt(x,card({r:14,s:0})+card({r:12,s:1})+(big?stack(130,3,gearMine().chips):''));
+  if(x.cat==='dice')return`<span class="lkdice" style="${DICE_VARS.map(([v,k])=>v+':'+x[k]).join(';')}">${die(1)}${die(5)}</span>`;
+  if(x.cat==='cup')return cupArt(n,'lkcup');
   const face=g=>avh(W.p.avatar,W.p.color,'xl'+frameCls(g||gearMine()));
   if(x.cat==='face')return card({r:13,s:0},0,0,n)+card({r:12,s:1},0,0,n);
   if(x.cat==='frame')return face({frame:n});
@@ -2204,7 +2234,14 @@ function itemArt(x,big){
   if(x.cat==='sound')return`<span class="lkico">${x.icon}</span>`;
   return x.art?`<img src="${x.art}" alt="">`:face();
 }
-const setArt=b=>`<span class="shset">${setItems(b).map(x=>x.art&&x.cat!=='frame'?`<img src="${x.art}" alt="${x.name}" class="${x.cat==='av'?'av-i':x.cat==='table'?'tb-i':''}">`:`<span class="si" role="img" aria-label="${x.name}">${x.icon}</span>`).join('')}</span>`;
+// One small picture per piece, drawn from the piece itself.
+const setIcon=x=>{const n=itemName(x),img=c=>`<img src="${x.art}" alt="${x.name}" class="${c}">`,wrap=(h,c='')=>`<span class="si ${c}" role="img" aria-label="${x.name}">${h}</span>`;
+  if(x.art)return img(x.cat==='av'?'av-i':x.cat==='table'?'tb-i':'');
+  if(x.cat==='dice')return`<span class="si sidie" role="img" aria-label="${x.name}" style="${DICE_VARS.map(([v,k])=>v+':'+x[k]).join(';')}">${die(5)}</span>`;
+  if(x.cat==='cup')return wrap(cupArt(n,'sicup'));
+  if(x.cat==='face')return wrap(card({r:13,s:0},0,0,n),'sicard');
+  return wrap(x.icon)};
+const setArt=b=>`<span class="shset">${setItems(b).map(setIcon).join('')}</span>`;
 const price=v=>v?`${nf(v)} chips`:'Free';
 // The one button that fits the item's state: buy, owned, or not enough winnings. Looks are picked on the profile.
 const OWNED='<button type="button" class="act ghost" disabled>Owned</button>';
@@ -2224,8 +2261,7 @@ function itemCard(x){
   return`<div class="shopit r-${x.rarity}"><button type="button" class="shpv" data-see="${x.id}" aria-label="Preview ${x.name}">${itemArt(x)}</button><b>${x.name}</b><span class="shbadge">${rarityName(x.rarity)}</span><span class="small">${price(x.price)}${x.price&&owns(x)?' · owned':''}</span>${x.cat==='sound'?playBtn(x):''}${itemBtn(x)}</div>`;
 }
 function setCard(b){
-  const left=setItems(b).filter(x=>!owns(x)),full=setItems(b).reduce((a,x)=>a+x.price,0);
-  return`<div class="shopit r-legendary"><button type="button" class="shpv" data-see="${b.id}" aria-label="Preview ${b.name}">${setArt(b)}</button><b>${b.name}</b><span class="shbadge">Collection</span><span class="small">${left.length?`${nf(setPrice(b))} chips · <s>${nf(full)}</s>`:'Owned'}</span>${setBtn(b)}</div>`;
+  return`<div class="shopit r-${b.rarity}"><button type="button" class="shpv" data-see="${b.id}" aria-label="Preview ${b.name}">${setArt(b)}</button><b>${b.name}</b><span class="shbadge">Collection</span><span class="small">${setCost(b)}</span>${setBtn(b)}</div>`;
 }
 function shopList(){
   const mine=b=>setItems(b).every(owns);
@@ -2246,9 +2282,9 @@ function shopUI(){
 // ----- preview panel -----
 function pvDraw(){
   const set=SET[PVID],x=set||ITEM[PVID];if(!x)return;
-  const body=set?`<div class="shpv">${setArt(set)}</div><h2 id="pvh">${set.name}</h2><span class="shbadge r-legendary">Collection</span><p>${set.desc}</p><ul class="pvlist">${setItems(set).map(i=>`<li>${i.name} · ${rarityName(i.rarity)}${owns(i)&&i.price?' · owned':''}</li>`).join('')}</ul><p>${setItems(set).every(owns)?'Owned':`${nf(setPrice(set))} chips`}</p>`
+  const body=set?`<div class="shpv">${setArt(set)}</div><h2 id="pvh">${set.name}</h2><span class="shbadge">Collection</span><p>${set.desc}</p><ul class="pvlist">${setItems(set).map(i=>`<li>${i.name} · ${rarityName(i.rarity)}${owns(i)&&i.price?' · owned':''}</li>`).join('')}</ul><p>${setCost(set)}</p>`
     :`<div class="shpv">${itemArt(x,true)}</div><h2 id="pvh">${x.name}</h2><span class="shbadge">${rarityName(x.rarity)}</span><p>${x.desc}</p><p>${price(x.price)}${x.price&&owns(x)?' · owned':''}</p>`;
-  $('pvbody').className='dlg pvd r-'+(set?'legendary':x.rarity);
+  $('pvbody').className='dlg pvd r-'+x.rarity;
   const fx=!set&&pvPlayable(x);
   $('pvbody').innerHTML=body+`<div class="go"><button type="button" class="ghost" id="pvno">Close</button>${fx?'<button type="button" class="ghost" id="pvfx">Play again</button>':''}${!set&&x.cat==='sound'?playBtn(x):''}${set?setBtn(set):itemBtn(x)}</div>`;
   $('pvno').onclick=pvClose;
@@ -2872,7 +2908,6 @@ function spot(key,i){
   return{x:h%17-8,y:(h>>>8)%23-11,yaw:(h>>>16)%51-25};
 }
 const cube=(n,{x,y,yaw})=>`<div class="die3" role="img" aria-label="${n}" data-yaw="${yaw}" style="translate:${x}px ${y}px;--yaw:${yaw}deg"><div class="cube" style="transform:rotateX(0deg) rotateY(0deg) rotateZ(${yaw}deg) ${turn(n)}">${[1,2,3,4,5,6].map(f=>`<div class="face f${f}${f===1?' one':''}">${PIPS[f].map(p=>`<i style="grid-area:${(p/3|0)+1}/${p%3+1}"></i>`).join('')}</div>`).join('')}</div></div>`;
-const CUP=`<svg class="bfcup" viewBox="0 0 60 70" aria-hidden="true"><path d="M5 10L13 64Q30 72 47 64L55 10Z" fill="#7a3f1d"/><path d="M9 22Q30 30 51 22L50 30Q30 38 10 30Z" fill="#d9a441"/><path d="M12 54Q30 62 48 54L47 60Q30 68 13 60Z" fill="#d9a441"/><ellipse cx="30" cy="10" rx="25" ry="8" fill="#2b1408" stroke="#d9a441" stroke-width="3"/></svg>`;
 // A cup picks up the dice on the table, shakes them and throws them out again; they settle on the new values.
 function throwDice(box,dice,old){
   const row=box.querySelector('.dice'),els=[...box.querySelectorAll('.die3')],cup=box.querySelector('.bfcup');
@@ -2897,7 +2932,6 @@ function throwDice(box,dice,old){
       {transform:spin(720+i*90,-540,360,dice[i]),offset:.56},{transform:spin(0,0,0,dice[i]),offset:.93},{transform:spin(0,0,0,dice[i])}],{duration:ms});
   });
 }
-const die=(n,roll)=>`<div class="die${n===1?' one':''}${roll?' roll':''}${n?'':' blank'}">${[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n].map(p=>`<i style="grid-area:${(p/3|0)+1}/${p%3+1}"></i>`).join('')}</div>`;
 function gbfUI(){$('gbf').innerHTML=`<div class="dice" style="--die:36px">${die(1)}${die(5)}</div>${stack(75,6,gearMine().chips)}`}
 gbfUI();
 const bfKey=()=>'bs-bf-'+(W.p&&W.p.id);
@@ -3005,7 +3039,7 @@ function bfDraw(){
   }
   const label=rolling?'Rolling…':!dice?(st.phase==='betting'||live?'Place your bets':'French Bank'):done?`${total} · ${BF.NAMES[st.result]}`:BF.outcome(dice)?'Rolling…':`${total} · throw again`;
   const throwKey=!dice?'':live?st.throws:`${st.round}.${rolling?BFA.i:st.rolls.length-1}`;
-  setH($('bfd'),`<div class="dice" data-n="${throwKey}">${dice?dice.map((n,i)=>cube(n,spot(throwKey,i))).join(''):die(0)+die(0)+die(0)}${CUP}</div><span class="val">${label}</span>${done&&st.rolls.length>1?`<span class="bjlbl">Decided on throw ${st.rolls.length}</span>`:''}`);
+  setH($('bfd'),`<div class="dice" data-n="${throwKey}">${dice?dice.map((n,i)=>cube(n,spot(throwKey,i))).join(''):die(0)+die(0)+die(0)}${cupArt(gearMine().cup)}</div><span class="val">${label}</span>${done&&st.rolls.length>1?`<span class="bjlbl">Decided on throw ${st.rolls.length}</span>`:''}`);
   if(rolling&&dice&&BFSEEN.shown!==throwKey)throwDice($('bfd'),dice,BFSEEN.faces);
   BFSEEN.shown=throwKey;BFSEEN.faces=dice;
   const hist=(rolling&&st.result?st.history.slice(1):st.history).slice(0,50).reverse();

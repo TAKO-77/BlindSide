@@ -1,6 +1,6 @@
 // Offline cache for the BlindSide PWA.
 // Bump VERSION whenever index.html or the icons change, so phones pick up the new files.
-const VERSION = 'blindside-v65';
+const VERSION = 'blindside-v67';
 const SHELL = [
   './',
   './index.html',
@@ -14,7 +14,7 @@ const SHELL = [
   './supabase/functions/poker/banca.js',
   './supabase/functions/poker/roulette.js',
   './sound.js?v=1',
-  './shop.js?v=25',
+  './shop.js?v=27',
   './assets/shop/frame/electric.svg',
   './assets/shop/frame/electric-fx.svg',
   './assets/shop/frame/emerald.svg',
@@ -53,7 +53,16 @@ const SHELL = [
   './assets/shop/win/jackpot.svg',
   './assets/shop/win/king.svg',
   './assets/shop/win/mystic.svg',
-  './assets/shop/win/thunder.svg'
+  './assets/shop/win/thunder.svg',
+  './assets/shop/av/diamond.svg',
+  './assets/shop/back/velvet.svg',
+  './assets/shop/chips/velvet.svg',
+  './assets/shop/table/platinum.svg',
+  './assets/shop/win/emerald.svg',
+  './assets/shop/frame/velvet.svg',
+  './assets/shop/frame/velvet-fx.svg',
+  './assets/shop/frame/diamond.svg',
+  './assets/shop/frame/diamond-fx.svg'
 ];
 
 self.addEventListener('install', e => {
