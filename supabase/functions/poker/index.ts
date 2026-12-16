@@ -334,8 +334,10 @@ async function handle(b, req) {
     (sec.seen = sec.seen || {})[me.id] = Date.now();
     if (a === "leave") { removeSeat(st, sec, fx, i); return null; }
     if (a === "emote") {
-      const pack = Object.hasOwn(EMOTES, me.gear?.emote) ? EMOTES[me.gear.emote] : [];
-      if (!EMOTES.classic.includes(b.k) && !pack.includes(b.k)) fail("You don't have that reaction.");
+      // Every pack the player owns is allowed, not just one.
+      const { data: pr } = await db.from("profiles").select("owned").eq("id", uid).maybeSingle();
+      const owned = pr?.owned || [];
+      if (!EMOTES.classic.includes(b.k) && !Object.keys(EMOTES).some((n) => owned.includes(`emote:${n}`) && EMOTES[n].includes(b.k))) fail("You don't have that reaction.");
       if (Date.now() - (me.em?.at || 0) < EMOTE_GAP) fail("Wait a moment before reacting again.", 429);
       me.em = { k: b.k, at: Date.now(), n: (me.em?.n || 0) + 1 };
       return me.id;

@@ -788,6 +788,9 @@ body:not([data-screen=game],:is([data-screen=bj],[data-screen=bank],[data-screen
 .lookrow{display:flex;flex-wrap:wrap;gap:8px}
 .lookrow button{display:grid;justify-items:center;align-content:start;gap:6px;width:132px;padding:8px;border:1.5px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:13px}
 .lookrow button[aria-pressed=true]{border-color:var(--lime)}
+.lookrow button{position:relative}
+.lookrow .inpool::after{content:"✓";position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--onlime);font:800 14px/22px var(--fd);text-align:center}
+.lookrow.emorow button{width:84px}.lookrow.emorow .shpv{height:44px;font-size:30px;display:grid;place-items:center}.lookrow .outpool{opacity:.4}.lookrow .outpool .shpv{filter:brightness(.5)}
 .lookrow .shpv{height:84px;--cw:34px;cursor:inherit}.lookrow .shpv .shfelt{width:100px;height:60px;border-width:6px;--cw:18px}
 .dlg{background:rgba(14,14,14,.95);border:2px solid var(--edge)}
 .plate{background:rgba(14,14,14,.94)}
@@ -2164,14 +2167,16 @@ const rank=x=>RARITY.findIndex(r=>r[0]===x.rarity);
 const rarityName=k=>RARITY.find(r=>r[0]===k)[1];
 const SET=Object.fromEntries(BUNDLES.map(b=>[b.id,b]));
 // A slot set to Random uses one of the skins you own, picked again each time you leave a table. The choice is kept on this device only.
+// RAND[k] is false/absent when Random is off for a slot, else the list of skin names left out of the draw.
 let RAND={},RANDUID=null,RPICK=null,GMC=null;
+const randOut=k=>Array.isArray(RAND[k])?RAND[k]:[];
 const randKey=()=>'bs-rand-'+(W.p&&W.p.id);
 function randLoad(){RANDUID=W.p&&W.p.id;try{RAND=JSON.parse(localStorage.getItem(randKey())||'{}')||{}}catch(e){RAND={}}}
 function randSave(){RPICK=null;try{localStorage.setItem(randKey(),JSON.stringify(RAND))}catch(e){}}
 function randRoll(){
   if(RANDUID!==(W.p&&W.p.id))randLoad();
   RPICK={};GMC=null;
-  for(const k in RAND){if(!RAND[k])continue;const pool=ITEMS.filter(x=>x.cat===k&&owns(x));if(pool.length>1)RPICK[k]=itemName(pool[Math.floor(Math.random()*pool.length)])}
+  for(const k in RAND){if(!RAND[k])continue;const pool=ITEMS.filter(x=>x.cat===k&&owns(x)&&!randOut(k).includes(itemName(x)));if(pool.length)RPICK[k]=itemName(pool[Math.floor(Math.random()*pool.length)])}
 }
 const gearSaved=()=>(W.p&&W.p.gear)||{};
 // The skins picked by Random, in the shape the server takes: a name, or null for the free default.
@@ -2267,7 +2272,13 @@ const EMOTE={clap:['👏','Nice hand'],laugh:['😂','Ha!'],sweat:['😅','Sweat
   crown:['👑','Bow down'],bow:['🙇','Your Majesty'],gem:['💎','Flawless'],rose:['🌹','Charmed']};
 const EMOTE_PACKS={classic:['clap','laugh','sweat','gg','think','fire'],casino:['chips','dice','cool','cheers'],
   cyber:['robot','zap','alien','brain'],underworld:['skull','devil','ghost','coffin'],royal:['crown','bow','gem','rose']};
-const emotesFor=g=>EMOTE_PACKS.classic.concat(g.emote&&g.emote!=='classic'&&EMOTE_PACKS[g.emote]||[]);
+// The in-game menu holds up to 8 of the emotes you own, as picked on your profile (kept on this device).
+const EMOMAX=8;let EMOSEL=null,EMOUID=null;
+const emoKey=()=>'bs-emosel-'+(W.p&&W.p.id);
+function emoLoad(){EMOUID=W.p&&W.p.id;try{const a=JSON.parse(localStorage.getItem(emoKey())||'null');EMOSEL=Array.isArray(a)?a:null}catch(e){EMOSEL=null}}
+const emoOwned=()=>Object.keys(EMOTE_PACKS).filter(n=>n==='classic'||(ITEM['emote:'+n]&&owns(ITEM['emote:'+n]))).flatMap(n=>EMOTE_PACKS[n]);
+// Nothing picked yet (or nothing picked still owned): the first 8.
+function emotesFor(){if(EMOUID!==(W.p&&W.p.id))emoLoad();const all=emoOwned(),sel=EMOSEL?all.filter(k=>EMOSEL.includes(k)).slice(0,EMOMAX):[];return sel.length?sel:all.slice(0,EMOMAX)}
 // A callout over a seat. It lives outside the table, so a redraw doesn't wipe it.
 function emoteSay(el,k){
   const e=EMOTE[k];if(!el||!e)return;
@@ -2289,8 +2300,8 @@ function emoteSync(){
 }
 let EMWAIT=0;
 document.querySelectorAll('.emo').forEach(d=>{
-  const box=d.querySelector('div'),mine=()=>ON&&ON.st?(ON.st.players.find(p=>p.id===ON.pid)||{}).gear||{}:gearMine();
-  d.ontoggle=()=>{if(d.open)box.innerHTML=emotesFor(mine()).map(k=>`<button type="button" data-k="${k}" aria-label="${EMOTE[k][1]}" title="${EMOTE[k][1]}">${EMOTE[k][0]}</button>`).join('')};
+  const box=d.querySelector('div');
+  d.ontoggle=()=>{if(d.open)box.innerHTML=emotesFor().map(k=>`<button type="button" data-k="${k}" aria-label="${EMOTE[k][1]}" title="${EMOTE[k][1]}">${EMOTE[k][0]}</button>`).join('')};
   box.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.open=false;
     if(Date.now()<EMWAIT){toast('Wait a moment before reacting again.');return}
     EMWAIT=Date.now()+3300;
@@ -2786,8 +2797,9 @@ function profileUI(){
   $('pflooks').innerHTML=SHOP_CATS.filter(([k])=>SLOT_DEFAULT[k]).map(([k,t])=>{
     const mine=ITEMS.filter(x=>x.cat===k&&owns(x));
     if(RANDUID!==p.id)randLoad();
+    if(k==='emote'){const all=emoOwned(),on=emotesFor();return`<h4>${t} <small>${on.length}/${EMOMAX}</small></h4><div class="lookrow emorow">${all.map(e=>`<button type="button" class="${on.includes(e)?'inpool':'outpool'}" data-emo="${e}" aria-pressed="${on.includes(e)}" aria-label="${EMOTE[e][1]}"><span class="shpv" aria-hidden="true">${EMOTE[e][0]}</span>${EMOTE[e][1]}</button>`).join('')}</div>`}
     const rnd=mine.length>1?`<button type="button" data-rand="${k}" aria-pressed="${!!RAND[k]}"><span class="shpv rndp" aria-hidden="true">?</span>Random</button>`:'';
-    return mine.length?`<h4>${t}</h4><div class="lookrow">${rnd}${mine.map(x=>`<button type="button" class="r-${x.rarity}" data-use="${x.id}" aria-pressed="${inUse(x)&&!(mine.length>1&&RAND[k])}"><span class="shpv">${itemArt(x)}</span>${x.name}</button>`).join('')}</div>`:'';
+    return mine.length?`<h4>${t}</h4><div class="lookrow">${rnd}${mine.map(x=>`<button type="button" class="r-${x.rarity}${mine.length>1&&RAND[k]?randOut(k).includes(itemName(x))?' outpool':' inpool':''}" data-use="${x.id}" aria-pressed="${mine.length>1&&RAND[k]?!randOut(k).includes(itemName(x)):inUse(x)}"><span class="shpv">${itemArt(x)}</span>${x.name}</button>`).join('')}</div>`:'';
   }).join('');
   $('pfsync').textContent=Object.keys(W.pend).length?'Some results are waiting to sync.':'';
   PFP.av=p.avatar;PFP.col=p.color;
@@ -2807,9 +2819,22 @@ function profileUI(){
   };
 }
 $('pflooks').onclick=e=>{
-  const r=e.target.closest('[data-rand]');if(r){const k=r.dataset.rand;RAND[k]=!RAND[k];randSave();profileUI();return}
-  const b=e.target.closest('[data-use]');if(!b||b.getAttribute('aria-pressed')==='true')return;
-  if(RAND[ITEM[b.dataset.use].cat]){RAND[ITEM[b.dataset.use].cat]=false;randSave();if(inUse(ITEM[b.dataset.use])){profileUI();return}}
+  const r=e.target.closest('[data-rand]');if(r){const k=r.dataset.rand;RAND[k]=RAND[k]?false:[];randSave();profileUI();return}
+  const m=e.target.closest('[data-emo]');
+  if(m){
+    // Up to 8 emotes, at least 1: a tap that would break either limit does nothing.
+    const k=m.dataset.emo,on=emotesFor();
+    if(on.includes(k)){if(on.length<2)return;EMOSEL=on.filter(v=>v!==k)}
+    else{if(on.length>=EMOMAX)return;EMOSEL=emoOwned().filter(v=>on.includes(v)||v===k)}
+    try{localStorage.setItem(emoKey(),JSON.stringify(EMOSEL))}catch(x){}profileUI();return}
+  const b=e.target.closest('[data-use]');if(!b)return;
+  // With Random on, tapping a skin adds it to or removes it from the draw.
+  const xc=ITEM[b.dataset.use].cat;
+  if(RAND[xc]){
+    const n=itemName(ITEM[b.dataset.use]),out=randOut(xc),left=ITEMS.filter(x=>x.cat===xc&&owns(x)&&!out.includes(itemName(x)));
+    if(!out.includes(n)&&left.length<2)return;
+    RAND[xc]=out.includes(n)?out.filter(v=>v!==n):out.concat(n);randSave();profileUI();return}
+  if(b.getAttribute('aria-pressed')==='true')return;
   const box=$('pflooks');if(box.inert)return;box.inert=true;
   shopEquip(ITEM[b.dataset.use]).catch(x=>{toast(x.message);profileUI()}).finally(()=>{box.inert=false})};
 $('fxon').onchange=e=>{try{localStorage.setItem('bs-fx',e.target.checked?'on':'off')}catch(x){}};
