@@ -90,13 +90,25 @@ async function who(st, sec, token) {
 const isHost = (st, i) => st.players[i].id === st.hostId;
 
 // ---------- accounts and wallet ----------
-async function user(req) {
+async function user(req, body = null) {
   const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   if (!jwt) fail("Sign in first.", 401);
   const { data, error } = await db.auth.getUser(jwt);
   if (error || !data?.user) fail("Your session has expired. Sign in again.", 401);
-  const { data: prof } = await db.from("profiles").select("id, username, avatar, color, balance, gear").eq("id", data.user.id).maybeSingle();
+  const { data: prof } = await db.from("profiles").select("id, username, avatar, color, balance, gear, owned").eq("id", data.user.id).maybeSingle();
   if (!prof) fail("Profile not found. Sign in again.", 404);
+  // A player who set a slot to Random sends the skins picked for this table. Only owned ones are accepted; null is a free default.
+  const o = body?.gear;
+  if (o && typeof o === "object") {
+    const g = { ...(prof.gear || {}) };
+    for (const k of GEAR_KEYS) {
+      if (!Object.hasOwn(o, k)) continue;
+      const v = o[k];
+      if (v === null) delete g[k];
+      else if (typeof v === "string" && /^[a-z]{1,12}$/.test(v) && (prof.owned || []).includes(`${k}:${v}`)) g[k] = v;
+    }
+    prof.gear = g;
+  }
   return prof;
 }
 async function take(uid, amount) {
@@ -190,7 +202,7 @@ async function handle(b, req) {
       players: st.players.filter((p) => !p.bot && !p.left).length, full: st.players.length >= (HOUSE[st.game]?.MAX_SEATS ?? MAX_SEATS) };
   }
   if (a === "create") {
-    const me = await user(req);
+    const me = await user(req, b);
     await cleanup();
     const game = gameOf(b.game), stack = STACKS.includes(+b.stack) ? +b.stack : 1000;
     return withBuyIn(me.id, stack, async () => {
@@ -216,7 +228,7 @@ async function handle(b, req) {
     });
   }
   if (a === "join") {
-    const me = await user(req), { state: st0, secret: sec0 } = await load(b.room);
+    const me = await user(req, b), { state: st0, secret: sec0 } = await load(b.room);
     const token = crypto.randomUUID(), h = await sha(token);
     // Already seated (another device, or a lost token): hand out a new token for the same seat.
     const mine = (st, sec) => st.players.find((p) => sec.uids[p.id] === me.id && !p.left);

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -290,7 +290,7 @@ nav{padding:8px 12px}
 .cheat{padding:14px}.cheat h2{font-size:20px}
 }
 body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
-button,.opt,summary{touch-action:manipulation}
+html,body{touch-action:pan-x pan-y}button,.opt,summary{touch-action:manipulation}
 nav{padding-top:max(14px,env(safe-area-inset-top,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 @media(max-width:560px){nav{padding-top:max(8px,env(safe-area-inset-top,0px))}}
 .fld{display:grid;gap:6px;font-weight:600;font-size:14px;margin-top:14px}
@@ -301,6 +301,7 @@ nav{padding-top:max(14px,env(safe-area-inset-top,0px));padding-left:max(16px,env
 .clk{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px;font-weight:600}
 .lobby{flex:1}.lobby p{margin:0}.lobby .go{margin-top:12px}
 .prim{background:var(--lime);color:var(--onlime)}
+.rndp{display:grid;place-items:center;font:800 34px var(--fd);color:var(--lime)}.spotsel{display:flex;align-items:center;gap:6px;margin:8px 0 0}.spotsel span{font-size:13px;color:var(--mute);margin-right:4px}.spotsel .q[aria-pressed=true]{background:var(--lime);color:var(--onlime);border-color:var(--lime)}
 /* Phone held sideways: table on the left, controls on the right. */
 @media(orientation:landscape) and (max-height:520px){
 nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-area-inset-left,0px))}
@@ -312,7 +313,8 @@ nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-a
 .hand b{font-size:16px}.hand span{font-size:12px}.hand{flex-wrap:nowrap;white-space:nowrap}
 .stats{gap:2px 12px;flex-wrap:nowrap;overflow-x:auto}.stats span{font-size:11px}.stats b{font-size:13px}
 .stats div:nth-child(4),.stats div:nth-child(5){display:none}
-.tw,.tw.many{grid-area:tw;height:calc(100dvh - 78px);min-height:250px;margin:0;--cw:22px}
+.tw,.tw.many{grid-area:tw;height:calc(100dvh - 108px);min-height:230px;margin:0;--cw:22px}
+html:has(body.bare[data-screen=game]),body.bare[data-screen=game]{overflow:hidden;height:100dvh}
 .seat.me{transform:translate(-50%,-70%)}
 .felt{inset:30px 54px 40px;border-width:8px}.felt::after{inset:5%}
 .plate,.many .plate{width:74px;padding:10px 3px 2px}
@@ -338,6 +340,16 @@ nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-a
 .acts{flex-wrap:nowrap;gap:6px}.acts button{flex:1 1 0;min-height:48px;padding:0 4px;font-size:14px}
 .keys{display:none}
 .lcol .wtl .w b{font-size:44px}
+}
+/* Table only, phone held upright: the table takes whatever height the buttons leave, so the page never scrolls. */
+@media(max-width:560px) and (orientation:portrait){
+html:has(body.bare[data-screen=game]),body.bare[data-screen=game]{overflow:hidden;height:100dvh}
+body.bare[data-screen=game]{display:flex;flex-direction:column}
+body.bare[data-screen=game] nav{flex:none}
+body.bare[data-screen=game] main,body.bare[data-screen=game] #game,body.bare[data-screen=game] #game .gcol{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+body.bare[data-screen=game] #game .bar1{flex:none}
+body.bare[data-screen=game] #game .tw,body.bare[data-screen=game] #game .tw.many{flex:1 1 0;height:auto;min-height:240px;margin-bottom:30px}
+body.bare[data-screen=game] #game #act{flex:none;position:static;margin-top:0;max-height:45dvh;overflow-y:auto}
 }
 .splash{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:18px;overflow:hidden;background:var(--bg);transition:opacity .3s ease,visibility 0s linear .3s}
 .splash.out{opacity:0;visibility:hidden}
@@ -449,8 +461,8 @@ a.back{display:inline-flex;align-items:center;min-height:36px;margin:16px 0 -12p
 .shsum span{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 .shsum b{font:800 34px var(--fd);line-height:1.05;color:var(--lime);font-variant-numeric:tabular-nums}
 .shsum small{font-size:14px}
-.shtabs{margin:0;overflow-x:auto;scrollbar-width:none}.shtabs::-webkit-scrollbar{display:none}
-.shtabs button{flex:1 0 auto;white-space:nowrap;padding:0 14px}
+.shtabs{margin:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none}.shtabs::-webkit-scrollbar{display:none}
+.shtabs button{white-space:nowrap;padding:0 14px}
 .shfil{display:flex;flex-wrap:wrap;gap:6px}
 .shfil button{min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;background:transparent;border:1px solid var(--line);color:var(--mute)}
 .shfil button[aria-pressed=true]{color:#fff;border-color:var(--rc,var(--lime));background:color-mix(in srgb,var(--rc,var(--lime)) 24%,transparent)}
@@ -1426,16 +1438,18 @@ function winFold(w){
 function showdown(){
   G.show=true;const lv=live(),pot=potSize();
   lv.forEach(p=>{p.sc=score(p.hole.concat(G.board));p.tag=NAMES[cat(p.sc)];p.tk=''});
-  const levels=[...new Set(P.map(p=>p.total).filter(t=>t>0))].sort((a,b)=>a-b),won=new Map();let prev=0;
+  const levels=[...new Set(P.map(p=>p.total).filter(t=>t>0))].sort((a,b)=>a-b),won=new Map(),back=new Map();let prev=0;
   for(const L of levels){
     let amt=0;P.forEach(p=>{amt+=Math.max(0,Math.min(p.total,L)-prev)});prev=L;
     let el=lv.filter(p=>p.total>=L);if(!el.length)el=[lv.slice().sort((a,b)=>b.total-a.total)[0]];
+    if(el.length===1&&P.filter(p=>p.total>=L).length===1){back.set(el[0],(back.get(el[0])||0)+amt);continue}
     const best=Math.max(...el.map(p=>p.sc)),ws=el.filter(p=>p.sc===best),sh=Math.floor(amt/ws.length);
     ws.forEach((p,k)=>won.set(p,(won.get(p)||0)+sh+(k===0?amt-sh*ws.length:0)));
   }
   S.big=Math.max(S.big,pot);if(won.has(P[0]))S.won++;
   lv.forEach(p=>log(`${p.name} ${vb(p,'shows')} ${p.hole.map(cs).join(' ')}: ${NAMES[cat(p.sc)]}`));
   const msg=[...won].map(([p,v])=>{p.chips+=v;p.tag='Wins '+nf(v);p.tk='w';return`${p===P[0]?'You win':p.name+' wins'} ${nf(v)} with ${NAMES[cat(p.sc)].toLowerCase()}`});
+  back.forEach((v,p)=>{p.chips+=v;if(!won.has(p)){p.tag='Back '+nf(v);p.tk=''}msg.push(`${p===P[0]?'You get':p.name+' gets'} back ${nf(v)} uncalled`)});
   endHand(msg.join('. ')+'.',[...won.keys()].map(p=>P.indexOf(p)));
 }
 function endHand(m,ws){if(G.start!=null){const net=P[0].chips-G.start;wMove('poker',0,{hands:1,won:ws&&ws.includes(0)?1:0,net,best:Math.max(0,net)});G.start=null}setTimeout(saveTable,0);G.over=true;G.wait=false;G.res=m;log(m,1);render();if(ws&&ws.length)later(()=>flyOut(ws),G.show?350:150)}
@@ -1460,6 +1474,7 @@ function stack(v,max,set){
   return`<span class="stk" style="--e:${cs.edge}" role="img" aria-label="${nf(v)} chips" title="${nf(v)}">${h}</span>`;
 }
 const atTable=()=>{const on=!$('game').hidden;document.body.classList.toggle('atTable',on);if(on&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})};
+document.addEventListener('gesturestart',e=>e.preventDefault());
 new MutationObserver(atTable).observe($('game'),{attributes:true,attributeFilter:['hidden']});
 const LS=matchMedia('(orientation:landscape) and (max-height:520px)');
 const MQ=matchMedia('(max-width:560px)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1898,6 +1913,7 @@ const SBURL='https://synumwfmkaxydkgxlkrf.supabase.co',SBKEY='sb_publishable_VqY
 const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)};
 const oerr=m=>{$('oerr').textContent=m||''};
 async function api(action,body={}){
+  if(/^(create|join)$/.test(action)&&!body.gear){const g=randGear();if(g)body={...body,gear:g}}
   // Read the room before any await: leaving clears ON right after this call starts.
   const payload=JSON.stringify({action,...(ON?{room:ON.room,token:ON.token}:{}),...body});
   const headers={'content-type':'application/json',apikey:SBKEY};
@@ -2020,7 +2036,7 @@ function lbUI(el,st){
   const bj=st.game==='blackjack',bf=st.game==='banca',rl=st.game==='roulette',past=new Map((st.past||[]).map(x=>[x.name,x.net])),rows=[];
   for(const p of st.players){
     if(p.bot||p.left)continue;
-    const held=rl?(RL?RL.held(st,p):p.chips):bf?(BF?BF.held(st,p):p.chips):p.chips+(bj?p.bet+(st.phase==='playing'||st.phase==='insurance'?p.hands.reduce((a,h)=>a+h.bet,0)+(st.phase==='insurance'?p.ins||0:0):0):st.phase==='playing'&&!p.folded?p.total||0:0);
+    const held=rl?(RL?RL.held(st,p):p.chips):bf?(BF?BF.held(st,p):p.chips):p.chips+(bj?p.bet*(p.spots||1)+(st.phase==='playing'||st.phase==='insurance'?p.hands.reduce((a,h)=>a+h.bet,0)+(st.phase==='insurance'?p.ins||0:0):0):st.phase==='playing'&&!p.folded?p.total||0:0);
     rows.push({name:p.name,av:p.av,col:p.col,net:(past.get(p.name)||0)+held-st.settings.stack*(1+(p.rebuys||0))});
   }
   el.innerHTML='<h3>Room leaderboard</h3><ol>'+rows.sort((a,b)=>b.net-a.net).map((r,i)=>`<li><span>${i+1}</span>${avh(r.av,r.col,'s')}<b>${r.name}</b><em>${signed(r.net)}</em></li>`).join('')+'</ol>';
@@ -2147,12 +2163,28 @@ const RARITY=[['common','Common'],['rare','Rare'],['epic','Epic'],['legendary','
 const rank=x=>RARITY.findIndex(r=>r[0]===x.rarity);
 const rarityName=k=>RARITY.find(r=>r[0]===k)[1];
 const SET=Object.fromEntries(BUNDLES.map(b=>[b.id,b]));
-const gearMine=()=>(W.p&&W.p.gear)||{};
+// A slot set to Random uses one of the skins you own, picked again each time you leave a table. The choice is kept on this device only.
+let RAND={},RANDUID=null,RPICK=null,GMC=null;
+const randKey=()=>'bs-rand-'+(W.p&&W.p.id);
+function randLoad(){RANDUID=W.p&&W.p.id;try{RAND=JSON.parse(localStorage.getItem(randKey())||'{}')||{}}catch(e){RAND={}}}
+function randSave(){RPICK=null;try{localStorage.setItem(randKey(),JSON.stringify(RAND))}catch(e){}}
+function randRoll(){
+  if(RANDUID!==(W.p&&W.p.id))randLoad();
+  RPICK={};GMC=null;
+  for(const k in RAND){if(!RAND[k])continue;const pool=ITEMS.filter(x=>x.cat===k&&owns(x));if(pool.length>1)RPICK[k]=itemName(pool[Math.floor(Math.random()*pool.length)])}
+}
+const gearSaved=()=>(W.p&&W.p.gear)||{};
+// The skins picked by Random, in the shape the server takes: a name, or null for the free default.
+function randGear(){
+  gearMine();const o={};
+  for(const k in RPICK){const x=ITEM[k+':'+RPICK[k]];o[k]=x&&x.price?RPICK[k]:null}
+  return Object.keys(o).length?o:null}
+const gearMine=()=>{const g=gearSaved();if(!RPICK)randRoll();if(!Object.keys(RPICK).length)return g;if(!GMC||GMC.g!==g)GMC={g,o:{...g,...RPICK}};return GMC.o};
 const itemName=x=>x.id.slice(x.cat.length+1);
 const owns=x=>!x.price||!!(W.p&&(W.p.owned||[]).includes(x.id));
 const spendable=()=>Math.max(0,bal()-SHOP_FLOOR);
 const avsOwned=()=>ITEMS.filter(x=>x.cat==='av'&&owns(x)).map(itemName);
-const inUse=x=>x.cat==='av'?W.p.avatar===itemName(x):(gearMine()[x.cat]||SLOT_DEFAULT[x.cat])===itemName(x);
+const inUse=x=>x.cat==='av'?W.p.avatar===itemName(x):(gearSaved()[x.cat]||SLOT_DEFAULT[x.cat])===itemName(x);
 const setItems=b=>b.items.map(id=>ITEM[id]);
 // The server computes the same figure: the pieces still missing, less the collection's discount, rounded down.
 const setMissing=b=>setItems(b).filter(x=>!owns(x)).reduce((a,x)=>a+x.price,0);
@@ -2659,6 +2691,7 @@ function go(sc){
   if(AUDIO&&sc!=='shop')AUDIO.stopPreview();
   avmClose();
   if(!W.p)sc='auth';
+  if(!['game','bj','bank','rl'].includes(sc)){RPICK=null;GMC=null}
   const was=document.body.dataset.screen;
   SCREENS.forEach(id=>{$(id).hidden=id!==sc});
   document.body.dataset.screen=sc;
@@ -2752,7 +2785,9 @@ function profileUI(){
   $('fxon').checked=fxOn();
   $('pflooks').innerHTML=SHOP_CATS.filter(([k])=>SLOT_DEFAULT[k]).map(([k,t])=>{
     const mine=ITEMS.filter(x=>x.cat===k&&owns(x));
-    return mine.length?`<h4>${t}</h4><div class="lookrow">${mine.map(x=>`<button type="button" class="r-${x.rarity}" data-use="${x.id}" aria-pressed="${inUse(x)}"><span class="shpv">${itemArt(x)}</span>${x.name}</button>`).join('')}</div>`:'';
+    if(RANDUID!==p.id)randLoad();
+    const rnd=mine.length>1?`<button type="button" data-rand="${k}" aria-pressed="${!!RAND[k]}"><span class="shpv rndp" aria-hidden="true">?</span>Random</button>`:'';
+    return mine.length?`<h4>${t}</h4><div class="lookrow">${rnd}${mine.map(x=>`<button type="button" class="r-${x.rarity}" data-use="${x.id}" aria-pressed="${inUse(x)&&!(mine.length>1&&RAND[k])}"><span class="shpv">${itemArt(x)}</span>${x.name}</button>`).join('')}</div>`:'';
   }).join('');
   $('pfsync').textContent=Object.keys(W.pend).length?'Some results are waiting to sync.':'';
   PFP.av=p.avatar;PFP.col=p.color;
@@ -2771,7 +2806,10 @@ function profileUI(){
     catch(e){toast(/online tables/.test(e.message)?e.message:'Could not refill. Check your connection.');profileUI()}
   };
 }
-$('pflooks').onclick=e=>{const b=e.target.closest('[data-use]');if(!b||b.getAttribute('aria-pressed')==='true')return;
+$('pflooks').onclick=e=>{
+  const r=e.target.closest('[data-rand]');if(r){const k=r.dataset.rand;RAND[k]=!RAND[k];randSave();profileUI();return}
+  const b=e.target.closest('[data-use]');if(!b||b.getAttribute('aria-pressed')==='true')return;
+  if(RAND[ITEM[b.dataset.use].cat]){RAND[ITEM[b.dataset.use].cat]=false;randSave();if(inUse(ITEM[b.dataset.use])){profileUI();return}}
   const box=$('pflooks');if(box.inert)return;box.inert=true;
   shopEquip(ITEM[b.dataset.use]).catch(x=>{toast(x.message);profileUI()}).finally(()=>{box.inert=false})};
 $('fxon').onchange=e=>{try{localStorage.setItem('bs-fx',e.target.checked?'on':'off')}catch(x){}};
@@ -2903,7 +2941,7 @@ function soloOpen(){
   const{st,sec}=SOLO,p=st.players[0];
   p.chips=bal();p.bet=0;SOLO.synced=p.chips;
   BJ.openBetting(st,sec,0);
-  if(BJSEL>Math.min(BJ.MAX_BET,p.chips))BJSEL=0;
+  if(BJSEL>BJ.betCap(p))BJSEL=0;
   soloSave();
 }
 function soloAfter(){
@@ -3000,12 +3038,12 @@ function bjDraw(){
   const dLate=dealLeft(BJSEEN.m);holdBack($('bj').querySelectorAll('.res'),st.phase==='over'?dLate:0);
   if(st.phase==='over'&&!BJSEEN.fx){BJSEEN.fx=1;if(me.hands.length&&BJ.roundStats(me).net>0)setTimeout(()=>sfx('win'),dLate+300);st.players.forEach(p=>{const k=p.gear&&p.gear.win;
     if(k&&!p.left&&p.hands.length&&BJ.roundStats(p).net>0)setTimeout(()=>winFx(document.querySelector(`#bjspots .spot[data-pid="${p.id}"] .splate`),k),dLate+300)})}
-  st.players.forEach(p=>stakeFx(BJSEEN.stake||(BJSEEN.stake={}),p.id,p.bet+p.hands.reduce((a,h)=>a+h.bet,0),!p.chips,seatEl(p.id),p.gear&&p.gear.bet));
+  st.players.forEach(p=>stakeFx(BJSEEN.stake||(BJSEEN.stake={}),p.id,p.bet*(p.spots||1)+p.hands.reduce((a,h)=>a+h.bet,0),!p.chips,seatEl(p.id),p.gear&&p.gear.bet));
   lbUI($('bjlb'),on?st:null);
   bjControls(st,on,me,mi);
 }
 function bjControls(st,on,me,mi){
-  const a=$('bjact'),A={set innerHTML(v){setH(a,v)}},clk=' <span class="clk" id="bjclk"></span>',max=Math.min(BJ.MAX_BET,me.chips+me.bet);
+  const a=$('bjact'),A={set innerHTML(v){setH(a,v)}},clk=' <span class="clk" id="bjclk"></span>',max=on?Math.min(BJ.MAX_BET,me.chips+me.bet):BJ.betCap(me),n=me.spots||1;
   const b=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   const rebuy=on&&me.chips+me.bet<BJ.MIN_BET?`<button type="button" id="bjrebuy" class="prim">Rebuy ${nf(st.settings.stack)}</button>`:'';
   if(st.phase==='lobby'){
@@ -3016,10 +3054,12 @@ function bjControls(st,on,me,mi){
   }else if(st.phase==='betting'&&(!on||(!me.bet&&!me.out))){
     BJSEL=Math.min(BJSEL,max);
     const chip=(v,k)=>`<button type="button" class="chipb" data-v="${v}" style="--k:${k}"${BJSEL+v>max?' disabled':''} aria-label="Add ${v}">${v}</button>`;
-    A.innerHTML=`<div class="status" style="min-height:0">${on?`Place your bet. Betting closes in${clk}`:'Place your bet.'}</div>
+    const hn=on?'':`<div class="spotsel" role="group" aria-label="Hands to play"><span>Hands</span>${[1,2,3,4].map(k=>`<button type="button" class="q" data-n="${k}" aria-pressed="${k===n}">${k}</button>`).join('')}</div>`;
+    A.innerHTML=`<div class="status" style="min-height:0">${on?`Place your bet. Betting closes in${clk}`:n>1?`Bet per hand · ${n} hands, ${nf(BJSEL*n)} in total`:'Place your bet.'}</div>${hn}
       <div class="chips">${chip(10,'#2f6fdb')}${chip(25,'#1f9a5c')}${chip(100,'#25272b')}${chip(500,'#8b5cf6')}${chip(1000,'#c8102e')}</div>
       <div class="betrow"><span class="betamt">${nf(BJSEL)}</span><button type="button" id="bjclr"${BJSEL?'':' disabled'}>Clear</button>${BJLAST&&BJLAST<=max?`<button type="button" id="bjrep">Last ${nf(BJLAST)}</button>`:''}<button type="button" id="bjx2"${BJSEL&&BJSEL*2<=max?'':' disabled'}>×2</button><button type="button" class="prim" id="bjdeal"${BJSEL>=BJ.MIN_BET?'':' disabled'}>${on?'Place bet':'Deal'}</button></div>`;
     a.querySelectorAll('.chipb').forEach(x=>x.onclick=()=>{BJSEL=Math.min(max,BJSEL+ +x.dataset.v);bjDraw()});
+    a.querySelectorAll('.spotsel .q').forEach(x=>x.onclick=()=>soloDo(()=>{BJ.setSpots(SOLO.st,SOLO.sec,0,+x.dataset.n);BJSEL=Math.min(BJSEL,BJ.betCap(SOLO.st.players[0]))}));
     b('bjclr',()=>{BJSEL=0;bjDraw()});b('bjrep',()=>{BJSEL=BJLAST;bjDraw()});b('bjx2',()=>{BJSEL=Math.min(max,BJSEL*2);bjDraw()});
     b('bjdeal',()=>{if(BJSEL<BJ.MIN_BET)return;BJLAST=BJSEL;if(on){$('bjdeal').disabled=true;a._h=null;send('bet',{amount:BJSEL})}else soloDo(()=>BJ.placeBet(SOLO.st,SOLO.sec,0,BJSEL,0))});
   }else if(st.phase==='betting'){

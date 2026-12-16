@@ -172,15 +172,17 @@ function showdown(st, sec) {
   st.show = true;
   const lv = st.players.filter(inPlay), sc = new Map();
   for (const p of lv) { p.shown = sec.holes[p.id]; sc.set(p, score(p.shown.concat(st.board))); p.tag = NAMES[cat(sc.get(p))]; p.tk = ""; }
-  const levels = [...new Set(st.players.map((p) => p.total).filter((t) => t > 0))].sort((a, b) => a - b), won = new Map(); let prev = 0;
+  const levels = [...new Set(st.players.map((p) => p.total).filter((t) => t > 0))].sort((a, b) => a - b), won = new Map(), back = new Map(); let prev = 0;
   for (const L of levels) {
     let amt = 0; for (const p of st.players) amt += Math.max(0, Math.min(p.total, L) - prev); prev = L;
     let el = lv.filter((p) => p.total >= L); if (!el.length) el = [lv.slice().sort((a, b) => b.total - a.total)[0]];
+    if (el.length === 1 && st.players.filter((p) => p.total >= L).length === 1) { back.set(el[0], (back.get(el[0]) || 0) + amt); continue; }
     const best = Math.max(...el.map((p) => sc.get(p))), ws = el.filter((p) => sc.get(p) === best), sh = Math.floor(amt / ws.length);
     ws.forEach((p, k) => won.set(p, (won.get(p) || 0) + sh + (k === 0 ? amt - sh * ws.length : 0)));
   }
   for (const p of lv) log(st, `${p.name} shows ${p.shown.map(cs).join(" ")}: ${NAMES[cat(sc.get(p))]}`);
   const msg = [...won].map(([p, v]) => { p.chips += v; p.tag = "Wins " + v; p.tk = "w"; return `${p.name} wins ${v} with ${NAMES[cat(sc.get(p))].toLowerCase()}`; });
+  for (const [p, v] of back) { p.chips += v; if (!won.has(p)) { p.tag = "Back " + v; p.tk = ""; } msg.push(`${p.name} gets back ${v} uncalled`); }
   endHand(st, msg.join(". ") + ".", [...won.keys()].map((p) => p.id));
 }
 // Run the hand forward until a human has to act or the hand ends.

@@ -231,4 +231,48 @@ test("basic strategy picks the textbook moves", () => {
   assert.equal(B.advise(C("AS AD"), up("6C"), true, false), "hit", "soft 12 always hits");
 });
 
+test("up to 4 hands per round, each with its own bet", () => {
+  const { st, sec } = table(1, "10S 9H KS 8D 10C 7C");
+  B.setSpots(st, sec, 0, 2);
+  B.placeBet(st, sec, 0, 100, 0);
+  assert.equal(st.players[0].chips, 800, "both hands are paid for up front");
+  assert.equal(st.players[0].hands.length, 2);
+  B.act(st, sec, 0, "stand", 0); B.act(st, sec, 0, "stand", 0);
+  assert.equal(st.phase, "over");
+  assert.deepEqual(st.players[0].hands.map((h) => h.result), ["win", "win"]);
+  assert.equal(st.players[0].chips, 1200);
+  assert.throws(() => B.setSpots(st, sec, 0, 2), /closed/);
+});
+
+test("changing the number of hands is limited by what the chips cover", () => {
+  const t = table(1, "", 300);
+  B.setSpots(t.st, t.sec, 0, 4);
+  assert.equal(B.betCap(t.st.players[0]), 75);
+  assert.throws(() => B.placeBet(t.st, t.sec, 0, 100, 0), /maximum/);
+  assert.throws(() => B.setSpots(t.st, t.sec, 0, 5), /1 to 4/);
+  B.openBetting(t.st, t.sec, 0);
+  assert.equal(t.st.players[0].chips, 300);
+});
+
+test("with several hands, each bet can still be split", () => {
+  // two hands: 8S 8D and 9H 3C; the split deals 2S then 3D
+  const { st, sec } = table(1, "8S 9H KS 8D 3C 7C 2S 3D");
+  B.setSpots(st, sec, 0, 2);
+  B.placeBet(st, sec, 0, 100, 0);
+  assert.equal(st.players[0].chips, 800);
+  assert.ok(B.canSplit(st.players[0], st.players[0].hands[0]));
+  B.act(st, sec, 0, "split", 0);
+  const p = st.players[0];
+  assert.equal(p.hands.length, 3);
+  assert.equal(p.chips, 700);
+  assert.deepEqual(p.hands.map((h) => h.spot), [0, 0, 1]);
+});
+
+test("a bet splits into at most 4 hands", () => {
+  const p = { chips: 1000, hands: [0, 1, 2, 3].map(() => ({ spot: 0, cards: C("8S 8D"), bet: 10, done: false })) };
+  assert.equal(B.canSplit(p, p.hands[0]), false);
+  p.hands.pop(); p.hands.push({ spot: 1, cards: C("8S 8D"), bet: 10, done: false });
+  assert.equal(B.canSplit(p, p.hands[0]), true);
+});
+
 console.log(`${passed} tests passed${process.exitCode ? ", some failed" : ""}`);

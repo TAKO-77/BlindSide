@@ -6,7 +6,8 @@
 // sec = secrets: sec.deck is the shoe, sec.holes.dealer is the dealer's face-down card
 //
 // Rules: 6 decks, dealer stands on soft 17, blackjack pays 3:2, the dealer peeks for blackjack,
-// double on any first two cards (also after a split), split up to 4 hands, split aces get one card each.
+// double on any first two cards (also after a split), split up to 4 hands per bet, split aces get one card each.
+// A player may also play up to 4 hands in one round (p.spots), each with the same bet.
 // Insurance when the dealer shows an ace: it costs half the bet and pays 2:1 if the dealer has blackjack.
 // Late surrender: after the peek, on the first two cards of an unsplit hand, half the bet comes back.
 
@@ -36,7 +37,8 @@ export function handValue(cards) {
 export const isBJ = (cards) => cards.length === 2 && handValue(cards).total === 21;
 
 // ins: insurance stake (null = still deciding, 0 = declined). insPay: what it paid back.
-export const seat = (p) => ({ chips: 0, bet: 0, hands: [], net: 0, left: false, out: false, ins: 0, insPay: 0, ...p });
+// bet is the stake on each hand; spots is how many hands are dealt (1 to 4), so the total stake is bet * spots.
+export const seat = (p) => ({ chips: 0, bet: 0, spots: 1, hands: [], net: 0, left: false, out: false, ins: 0, insPay: 0, ...p });
 export const newState = (code, settings, hostId) => ({
   game: "blackjack", code, settings, hostId, players: [], phase: "lobby", round: 0,
   dealer: { cards: [], hidden: false }, cur: null, res: "", deadline: null, log: [],
@@ -48,17 +50,23 @@ function draw(sec) {
   return sec.deck.pop();
 }
 const active = (st) => st.players.filter((p) => !p.left && !p.out);
+export const MAX_SPOTS = 4;
+const sp = (p) => p.spots || 1;
+// Largest bet per hand a player can make with the chips on the table.
+export const betCap = (p) => Math.min(MAX_BET, Math.floor((p.chips + p.bet * sp(p)) / sp(p)));
 export const canDouble = (p, h) => !!h && !h.done && h.cards.length === 2 && p.chips >= h.bet;
-export const canSurrender = (p, h) => !!h && !h.done && h.cards.length === 2 && p.hands.length === 1 && !h.split;
-export const insCost = (p) => Math.floor(((p.hands[0] || {}).bet || 0) / 2);
+export const canSurrender = (p, h) => !!h && !h.done && h.cards.length === 2 && !h.split;
+export const insCost = (p) => Math.floor(p.hands.reduce((a, h) => a + h.bet, 0) / 2);
 export const canInsure = (st, p) => st.phase === "insurance" && !p.left && p.ins === null && p.chips >= insCost(p);
-export const canSplit = (p, h) => !!h && !h.done && h.cards.length === 2 && cardVal(h.cards[0]) === cardVal(h.cards[1]) && p.hands.length < 4 && p.chips >= h.bet;
+// Each bet (spot) can be split into at most 4 hands. Hands without a spot (older state) count together.
+const inSpot = (p, h) => p.hands.filter((x) => x.spot === h.spot).length;
+export const canSplit = (p, h) => !!h && !h.done && h.cards.length === 2 && cardVal(h.cards[0]) === cardVal(h.cards[1]) && inSpot(p, h) < 4 && p.chips >= h.bet;
 
 // A new round: clear the table, open betting.
 export function openBetting(st, sec, now = Date.now()) {
   st.players = st.players.filter((p) => !p.left);
   if (st.hostId && !st.players.some((p) => p.id === st.hostId)) st.hostId = (st.players[0] || {}).id || null;
-  for (const p of st.players) { p.chips += p.bet; p.bet = 0; p.hands = []; p.net = 0; p.ins = 0; p.insPay = 0; p.out = p.chips < MIN_BET; }
+  for (const p of st.players) { p.chips += p.bet * sp(p); p.bet = 0; p.hands = []; p.net = 0; p.ins = 0; p.insPay = 0; p.out = p.chips < MIN_BET; }
   st.dealer = { cards: [], hidden: false }; st.cur = null; sec.holes = {};
   if (!active(st).length) {
     st.phase = "lobby"; st.deadline = null;
@@ -76,12 +84,25 @@ export function placeBet(st, sec, i, amount, now = Date.now()) {
   if (st.phase !== "betting") fail("Betting is closed.");
   if (!p || p.out) fail("You need more chips. Rebuy to play.");
   amount = Math.round(Number(amount) || 0);
-  const max = Math.min(MAX_BET, p.chips + p.bet);
+  const max = betCap(p), n = sp(p);
   if (amount !== 0 && amount < MIN_BET) fail(`The minimum bet is ${MIN_BET}.`);
-  if (amount > max) fail(`The maximum bet is ${nf(max)}.`);
-  p.chips += p.bet - amount; p.bet = amount;
-  if (amount) log(st, `${p.name} bets ${nf(amount)}`);
+  if (amount > max) fail(`The maximum bet is ${nf(max)}${n > 1 ? " per hand" : ""}.`);
+  p.chips += (p.bet - amount) * n; p.bet = amount;
+  if (amount) log(st, `${p.name} bets ${nf(amount)}${n > 1 ? ` on each of ${n} hands` : ""}`);
   if (active(st).every((q) => q.bet > 0)) deal(st, sec, now);
+}
+
+// Choose how many hands to play this round (1 to 4). A bet already placed is kept if the chips still cover it.
+export function setSpots(st, sec, i, n) {
+  const p = st.players[i];
+  if (st.phase !== "betting") fail("Betting is closed.");
+  if (!p || p.out) fail("You need more chips. Rebuy to play.");
+  n = Math.round(Number(n) || 0);
+  if (n < 1 || n > MAX_SPOTS) fail(`You can play 1 to ${MAX_SPOTS} hands.`);
+  p.chips += p.bet * sp(p); p.spots = n;
+  const fit = Math.min(p.bet, betCap(p));
+  p.bet = fit >= MIN_BET ? fit : 0;
+  p.chips -= p.bet * n;
 }
 
 export function deal(st, sec, now = Date.now()) {
@@ -91,16 +112,16 @@ export function deal(st, sec, now = Date.now()) {
     return;
   }
   for (const p of st.players) {
-    p.hands = p.bet > 0 && !p.left ? [{ cards: [], bet: p.bet, done: false, doubled: false, split: false, surrendered: false, result: "", pay: 0 }] : [];
+    p.hands = p.bet > 0 && !p.left ? Array.from({ length: sp(p) }, (_, k) => ({ spot: k, cards: [], bet: p.bet, done: false, doubled: false, split: false, surrendered: false, result: "", pay: 0 })) : [];
     p.bet = 0; p.ins = 0; p.insPay = 0;
   }
   for (let k = 0; k < 2; k++) {
-    for (const p of bettors) p.hands[0].cards.push(draw(sec));
+    for (const p of bettors) for (const h of p.hands) h.cards.push(draw(sec));
     if (k === 0) st.dealer = { cards: [draw(sec)], hidden: true };
     else sec.holes = { dealer: draw(sec) };
   }
   st.phase = "playing";
-  for (const p of bettors) if (isBJ(p.hands[0].cards)) { p.hands[0].done = true; log(st, `${p.name} has blackjack`); }
+  for (const p of bettors) for (const h of p.hands) if (isBJ(h.cards)) { h.done = true; log(st, `${p.name} has blackjack`); }
   log(st, `Dealer shows ${cs(st.dealer.cards[0])}`);
   // An ace up: everyone who can afford it may insure first. Then the dealer peeks.
   if (st.dealer.cards[0].r === 14) {
@@ -210,9 +231,9 @@ export function act(st, sec, i, type, now = Date.now()) {
     p.chips -= h.bet; h.bet *= 2; h.doubled = true; h.cards.push(draw(sec)); h.done = true;
     log(st, `${p.name} doubles${many}: ${cs(h.cards[2])}, ${handValue(h.cards).total}`);
   } else if (type === "split") {
-    if (!canSplit(p, h)) fail(p.hands.length >= 4 ? "You can split into at most 4 hands." : h.cards.length === 2 && cardVal(h.cards[0]) === cardVal(h.cards[1]) ? "Not enough chips to split." : "You can only split two cards of the same value.");
+    if (!canSplit(p, h)) fail(inSpot(p, h) >= 4 ? "You can split a bet into at most 4 hands." : h.cards.length === 2 && cardVal(h.cards[0]) === cardVal(h.cards[1]) ? "Not enough chips to split." : "You can only split two cards of the same value.");
     p.chips -= h.bet;
-    const aces = h.cards[0].r === 14, nh = { cards: [h.cards.pop()], bet: h.bet, done: false, doubled: false, split: true, result: "", pay: 0 };
+    const aces = h.cards[0].r === 14, nh = { spot: h.spot, cards: [h.cards.pop()], bet: h.bet, done: false, doubled: false, split: true, result: "", pay: 0 };
     h.split = true; h.cards.push(draw(sec)); nh.cards.push(draw(sec));
     p.hands.splice(st.cur.h + 1, 0, nh);
     for (const x of [h, nh]) if (aces || handValue(x.cards).total === 21) x.done = true;
@@ -238,7 +259,7 @@ export function tick(st, sec, now = Date.now()) {
 
 // A player leaves. Returns the chips to give back; bets already dealt into a hand are lost.
 export function leave(st, sec, i, now = Date.now()) {
-  const p = st.players[i], pay = p.chips + p.bet;
+  const p = st.players[i], pay = p.chips + p.bet * sp(p);
   p.chips = 0; p.bet = 0;
   log(st, `${p.name} leaves the table`);
   if (st.phase === "playing" || st.phase === "insurance") {
