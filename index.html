@@ -314,7 +314,7 @@ nav{padding:4px max(12px,env(safe-area-inset-right,0px)) 4px max(12px,env(safe-a
 .stats{gap:2px 12px;flex-wrap:nowrap;overflow-x:auto}.stats span{font-size:11px}.stats b{font-size:13px}
 .stats div:nth-child(4),.stats div:nth-child(5){display:none}
 .tw,.tw.many{grid-area:tw;height:calc(100dvh - 108px);min-height:230px;margin:0;--cw:22px}
-html:has(body.bare[data-screen=game]),body.bare[data-screen=game]{overflow:hidden;height:100dvh}
+html:has(body.bare[data-screen=game]:not(:has(#lb:not([hidden])))),body.bare[data-screen=game]:not(:has(#lb:not([hidden]))){overflow:hidden;height:100dvh}
 .seat.me{transform:translate(-50%,-70%)}
 .felt{inset:30px 54px 40px;border-width:8px}.felt::after{inset:5%}
 .plate,.many .plate{width:74px;padding:10px 3px 2px}
@@ -343,13 +343,13 @@ html:has(body.bare[data-screen=game]),body.bare[data-screen=game]{overflow:hidde
 }
 /* Table only, phone held upright: the table takes whatever height the buttons leave, so the page never scrolls. */
 @media(max-width:560px) and (orientation:portrait){
-html:has(body.bare[data-screen=game]),body.bare[data-screen=game]{overflow:hidden;height:100dvh}
-body.bare[data-screen=game]{display:flex;flex-direction:column}
-body.bare[data-screen=game] nav{flex:none}
-body.bare[data-screen=game] main,body.bare[data-screen=game] #game,body.bare[data-screen=game] #game .gcol{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
-body.bare[data-screen=game] #game .bar1{flex:none}
-body.bare[data-screen=game] #game .tw,body.bare[data-screen=game] #game .tw.many{flex:1 1 0;height:auto;min-height:240px;margin-bottom:30px}
-body.bare[data-screen=game] #game #act{flex:none;position:static;margin-top:0;max-height:45dvh;overflow-y:auto}
+html:has(body.bare[data-screen=game]:not(:has(#lb:not([hidden])))),body.bare[data-screen=game]:not(:has(#lb:not([hidden]))){overflow:hidden;height:100dvh}
+body.bare[data-screen=game]:not(:has(#lb:not([hidden]))){display:flex;flex-direction:column}
+body.bare[data-screen=game]:not(:has(#lb:not([hidden]))) nav{flex:none}
+body.bare[data-screen=game]:not(:has(#lb:not([hidden]))) main,body.bare[data-screen=game]:not(:has(#lb:not([hidden]))) #game,body.bare[data-screen=game]:not(:has(#lb:not([hidden]))) #game .gcol{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+body.bare[data-screen=game]:not(:has(#lb:not([hidden]))) #game .bar1{flex:none}
+body.bare[data-screen=game]:not(:has(#lb:not([hidden]))) #game .tw,body.bare[data-screen=game]:not(:has(#lb:not([hidden]))) #game .tw.many{flex:1 1 0;height:auto;min-height:240px;margin-bottom:30px}
+body.bare[data-screen=game]:not(:has(#lb:not([hidden]))) #game #act{flex:none;position:static;margin-top:0;max-height:45dvh;overflow-y:auto}
 }
 .splash{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:18px;overflow:hidden;background:var(--bg);transition:opacity .3s ease,visibility 0s linear .3s}
 .splash.out{opacity:0;visibility:hidden}
@@ -1360,7 +1360,7 @@ function nextAct(i){for(let k=1;k<=N();k++){const j=(i+k)%N(),p=P[j];if(!p.folde
 function later(f,ms){const h=G.hid;setTimeout(()=>{if(G&&G.hid===h)f()},G.fast?0:ms)}
 
 function seatChanges(){
-  for(let i=1;i<N();i++)if(P[i].chips<=0){const nb=newBot();log(`${P[i].name} is out of chips. ${nb.name} takes the seat.`);P[i]=nb}
+  for(let i=1;i<N();i++)if(P[i].chips<=0){P[i].chips=CFG.stack;log(`${P[i].name} rebuys ${nf(CFG.stack)}.`)}
   if(G.dealer>=N())G.dealer=N()-1;
 }
 function startHand(){
@@ -1478,6 +1478,8 @@ function stack(v,max,set){
 }
 const atTable=()=>{const on=!$('game').hidden;document.body.classList.toggle('atTable',on);if(on&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})};
 document.addEventListener('gesturestart',e=>e.preventDefault());
+// Room codes are typed in capitals, whatever the keyboard sends.
+document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('#hcode,#ocode,#bjcode,#bfcode,#rlcode')){const a=t.selectionStart,b=t.selectionEnd;t.value=t.value.toUpperCase();try{t.setSelectionRange(a,b)}catch(x){}}});
 new MutationObserver(atTable).observe($('game'),{attributes:true,attributeFilter:['hidden']});
 const LS=matchMedia('(orientation:landscape) and (max-height:520px)');
 const MQ=matchMedia('(max-width:560px)'),RM=matchMedia('(prefers-reduced-motion: reduce)');

@@ -59,19 +59,22 @@ test("blinds are posted and every player gets two private cards", () => {
 
 test("chips are conserved over 200 hands against bots", () => {
   const { st, sec } = table(4);
-  const total = chips(st);
-  let type = 0;
+  let total = chips(st);
+  let type = 0, rebuys = 0;
   for (let h = 0; h < 200; h++) {
     if (st.players.filter((p) => p.chips > 0).length < 2 || st.players[0].chips <= 0) break;
+    // A bot that lost everything rebuys at the next hand and keeps its seat.
+    const broke = st.players.filter((p) => p.bot && p.chips <= 0).length;
+    total += broke * 1000; rebuys += broke;
     startHand(st, sec);
+    assert.equal(st.players.length, 5, "bots never leave");
     for (let g = 0; g < 200 && st.phase === "playing"; g++) {
       const t = ["call", "call", "raise", "fold"][type++ % 4];
       act(st, st.cur, t, st.curBet + st.minR);
       advance(st, sec);
     }
     assert.equal(st.phase, "over", "every hand finishes");
-    // Bots that bust leave at the next hand with 0 chips, so the total never changes.
-    assert.equal(chips(st), total, "no chips created or lost");
+    assert.equal(chips(st), total, "no chips created or lost, apart from bot rebuys");
   }
 });
 

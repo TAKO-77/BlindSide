@@ -86,7 +86,9 @@ const seat = (p) => ({ chips: 0, bet: 0, total: 0, folded: false, allin: false, 
 
 function startHand(st, sec) {
   // Seats change only between hands.
-  st.players = st.players.filter((p) => !p.left && !(p.bot && p.chips <= 0));
+  st.players = st.players.filter((p) => !p.left);
+  // A bot that lost everything rebuys and keeps its seat.
+  for (const p of st.players) if (p.bot && p.chips <= 0) { p.chips = st.settings.stack; log(st, `${p.name} rebuys ${p.chips}`); }
   for (const p of st.players) if (!p.bot && p.chips <= 0) p.out = true;
   if (!st.players.some((p) => p.id === st.hostId)) st.hostId = (st.players.find((p) => !p.bot) || {}).id || null;
   const ready = st.players.filter((p) => !p.out && p.chips > 0);
