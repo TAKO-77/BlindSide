@@ -1001,7 +1001,7 @@ html.tv body :is(#bj,#bank,#rl) .bar1{margin:0}html.tv body :is(#bj,#bank,#rl) .
 <div class="pan profhead" id="pfhead"></div>
 <div class="pan balbox" id="pfbal"></div>
 <div class="pgrid"><div class="pan"><h3>Texas Hold'em Poker</h3><dl class="kv" id="pfpk"></dl></div><div class="pan"><h3>Blackjack</h3><dl class="kv" id="pfbj"></dl></div><div class="pan"><h3>French Bank</h3><dl class="kv" id="pfbf"></dl></div><div class="pan"><h3>Roulette</h3><dl class="kv" id="pfrl"></dl></div></div>
-<div class="pan"><h3>Your looks</h3><div class="looks" id="pflooks"></div><p class="small"><a href="#shop">Get more looks in the shop.</a></p><label class="tog"><input type="checkbox" id="fxon"> Show win and bet effects at the table</label><label class="tog"><input type="checkbox" data-snd="sfx"> Table sounds</label><input type="range" class="vol" data-vol="sfxVol" min="0" max="100" step="5" aria-label="Table sounds volume"><label class="tog"><input type="checkbox" data-snd="music"> Background music</label><input type="range" class="vol" data-vol="musicVol" min="0" max="100" step="5" aria-label="Music volume"></div>
+<div class="pan"><h3>Your looks</h3><div class="looks" id="pflooks"></div><p class="small"><a href="#shop">Get more looks in the shop.</a></p><label class="tog"><input type="checkbox" data-snd="sfx"> Table sounds</label><input type="range" class="vol" data-vol="sfxVol" min="0" max="100" step="5" aria-label="Table sounds volume"><label class="tog"><input type="checkbox" data-snd="music"> Background music</label><input type="range" class="vol" data-vol="musicVol" min="0" max="100" step="5" aria-label="Music volume"></div>
 <div class="pan"><div class="go" style="margin:0"><button type="button" class="ghost" id="signout">Sign out</button><span class="small" id="pfsync"></span></div></div>
 </section>
 
@@ -2205,10 +2205,9 @@ function tableApply(){const t=tableOf(gearMine().table),r=document.documentEleme
 const FXC=['#f2bf4a','#ffd60a','#ff453a','#409cff','#30d158','#bf5af2','#fbf9f4'];
 const FXGLOW={jackpot:'rgba(255,204,60,.75)',thunder:'rgba(47,139,255,.75)',inferno:'rgba(255,74,0,.75)',mystic:'rgba(139,61,255,.75)',diamond:'rgba(150,225,255,.8)',king:'rgba(255,211,77,.75)',emerald:'rgba(52,211,153,.8)'};
 const rnd=(a,b)=>a+Math.random()*(b-a);
-const fxOn=()=>{try{return localStorage.getItem('bs-fx')!=='off'}catch(e){return true}};
 // preview ignores the player's setting: they asked to see it.
 function winFx(el,k,preview){
-  if(!el||!FXGLOW[k]||!(preview||fxOn()))return;
+  if(!el||!FXGLOW[k])return;
   const r=rectOf(el);if(!r.width)return;
   const box=document.createElement('div');box.className='wfx';box.setAttribute('aria-hidden','true');
   box.style.left=r.left+r.width/2+'px';box.style.top=r.top+r.height/2+'px';document.body.appendChild(box);
@@ -2316,7 +2315,7 @@ const FX_FLAME='<path d="M20 0C23 14 38 20 38 40C38 52 30 60 20 60S2 52 2 40C2 3
 const FX_CHIP=c=>`<circle cx="20" cy="20" r="18" fill="${c}" stroke="#000" stroke-opacity=".4"/><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="6 5.8"/><circle cx="20" cy="20" r="9" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
 function betFx(el,k,preview){
   const col={shock:'rgba(160,210,255,.9)',bolt:'rgba(47,139,255,.75)',burn:'rgba(255,90,0,.8)',crown:'rgba(255,211,77,.75)'}[k];
-  if(!el||!col||!(preview||fxOn()))return;
+  if(!el||!col)return;
   const r=rectOf(el);if(!r.width)return;
   const box=document.createElement('div');box.className='wfx';box.setAttribute('aria-hidden','true');
   const cy=r.top+r.height/2;box.style.left=r.left+r.width/2+'px';box.style.top=cy+'px';document.body.appendChild(box);
@@ -2793,7 +2792,6 @@ function profileUI(){
   $('pfbj').innerHTML=kv([['Hands played',nf(bj.hands||0)],['Won',nf(bj.won||0)],['Lost',nf(bj.lost||0)],['Pushes',nf(bj.push||0)],['Blackjacks',nf(bj.blackjacks||0)],['Win rate',rate(bj.won,bj.hands)],['Net chips',signed(bj.net)],['Best round',nf(bj.best||0)]]);
   $('pfbf').innerHTML=kv([['Rounds played',nf(bf.hands||0)],['Won',nf(bf.won||0)],['Lost',nf(bf.lost||0)],['Even',nf(bf.push||0)],['Win rate',rate(bf.won,bf.hands)],['Net chips',signed(bf.net)],['Best round',nf(bf.best||0)]]);
   $('pfrl').innerHTML=kv([['Rounds played',nf(rl.hands||0)],['Won',nf(rl.won||0)],['Lost',nf(rl.lost||0)],['Even',nf(rl.push||0)],['Win rate',rate(rl.won,rl.hands)],['Net chips',signed(rl.net)],['Best round',nf(rl.best||0)]]);
-  $('fxon').checked=fxOn();
   $('pflooks').innerHTML=SHOP_CATS.filter(([k])=>SLOT_DEFAULT[k]).map(([k,t])=>{
     const mine=ITEMS.filter(x=>x.cat===k&&owns(x));
     if(RANDUID!==p.id)randLoad();
@@ -2837,7 +2835,6 @@ $('pflooks').onclick=e=>{
   if(b.getAttribute('aria-pressed')==='true')return;
   const box=$('pflooks');if(box.inert)return;box.inert=true;
   shopEquip(ITEM[b.dataset.use]).catch(x=>{toast(x.message);profileUI()}).finally(()=>{box.inert=false})};
-$('fxon').onchange=e=>{try{localStorage.setItem('bs-fx',e.target.checked?'on':'off')}catch(x){}};
 $('signout').onclick=async()=>{
   if(Object.keys(W.pend).length){await wFlush();if(Object.keys(W.pend).length&&!await ask('Sign out?','Some results have not synced yet because you are offline. They will sync next time you sign in on this device.','Sign out'))return}
   try{await (await sbc()).auth.signOut()}catch(e){}
